@@ -114,6 +114,6 @@ describe('VtTextarea', () => {
     expect(await vm.validate()).toEqual(['必填'])
     await vm.reset()
     await flushPromises()
-    expect(wrapper.find('.vt-text-field__messages').text()).toBe('')
+    expect(wrapper.find('.vt-text-field__messages').exists()).toBe(false)
   })
 })

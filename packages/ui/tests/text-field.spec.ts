@@ -197,12 +197,11 @@ describe('VtTextField（Vuetify 语义）', () => {
 
   it('hint：聚焦显示，persistent-hint 常显，messages 常显；错误优先于 hint', async () => {
     const wrapper = mount(VtTextField, { props: { hint: '请输入名称' } })
-    const messages = wrapper.find('.vt-text-field__messages')
-    expect(messages.text()).toBe('')
+    expect(wrapper.find('.vt-text-field__messages').exists()).toBe(false)
     await wrapper.find('input').trigger('focus')
-    expect(messages.text()).toBe('请输入名称')
+    expect(wrapper.find('.vt-text-field__messages').text()).toBe('请输入名称')
     await wrapper.find('input').trigger('blur')
-    expect(messages.text()).toBe('')
+    expect(wrapper.find('.vt-text-field__messages').exists()).toBe(false)
 
     const persistent = mount(VtTextField, { props: { hint: '常驻提示', persistentHint: true } })
     expect(persistent.find('.vt-text-field__messages').text()).toBe('常驻提示')
@@ -317,7 +316,7 @@ describe('VtTextField（Vuetify 语义）', () => {
 
   it('rules：挂载静默校验、失焦校验、输入变化校验、validateOn=blur / lazy 与 maxErrors', async () => {
     const base = mount(VtTextField, { props: { rules: [requiredRule] } })
-    expect(base.find('.vt-text-field__messages').text()).toBe('')
+    expect(base.find('.vt-text-field__messages').exists()).toBe(false)
     const input = base.find('input')
     await input.trigger('focus')
     await input.trigger('blur')
@@ -332,7 +331,7 @@ describe('VtTextField（Vuetify 语义）', () => {
     const liveInput = live.find('input')
     await liveInput.setValue('a')
     await flushPromises()
-    expect(live.find('.vt-text-field__messages').text()).toBe('')
+    expect(live.find('.vt-text-field__messages').exists()).toBe(false)
     await liveInput.setValue('')
     await flushPromises()
     expect(live.find('.vt-text-field__messages').text()).toBe('必填')
@@ -342,7 +341,7 @@ describe('VtTextField（Vuetify 语义）', () => {
     })
     await blurOnly.find('input').setValue('')
     await flushPromises()
-    expect(blurOnly.find('.vt-text-field__messages').text()).toBe('')
+    expect(blurOnly.find('.vt-text-field__messages').exists()).toBe(false)
     await blurOnly.find('input').trigger('blur')
     await flushPromises()
     expect(blurOnly.find('.vt-text-field__messages').text()).toBe('必填')
@@ -382,7 +381,7 @@ describe('VtTextField（Vuetify 语义）', () => {
     const explicitError = mount(VtTextField, { props: { error: true } })
     expect(explicitError.find('.vt-text-field').attributes('data-invalid')).toBeDefined()
     expect(explicitError.find('input').attributes('aria-invalid')).toBe('true')
-    expect(explicitError.find('.vt-text-field__messages').text()).toBe('')
+    expect(explicitError.find('.vt-text-field__messages').exists()).toBe(false)
 
     const explicitFalse = mount(VtTextField, { props: { error: false } })
     expect(explicitFalse.find('.vt-text-field').attributes('data-invalid')).toBeUndefined()
@@ -402,14 +401,14 @@ describe('VtTextField（Vuetify 语义）', () => {
 
     await vm.resetValidation()
     await flushPromises()
-    expect(wrapper.find('.vt-text-field__messages').text()).toBe('')
+    expect(wrapper.find('.vt-text-field__messages').exists()).toBe(false)
     expect(wrapper.find('.vt-text-field').attributes('data-invalid')).toBeUndefined()
 
     await vm.validate()
     await vm.reset()
     await flushPromises()
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([null])
-    expect(wrapper.find('.vt-text-field__messages').text()).toBe('')
+    expect(wrapper.find('.vt-text-field__messages').exists()).toBe(false)
     expect(wrapper.find('.vt-text-field').attributes('data-invalid')).toBeUndefined()
   })
 

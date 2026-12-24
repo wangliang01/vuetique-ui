@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<TextareaProps>(), {
   defaultValue: null,
   disabled: undefined,
   error: undefined,
-  hideDetails: undefined,
+  hideDetails: 'auto',
   required: undefined,
   variant: 'outlined',
   density: 'comfortable',
