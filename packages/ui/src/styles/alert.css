@@ -1,0 +1,284 @@
+/* ============================================================
+ * Alert —— 默认皮肤样式（VtAlert / VtAlertTitle）
+ *
+ * 对齐 Vuetify 3.6.13 VAlert 与 Vuetique 默认主题 覆盖：
+ *   - 结构：prepend / content / append / close 网格，underlay 叠层
+ *   - variant：elevated / flat / tonal / outlined / text / plain（默认 flat）
+ *   - density：default 16px / comfortable 12px / compact 8px（默认主题默认 comfortable）
+ *   - 圆角：default 8px / comfortable 与 compact 4px
+ *   - 默认主题：prepend 30px 方块 + 22px 图标、标题 1.125rem / 行高 1.5rem / 下边距 4px、
+ *     关闭按钮图标 20px、正文行高 22px
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态与变体只认 data-variant / data-density / data-color / data-elevation 钩子。
+ * ============================================================ */
+
+.vt-alert {
+  /* 语义色（默认 primary，其余 data-color 覆盖；自定义色由内联样式覆盖） */
+  --vt-alert-accent: var(--vt-color-primary);
+  --vt-alert-accent-on: var(--vt-color-on-primary);
+  --vt-alert-accent-soft: var(--vt-color-primary-soft);
+
+  /* 无 data-color 时的默认外观：surface-muted 背景 + 正文色 */
+  --vt-alert-bg: var(--vt-color-surface-muted);
+  --vt-alert-fg: var(--vt-color-text);
+
+  position: relative;
+  display: grid;
+  flex: 1 1;
+  grid-template-areas:
+    'prepend content append close'
+    '. content . .';
+  grid-template-columns: max-content auto max-content max-content;
+  box-sizing: border-box;
+  padding: 16px;
+  overflow: hidden;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-typography-body-1-size);
+  color: var(--vt-alert-fg);
+  background-color: var(--vt-alert-bg);
+  border: 0 solid transparent;
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(--vt-alert-elevation, none);
+}
+
+/* ---------- variant ---------- */
+.vt-alert[data-variant='flat'],
+.vt-alert[data-variant='elevated'] {
+  background-color: var(--vt-alert-bg);
+  color: var(--vt-alert-fg);
+}
+
+.vt-alert[data-color][data-variant='flat'],
+.vt-alert[data-color][data-variant='elevated'] {
+  --vt-alert-bg: var(--vt-alert-accent);
+  --vt-alert-fg: var(--vt-alert-accent-on);
+}
+
+.vt-alert[data-variant='tonal'],
+.vt-alert[data-variant='outlined'],
+.vt-alert[data-variant='text'],
+.vt-alert[data-variant='plain'] {
+  background-color: transparent;
+  color: inherit;
+}
+
+.vt-alert[data-color][data-variant='tonal'],
+.vt-alert[data-color][data-variant='outlined'],
+.vt-alert[data-color][data-variant='text'],
+.vt-alert[data-color][data-variant='plain'] {
+  color: var(--vt-alert-accent);
+}
+
+.vt-alert[data-variant='outlined'] {
+  border-width: thin;
+  border-style: solid;
+  border-color: currentColor;
+}
+
+/* 管理后台模板 _components.scss：无语义色的 outlined 边框用 --vt-color-border */
+.vt-alert[data-variant='outlined']:not([data-color]) {
+  border-color: var(--vt-color-border);
+}
+
+.vt-alert[data-variant='plain'] {
+  opacity: 0.62;
+  transition: opacity var(--vt-duration-slow) var(--vt-ease-in-out);
+}
+
+.vt-alert[data-variant='plain']:hover,
+.vt-alert[data-variant='plain']:focus {
+  opacity: 1;
+}
+
+/* ---------- color（语义色） ---------- */
+.vt-alert[data-color='primary'] {
+  --vt-alert-accent: var(--vt-color-primary);
+  --vt-alert-accent-on: var(--vt-color-on-primary);
+  --vt-alert-accent-soft: var(--vt-color-primary-soft);
+}
+
+.vt-alert[data-color='secondary'] {
+  --vt-alert-accent: var(--vt-color-secondary);
+  --vt-alert-accent-on: var(--vt-color-on-secondary);
+  --vt-alert-accent-soft: var(--vt-color-secondary-soft);
+}
+
+.vt-alert[data-color='success'] {
+  --vt-alert-accent: var(--vt-color-success);
+  --vt-alert-accent-on: var(--vt-color-on-success);
+  --vt-alert-accent-soft: var(--vt-color-success-soft);
+}
+
+.vt-alert[data-color='info'] {
+  --vt-alert-accent: var(--vt-color-info);
+  --vt-alert-accent-on: var(--vt-color-on-info);
+  --vt-alert-accent-soft: var(--vt-color-info-soft);
+}
+
+.vt-alert[data-color='warning'] {
+  --vt-alert-accent: var(--vt-color-warning);
+  --vt-alert-accent-on: var(--vt-color-on-warning);
+  --vt-alert-accent-soft: var(--vt-color-warning-soft);
+}
+
+/* 默认主题/ Vuetify 用 error；danger 是 Vuetique 的别名，两者指向同一组令牌 */
+.vt-alert[data-color='danger'],
+.vt-alert[data-color='error'] {
+  --vt-alert-accent: var(--vt-color-danger);
+  --vt-alert-accent-on: var(--vt-color-on-danger);
+  --vt-alert-accent-soft: var(--vt-color-danger-soft);
+}
+
+/* ---------- density ---------- */
+.vt-alert[data-density='default'] {
+  padding-block: 16px;
+  border-radius: var(--vt-radius-lg);
+}
+
+.vt-alert[data-density='comfortable'] {
+  padding-block: 12px;
+}
+
+.vt-alert[data-density='compact'] {
+  padding-block: 8px;
+  border-radius: var(--vt-radius-xs);
+}
+
+/* ---------- underlay（tonal 叠色层） ---------- */
+.vt-alert__underlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.vt-alert[data-variant='tonal'] .vt-alert__underlay {
+  background-color: currentColor;
+  opacity: 0.16;
+}
+
+/* ---------- prepend（默认主题30px 方块 + 22px 图标） ---------- */
+.vt-alert__prepend {
+  display: flex;
+  flex: none;
+  grid-area: prepend;
+  align-items: center;
+  align-self: flex-start;
+  margin-inline-end: 16px;
+}
+
+.vt-alert[data-color] .vt-alert__prepend {
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: var(--vt-radius-md);
+}
+
+.vt-alert__prepend .vt-icon {
+  font-size: 1.375rem;
+}
+
+/* flat / elevated：反白底 + 语义色图标 + elevation 2 */
+.vt-alert[data-color][data-variant='flat'] .vt-alert__prepend,
+.vt-alert[data-color][data-variant='elevated'] .vt-alert__prepend {
+  background-color: var(--vt-color-text-on-accent);
+  box-shadow: var(--vt-elevation-2);
+}
+
+.vt-alert[data-color][data-variant='flat'] .vt-alert__prepend .vt-icon,
+.vt-alert[data-color][data-variant='elevated'] .vt-alert__prepend .vt-icon {
+  color: var(--vt-alert-accent);
+}
+
+/* tonal：实心语义色底 + 反白图标 */
+.vt-alert[data-color][data-variant='tonal'] .vt-alert__prepend {
+  background-color: var(--vt-alert-accent);
+}
+
+.vt-alert[data-color][data-variant='tonal'] .vt-alert__prepend .vt-icon {
+  color: var(--vt-alert-accent-on);
+}
+
+/* outlined：16% 同色底 + 语义色图标 */
+.vt-alert[data-color][data-variant='outlined'] .vt-alert__prepend {
+  background-color: var(--vt-alert-accent-soft);
+}
+
+.vt-alert[data-color][data-variant='outlined'] .vt-alert__prepend .vt-icon {
+  color: var(--vt-alert-accent);
+}
+
+/* text / plain：无底 + 语义色图标 */
+.vt-alert[data-color][data-variant='text'] .vt-alert__prepend .vt-icon,
+.vt-alert[data-color][data-variant='plain'] .vt-alert__prepend .vt-icon {
+  color: var(--vt-alert-accent);
+}
+
+/* ---------- content ---------- */
+.vt-alert__content {
+  grid-area: content;
+  align-self: center;
+  overflow: hidden;
+  line-height: 1.375rem;
+}
+
+/* ---------- close ---------- */
+.vt-alert__close {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 auto;
+  grid-area: close;
+  align-self: flex-start;
+  margin-inline-start: 16px;
+}
+
+.vt-alert__close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--vt-radius-xs);
+  cursor: pointer;
+  transition: background-color var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+.vt-alert__close-btn:hover {
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.vt-alert__close-btn:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 默认主题：关闭按钮图标固定 1.25rem */
+.vt-alert__close-btn .vt-icon {
+  font-size: 1.25rem;
+}
+
+/* ---------- VtAlertTitle ---------- */
+.vt-alert-title {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  font-size: var(--vt-typography-h5-size);
+  font-weight: var(--vt-typography-h5-weight);
+  line-height: 1.5rem;
+  letter-spacing: normal;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.vt-alert .vt-alert-title {
+  margin-block-end: 0.25rem;
+}

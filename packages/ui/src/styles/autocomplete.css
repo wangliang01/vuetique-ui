@@ -1,0 +1,187 @@
+/* ============================================================
+ * Autocomplete —— 默认皮肤样式（VtSelect 外壳 + 可编辑输入框）
+ * 仅使用 --vt-* 语义令牌，状态认 data-* 钩子。
+ * ============================================================ */
+
+.vt-autocomplete {
+  display: inline-block;
+}
+
+.vt-autocomplete__control {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 180px;
+  min-height: var(--vt-control-height-md);
+  padding: 0 12px;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  color: var(--vt-color-text);
+  background-color: var(--vt-color-surface);
+  border: 1px solid var(--vt-color-border-strong);
+  border-radius: var(--vt-radius-md);
+  transition: border-color var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+.vt-autocomplete__control[data-size='sm'] {
+  min-height: var(--vt-control-height-sm);
+  padding: 0 8px;
+  font-size: var(--vt-font-size-xs);
+}
+
+.vt-autocomplete__control[data-size='lg'] {
+  min-height: var(--vt-control-height-lg);
+  padding: 0 14px;
+  font-size: var(--vt-font-size-lg);
+}
+
+.vt-autocomplete__control:focus-within {
+  border-color: var(--vt-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vt-color-focus-ring) 22%, transparent);
+}
+
+.vt-autocomplete__control[data-invalid] {
+  border-color: var(--vt-color-danger);
+}
+
+.vt-autocomplete-input {
+  flex: 1;
+  min-width: 80px;
+  height: calc(var(--vt-control-height-md) - 2px);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.vt-autocomplete-input::placeholder {
+  color: var(--vt-color-text-subtle);
+}
+
+.vt-autocomplete-input:disabled {
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.vt-autocomplete__selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  order: -1;
+}
+
+/* 多选且未开启 chips 时，已选标题以文本形式排在输入框左侧 */
+.vt-autocomplete__selection-text {
+  order: -1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vt-autocomplete__clear {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--vt-color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--vt-radius-sm);
+  cursor: pointer;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.vt-autocomplete__clear:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+}
+
+.vt-autocomplete-content {
+  box-sizing: border-box;
+  min-width: 180px;
+  max-height: 320px;
+  padding: 4px;
+  overflow-y: auto;
+  font-family: var(--vt-font-family);
+  color: var(--vt-color-text);
+  background-color: var(--vt-color-surface-raised);
+  border: 1px solid var(--vt-color-border);
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(--vt-shadow-popover);
+  outline: none;
+  z-index: 1000;
+}
+
+.vt-autocomplete-item {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--vt-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.vt-autocomplete-item[data-highlighted]:not([data-disabled]) {
+  background-color: var(--vt-color-highlight);
+}
+
+.vt-autocomplete-item[data-state='checked'] {
+  color: var(--vt-color-primary);
+}
+
+.vt-autocomplete-item[data-disabled] {
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.vt-autocomplete__no-data {
+  margin: 0;
+  padding: 8px 10px;
+  color: var(--vt-color-text-subtle);
+  font-size: var(--vt-font-size-xs);
+}
+
+.vt-autocomplete__error {
+  margin: 4px 0 0;
+  color: var(--vt-color-danger);
+  font-size: var(--vt-font-size-xs);
+}
+
+.vt-autocomplete__prepend,
+.vt-autocomplete__append {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--vt-color-text-muted);
+}
+
+.vt-autocomplete__prepend {
+  margin-inline-end: 8px;
+}
+
+.vt-autocomplete__append {
+  margin-inline-start: 8px;
+}
+
+.vt-autocomplete__details {
+  margin-top: 4px;
+  color: var(--vt-color-text-muted);
+  font-size: var(--vt-font-size-xs);
+  line-height: 1.4;
+}
+
+.vt-autocomplete__messages[data-invalid] {
+  color: var(--vt-color-danger);
+}

@@ -1,0 +1,310 @@
+/* ============================================================
+ * SkeletonLoader —— 默认皮肤样式（VtSkeletonLoader）
+ *
+ * 对齐 Vuetify 3.6.13 VSkeletonLoader.sass / _variables.scss：
+ *   - 根：surface 底、4px 圆角、flex wrap
+ *   - 骨骼：flex 1 1 100%，底色 on-surface 12%（--vt-border-opacity）；
+ *     非 boilerplate 时 ::after 扫过 shimmer 渐变（1.5s infinite，translateX -100% → 100%）
+ *   - 各 data-type 的尺寸：avatar 48px 圆、button 36×64、chip 32×96、heading 高 24 圆角 12、
+ *     image 高 150、divider 高 2 圆角 1、text 高 12 圆角 6
+ *   - 连续 text 的宽度收窄：第 2 条 50%，第 3 条 70%（对齐 Vuetify）
+ *
+ * 规则：只认 data-vt-part / data-type / data-boilerplate / data-color，
+ * 不写具体色值，全部走 --vt-* 语义令牌。
+ * ============================================================ */
+
+.vt-skeleton-loader {
+  --vt-skeleton-bg: var(--vt-color-surface);
+  --vt-skeleton-bone-bg: color-mix(in srgb, var(--vt-color-text) 12%, transparent);
+  --vt-skeleton-shimmer: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--vt-color-surface) 30%, transparent),
+    transparent
+  );
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  box-sizing: border-box;
+  background: var(--vt-skeleton-bg);
+  border-radius: var(--vt-radius-xs);
+  vertical-align: top;
+}
+
+.vt-skeleton-loader[data-color='primary'] {
+  --vt-skeleton-bg: var(--vt-color-primary);
+}
+
+.vt-skeleton-loader[data-color='secondary'] {
+  --vt-skeleton-bg: var(--vt-color-secondary);
+}
+
+.vt-skeleton-loader[data-color='success'] {
+  --vt-skeleton-bg: var(--vt-color-success);
+}
+
+.vt-skeleton-loader[data-color='info'] {
+  --vt-skeleton-bg: var(--vt-color-info);
+}
+
+.vt-skeleton-loader[data-color='warning'] {
+  --vt-skeleton-bg: var(--vt-color-warning);
+}
+
+.vt-skeleton-loader[data-color='danger'],
+.vt-skeleton-loader[data-color='error'] {
+  --vt-skeleton-bg: var(--vt-color-danger);
+}
+
+.vt-skeleton-loader__bone {
+  position: relative;
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.vt-skeleton-loader__bone::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--vt-skeleton-shimmer);
+  transform: translateX(-100%);
+  animation: vt-skeleton-loading 1.5s infinite;
+  content: '';
+  pointer-events: none;
+}
+
+.vt-skeleton-loader[data-boilerplate] .vt-skeleton-loader__bone::after {
+  display: none;
+}
+
+@keyframes vt-skeleton-loading {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* 实体骨骼的底色（对应 Vuetify 的 text-background 列表） */
+.vt-skeleton-loader__bone[data-type='avatar'],
+.vt-skeleton-loader__bone[data-type='button'],
+.vt-skeleton-loader__bone[data-type='chip'],
+.vt-skeleton-loader__bone[data-type='divider'],
+.vt-skeleton-loader__bone[data-type='heading'],
+.vt-skeleton-loader__bone[data-type='image'],
+.vt-skeleton-loader__bone[data-type='ossein'],
+.vt-skeleton-loader__bone[data-type='text'] {
+  background: var(--vt-skeleton-bone-bg);
+}
+
+.vt-skeleton-loader__bone[data-type='ossein'] {
+  height: 100%;
+}
+
+/* ---------- avatar ---------- */
+.vt-skeleton-loader__bone[data-type='avatar'] {
+  flex: 0 1 auto;
+  width: 48px;
+  min-width: 48px;
+  max-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  margin: 8px 16px;
+  border-radius: 50%;
+}
+
+.vt-skeleton-loader__bone[data-type='avatar'] + .vt-skeleton-loader__bone {
+  flex: 1 1 auto;
+  margin-inline-start: 0;
+}
+
+.vt-skeleton-loader__bone[data-type='avatar'] + [data-type='sentences'] > [data-type='text'],
+.vt-skeleton-loader__bone[data-type='avatar'] + [data-type='paragraph'] > [data-type='text'] {
+  margin-inline-start: 0;
+}
+
+/* ---------- button ---------- */
+.vt-skeleton-loader__bone[data-type='button'] {
+  flex: 0 1 auto;
+  width: 64px;
+  max-width: 64px;
+  height: 36px;
+  margin: 16px;
+  border-radius: var(--vt-radius-xs);
+}
+
+.vt-skeleton-loader__bone[data-type='button'] + .vt-skeleton-loader__bone {
+  flex: 1 1 auto;
+  margin-inline-start: 0;
+}
+
+.vt-skeleton-loader__bone[data-type='button'] + [data-type='sentences'] > [data-type='text'],
+.vt-skeleton-loader__bone[data-type='button'] + [data-type='paragraph'] > [data-type='text'] {
+  margin-inline-start: 0;
+}
+
+/* ---------- chip ---------- */
+.vt-skeleton-loader__bone[data-type='chip'] {
+  flex: 0 1 auto;
+  width: 96px;
+  max-width: 96px;
+  height: 32px;
+  margin: 16px;
+  border-radius: 16px;
+}
+
+.vt-skeleton-loader__bone[data-type='chip'] + .vt-skeleton-loader__bone {
+  flex: 1 1 auto;
+  margin-inline-start: 0;
+}
+
+.vt-skeleton-loader__bone[data-type='chip'] + [data-type='sentences'] > [data-type='text'],
+.vt-skeleton-loader__bone[data-type='chip'] + [data-type='paragraph'] > [data-type='text'] {
+  margin-inline-start: 0;
+}
+
+/* ---------- divider ---------- */
+.vt-skeleton-loader__bone[data-type='divider'] {
+  height: 2px;
+  border-radius: 1px;
+}
+
+/* ---------- heading ---------- */
+.vt-skeleton-loader__bone[data-type='heading'] {
+  position: relative;
+  height: 24px;
+  margin: 16px;
+  border-radius: 12px;
+}
+
+.vt-skeleton-loader__bone[data-type='heading'] + [data-type='subtitle'] {
+  margin-top: -16px;
+}
+
+/* ---------- image ---------- */
+.vt-skeleton-loader__bone[data-type='image'] {
+  height: 150px;
+  border-radius: 0;
+}
+
+.vt-skeleton-loader__bone[data-type='card'] [data-type='image'] {
+  border-radius: 0;
+}
+
+/* ---------- list-item ---------- */
+.vt-skeleton-loader__bone[data-type='list-item'] {
+  margin: 16px;
+  border-radius: var(--vt-radius-xs);
+}
+
+.vt-skeleton-loader__bone[data-type='list-item'] [data-type='text'] {
+  margin: 0;
+}
+
+.vt-skeleton-loader__bone[data-type='list-item-avatar'],
+.vt-skeleton-loader__bone[data-type='list-item-two-line'],
+.vt-skeleton-loader__bone[data-type='list-item-avatar-two-line'],
+.vt-skeleton-loader__bone[data-type='list-item-three-line'],
+.vt-skeleton-loader__bone[data-type='list-item-avatar-three-line'] {
+  border-radius: var(--vt-radius-xs);
+}
+
+/* ---------- subtitle ---------- */
+.vt-skeleton-loader__bone[data-type='subtitle'] {
+  max-width: 70%;
+}
+
+.vt-skeleton-loader__bone[data-type='subtitle'] > [data-type='text'] {
+  height: 16px;
+  border-radius: 8px;
+}
+
+/* ---------- text ---------- */
+.vt-skeleton-loader__bone[data-type='text'] {
+  height: 12px;
+  margin: 16px;
+  border-radius: 6px;
+}
+
+.vt-skeleton-loader__bone[data-type='text'] + [data-type='text'] {
+  max-width: 50%;
+  margin-top: -8px;
+}
+
+.vt-skeleton-loader__bone[data-type='text'] + [data-type='text'] + [data-type='text'] {
+  max-width: 70%;
+}
+
+/* ---------- table ---------- */
+.vt-skeleton-loader__bone[data-type='table-thead'] {
+  justify-content: space-between;
+}
+
+.vt-skeleton-loader__bone[data-type='table-thead'] [data-type='heading'] {
+  max-width: 16px;
+  margin-top: 16px;
+}
+
+.vt-skeleton-loader__bone[data-type='table-row'] {
+  flex-wrap: nowrap;
+  justify-content: space-evenly;
+  align-items: baseline;
+  margin: 0 8px;
+}
+
+.vt-skeleton-loader__bone[data-type='table-row'] > [data-type='text'] {
+  margin-inline: 8px;
+}
+
+.vt-skeleton-loader__bone[data-type='table-row'] + [data-type='divider'] {
+  margin: 0 16px;
+}
+
+.vt-skeleton-loader__bone[data-type='table-tfoot'] {
+  flex-wrap: nowrap;
+}
+
+.vt-skeleton-loader__bone[data-type='table-tfoot'] > [data-type='text'] {
+  margin-top: 16px;
+}
+
+/* ---------- date-picker ---------- */
+.vt-skeleton-loader__bone[data-type='date-picker'] {
+  border-radius: inherit;
+}
+
+.vt-skeleton-loader__bone[data-type='date-picker-days'] {
+  flex-wrap: wrap;
+  margin: 16px;
+}
+
+.vt-skeleton-loader__bone[data-type='date-picker-days'] [data-type='avatar'] {
+  max-width: 100%;
+  margin: 4px;
+  border-radius: var(--vt-radius-xs);
+}
+
+.vt-skeleton-loader__bone[data-type='date-picker-options'] {
+  flex-wrap: nowrap;
+}
+
+.vt-skeleton-loader__bone[data-type='date-picker-options'] [data-type='text'] {
+  flex: 1 1 auto;
+}
+
+/* ---------- actions ---------- */
+.vt-skeleton-loader__bone[data-type='actions'] {
+  justify-content: end;
+}
+
+/* 减少动效偏好：关闭 shimmer */
+@media (prefers-reduced-motion: reduce) {
+  .vt-skeleton-loader__bone::after {
+    animation: none;
+  }
+}

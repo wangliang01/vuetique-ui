@@ -1,0 +1,315 @@
+/* ============================================================
+ * Card —— 默认皮肤样式（VtCard / VtCardItem / VtCardTitle /
+ * VtCardSubtitle / VtCardText / VtCardActions）
+ *
+ * 数值对齐 Vuetique 默认主题 对 Vuetify VCard 的覆盖（template/libs/vuetify/_variables.scss）：
+ *   $card-elevation: 6、$card-item-padding: 24px、$card-text-padding: 24px、
+ *   $card-actions-padding: 0 12px 12px、$card-title-font-size: h5 (1.125rem)、
+ *   $card-subtitle-font-size: 0.9375rem、$card-text-font-size: body-1 (0.9375rem)、
+ *   $card-title-line-height / $card-text-line-height: 1.375rem、$border-radius-root: 6px。
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态与变体只认 data-variant / data-color / data-border / data-rounded / data-* 钩子。
+ * ============================================================ */
+
+.vt-card {
+  /* 默认文字色：管理后台模板 $card-color = on-surface 70%（medium-emphasis-opacity） */
+  --vt-card-fg: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+  /* 语义色卡片：默认 surface 背景 + 默认文字色 */
+  --vt-card-accent: var(--vt-color-surface);
+  --vt-card-accent-on: var(--vt-card-fg);
+
+  position: relative;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  padding: 0;
+  font-family: var(--vt-font-family);
+  text-decoration: none;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--vt-color-border);
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(--vt-card-elevation, none);
+  transition-duration: 0.28s;
+  transition-property: box-shadow, opacity, background-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- variant ---------- */
+.vt-card[data-variant='elevated'],
+.vt-card[data-variant='flat'] {
+  color: var(--vt-card-accent-on);
+  background-color: var(--vt-card-accent);
+}
+
+.vt-card[data-variant='plain'],
+.vt-card[data-variant='outlined'],
+.vt-card[data-variant='text'],
+.vt-card[data-variant='tonal'] {
+  color: inherit;
+  background-color: transparent;
+}
+
+.vt-card[data-variant='plain'] {
+  opacity: 0.62;
+}
+
+.vt-card[data-variant='plain']:hover,
+.vt-card[data-variant='plain']:focus {
+  opacity: 1;
+}
+
+/* 管理后台模板 _components.scss：没有语义色的 outlined 边框用 --v-border-color 12% 叠底 */
+.vt-card[data-variant='outlined'] {
+  border-width: thin;
+  border-color: currentColor;
+}
+
+.vt-card[data-variant='outlined']:not([data-color]) {
+  border-color: var(--vt-color-border);
+}
+
+.vt-card[data-variant='tonal'] .vt-card__underlay {
+  background-color: currentColor;
+  opacity: 0.16; /* 管理后台模板 activated-opacity */
+}
+
+/* ---------- color（语义色） ---------- */
+.vt-card[data-variant='plain'][data-color],
+.vt-card[data-variant='outlined'][data-color],
+.vt-card[data-variant='text'][data-color],
+.vt-card[data-variant='tonal'][data-color] {
+  color: var(--vt-card-accent);
+}
+
+.vt-card[data-color='primary'] {
+  --vt-card-accent: var(--vt-color-primary);
+  --vt-card-accent-on: var(--vt-color-on-primary);
+}
+
+.vt-card[data-color='secondary'] {
+  --vt-card-accent: var(--vt-color-secondary);
+  --vt-card-accent-on: var(--vt-color-on-secondary);
+}
+
+.vt-card[data-color='success'] {
+  --vt-card-accent: var(--vt-color-success);
+  --vt-card-accent-on: var(--vt-color-on-success);
+}
+
+.vt-card[data-color='info'] {
+  --vt-card-accent: var(--vt-color-info);
+  --vt-card-accent-on: var(--vt-color-on-info);
+}
+
+.vt-card[data-color='warning'] {
+  --vt-card-accent: var(--vt-color-warning);
+  --vt-card-accent-on: var(--vt-color-on-warning);
+}
+
+.vt-card[data-color='danger'] {
+  --vt-card-accent: var(--vt-color-danger);
+  --vt-card-accent-on: var(--vt-color-on-danger);
+}
+
+/* ---------- border / rounded ---------- */
+.vt-card[data-border] {
+  border-width: thin;
+}
+
+.vt-card[data-rounded='0'] {
+  border-radius: 0;
+}
+
+.vt-card[data-rounded='sm'] {
+  border-radius: var(--vt-radius-sm);
+}
+
+.vt-card[data-rounded='lg'] {
+  border-radius: var(--vt-radius-lg);
+}
+
+.vt-card[data-rounded='xl'] {
+  border-radius: calc(var(--vt-radius-md) * 6);
+}
+
+.vt-card[data-rounded='pill'] {
+  border-radius: var(--vt-radius-full);
+}
+
+.vt-card[data-rounded='circle'] {
+  border-radius: 50%;
+}
+
+.vt-card[data-rounded='shaped'] {
+  border-radius: calc(var(--vt-radius-md) * 5) 0;
+}
+
+/* ---------- disabled / loading ---------- */
+.vt-card[data-disabled] {
+  pointer-events: none;
+  user-select: none;
+}
+
+.vt-card[data-disabled] > :not(.vt-card__loader) {
+  opacity: 0.6; /* 管理后台模板 $card-disabled-opacity */
+}
+
+.vt-card__loader {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--vt-color-primary-soft);
+}
+
+.vt-card__loader-bar {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background-color: var(--vt-color-primary);
+  animation: vt-card-loader 1.2s ease-in-out infinite;
+}
+
+@keyframes vt-card-loader {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 350% 0;
+  }
+}
+
+/* ---------- underlay（tonal 叠色层） ---------- */
+.vt-card__underlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ---------- VtCardItem ---------- */
+.vt-card-item {
+  display: grid;
+  flex: none;
+  grid-template-areas: 'prepend content append';
+  grid-template-columns: max-content auto max-content;
+  align-items: center;
+  padding: 24px;
+}
+
+.vt-card-item + .vt-card-text {
+  padding-top: 0;
+}
+
+.vt-card-item__prepend,
+.vt-card-item__append {
+  display: flex;
+  align-items: center;
+}
+
+.vt-card-item__prepend {
+  grid-area: prepend;
+  padding-inline-end: 0.5rem;
+}
+
+.vt-card-item__append {
+  grid-area: append;
+  padding-inline-start: 0.5rem;
+}
+
+.vt-card-item__content {
+  align-self: center;
+  grid-area: content;
+  overflow: hidden;
+}
+
+/* ---------- VtCardTitle ---------- */
+.vt-card-title {
+  display: block;
+  flex: none;
+  min-width: 0;
+  padding: 0.5rem 1rem;
+  font-size: var(--vt-typography-h5-size);
+  font-weight: var(--vt-typography-h5-weight);
+  line-height: var(--vt-typography-h5-line-height);
+  letter-spacing: var(--vt-typography-h6-letter-spacing);
+  color: color-mix(in srgb, var(--vt-color-on-background) 90%, transparent);
+  hyphens: auto;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+  word-break: normal;
+  word-wrap: break-word;
+}
+
+.vt-card-item .vt-card-title {
+  padding: 0;
+}
+
+.vt-card-title + .vt-card-text,
+.vt-card-title + .vt-card-actions {
+  padding-top: 0;
+}
+
+/* ---------- VtCardSubtitle ---------- */
+.vt-card-subtitle {
+  display: block;
+  flex: none;
+  padding: 0 1rem;
+  font-size: var(--vt-typography-subtitle-1-size);
+  font-weight: var(--vt-typography-body-2-weight);
+  line-height: var(--vt-typography-subtitle-1-line-height);
+  letter-spacing: var(--vt-typography-body-2-letter-spacing);
+  color: color-mix(in srgb, var(--vt-color-on-background) 55%, transparent);
+  opacity: var(--vt-card-subtitle-opacity, 1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.vt-card-item .vt-card-subtitle {
+  padding: 0;
+}
+
+/* ---------- VtCardText ---------- */
+.vt-card-text {
+  flex: 1 1 auto;
+  padding: 24px;
+  font-size: var(--vt-typography-body-1-size);
+  font-weight: var(--vt-typography-body-2-weight);
+  line-height: var(--vt-typography-body-1-line-height);
+  letter-spacing: var(--vt-typography-body-2-letter-spacing);
+  opacity: var(--vt-card-text-opacity, 1);
+  text-transform: none;
+}
+
+.vt-card-text + .vt-card-text {
+  padding-block-start: 0 !important;
+}
+
+/* ---------- VtCardActions ---------- */
+.vt-card-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 0 12px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-card {
+    transition: none;
+  }
+
+  .vt-card__loader-bar {
+    animation-duration: 3.6s;
+  }
+}

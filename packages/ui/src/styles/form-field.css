@@ -1,0 +1,62 @@
+/* ============================================================
+ * FormField —— 默认皮肤样式
+ * 结构：label → 控件（默认插槽）→ description → error。
+ * 状态只认 data-invalid / data-disabled。
+ * ============================================================ */
+
+.vt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--vt-font-family);
+}
+
+.vt-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--vt-font-size-md);
+  font-weight: var(--vt-font-weight-medium);
+  line-height: 1.4;
+  color: var(--vt-color-text);
+}
+
+.vt-field__required {
+  color: var(--vt-color-danger);
+}
+
+/* 选择器带上 .vt-field 前缀（特异性 0,2,0）：宿主页面常见的 `.xx p { margin: 16px 0 }` 这类
+ * 后代元素规则（如文档站的 .vp-doc p，0,1,1）会盖过描述文字，导致它被撑开 */
+.vt-field .vt-field__description {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--vt-font-size-xs);
+  line-height: 1.5;
+  color: var(--vt-color-text-muted);
+}
+
+.vt-field .vt-field__error {
+  margin: 0;
+  font-size: var(--vt-font-size-xs);
+  line-height: 1.5;
+  color: var(--vt-color-danger);
+}
+
+.vt-field__details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vt-field__counter {
+  margin-left: auto;
+  font-size: var(--vt-font-size-xs);
+  line-height: 1.5;
+  color: var(--vt-color-text-muted);
+}
+
+.vt-field[data-disabled] .vt-field__label {
+  opacity: var(--vt-disabled-opacity);
+}

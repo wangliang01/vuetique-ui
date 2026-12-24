@@ -1,0 +1,113 @@
+/* ============================================================
+ * Icon —— VtIcon 默认皮肤样式
+ *
+ * 对齐 Vuetify VIcon 与 默认主题覆盖：
+ *   尺寸 1em × 1em；档位字号走 data-size（默认 default = 1.5em，乘 --vt-icon-size-multiplier），
+ *   数字 / CSS 长度由内联 font-size 控制、
+ *   颜色 currentColor（自定义颜色写入 --vt-icon-color，语义色映射 --vt-color-* 令牌）、
+ *   start / end 间距 8px、disabled 不透明度 0.38。
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态与变体只认 data-color / data-start / data-end / data-clickable / data-disabled 钩子。
+ * ============================================================ */
+
+.vt-icon {
+  --vt-icon-size-multiplier: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  color: var(--vt-icon-color, inherit);
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ---------- size（对齐 Vuetify VIcon：档位 × --vt-icon-size-multiplier） ---------- */
+.vt-icon[data-size='x-small'] {
+  font-size: calc(var(--vt-icon-size-multiplier) * 1em);
+}
+
+.vt-icon[data-size='small'] {
+  font-size: calc(var(--vt-icon-size-multiplier) * 1.25em);
+}
+
+.vt-icon[data-size='default'] {
+  font-size: calc(var(--vt-icon-size-multiplier) * 1.5em);
+}
+
+.vt-icon[data-size='large'] {
+  font-size: calc(var(--vt-icon-size-multiplier) * 1.75em);
+}
+
+.vt-icon[data-size='x-large'] {
+  font-size: calc(var(--vt-icon-size-multiplier) * 2em);
+}
+
+.vt-icon > svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* ---------- color（语义色） ---------- */
+.vt-icon[data-color='primary'] {
+  --vt-icon-color: var(--vt-color-primary);
+}
+
+.vt-icon[data-color='secondary'] {
+  --vt-icon-color: var(--vt-color-secondary);
+}
+
+.vt-icon[data-color='success'] {
+  --vt-icon-color: var(--vt-color-success);
+}
+
+.vt-icon[data-color='info'] {
+  --vt-icon-color: var(--vt-color-info);
+}
+
+.vt-icon[data-color='warning'] {
+  --vt-icon-color: var(--vt-color-warning);
+}
+
+.vt-icon[data-color='danger'] {
+  --vt-icon-color: var(--vt-color-danger);
+}
+
+/* Vuetify 主题里 error 即危险色 */
+.vt-icon[data-color='error'] {
+  --vt-icon-color: var(--vt-color-danger);
+}
+
+.vt-icon[data-color='high-emphasis'] {
+  --vt-icon-color: var(--vt-color-text);
+}
+
+.vt-icon[data-color='medium-emphasis'] {
+  --vt-icon-color: var(--vt-color-text-muted);
+}
+
+.vt-icon[data-color='disabled'] {
+  --vt-icon-color: var(--vt-color-text-disabled);
+}
+
+/* ---------- start / end 间距 ---------- */
+.vt-icon[data-start] {
+  margin-inline-end: 8px;
+}
+
+.vt-icon[data-end] {
+  margin-inline-start: 8px;
+}
+
+/* ---------- clickable / disabled ---------- */
+.vt-icon[data-clickable] {
+  cursor: pointer;
+}
+
+.vt-icon[data-disabled] {
+  pointer-events: none;
+  opacity: 0.38;
+}

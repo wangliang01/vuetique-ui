@@ -1,0 +1,255 @@
+/* ============================================================
+ * NavigationDrawer / Breadcrumbs / Overlay —— 默认皮肤样式
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 结构只认 data-vt-part 钩子与 data-state / data-* 状态（不认其它组件的类名）。
+ * 尺寸（抽屉 width、浮层 z-index）由组件写在根元素的内联 style 上。
+ * ============================================================ */
+
+/* ---------- Overlay：对齐 Vuetify VOverlay.css 的定位与遮罩 ---------- */
+.vt-overlay {
+  position: fixed;
+  inset: 0;
+  /* 默认层级在组件内联 style（zIndex 默认 2000，对齐 Vuetify VOverlay） */
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  /* 根节点不拦截事件，只有遮罩与内容可交互（Vuetify .v-overlay pointer-events: none） */
+  pointer-events: none;
+}
+
+/* Vuetify .v-overlay--absolute / --contained：相对父容器定位 */
+.vt-overlay[data-absolute],
+.vt-overlay[data-contained] {
+  position: absolute;
+}
+
+.vt-overlay__scrim {
+  position: fixed;
+  inset: 0;
+  /* 默认主题覆盖：遮罩背景走 --vt-color-overlay-scrim 令牌，默认不透明度 0.32（Vuetify VOverlay） */
+  background: var(--vt-color-overlay-scrim);
+  opacity: 0.32;
+  pointer-events: auto;
+}
+
+/* Vuetify .v-overlay--contained .v-overlay__scrim { position: absolute } */
+.vt-overlay[data-absolute] .vt-overlay__scrim,
+.vt-overlay[data-contained] .vt-overlay__scrim {
+  position: absolute;
+}
+
+/* Vuetify .v-overlay__content：可交互、无轮廓；用 display: contents 让内容直接参与外层 flex 居中 */
+.vt-overlay__content {
+  position: relative;
+  display: contents;
+  pointer-events: auto;
+  outline: none;
+}
+
+.vt-overlay__content > * {
+  pointer-events: auto;
+}
+
+/* ---------- NavigationDrawer：对齐 Vuetify VNavigationDrawer.css ---------- */
+.vt-navigation-drawer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: 100%;
+  max-width: 100%;
+  background: var(--vt-color-surface);
+  color: var(--vt-color-on-surface);
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-typography-body-1-size);
+  line-height: var(--vt-typography-body-1-line-height);
+  /* 基础边框宽度 0；所在边的细边框由 data-location 规则补齐（Vuetify 同款） */
+  border-style: solid;
+  border-width: 0;
+  border-color: var(--vt-color-border);
+  /* 阴影由组件按 elevation 写入 --vt-navigation-drawer-elevation（temporary 打开默认 8，对齐 默认主题） */
+  box-shadow: var(--vt-navigation-drawer-elevation, none);
+  pointer-events: auto;
+  outline: none;
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Vuetify .v-navigation-drawer__content */
+.vt-navigation-drawer__content {
+  flex: 0 1 auto;
+  height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ---------- 所在边：位置与默认细边框（Vuetify --left/--right/--top/--bottom） ---------- */
+.vt-navigation-drawer[data-location='start'] {
+  margin-inline-end: auto;
+  border-inline-end-width: thin;
+}
+
+.vt-navigation-drawer[data-location='end'] {
+  margin-inline-start: auto;
+  border-inline-start-width: thin;
+}
+
+.vt-navigation-drawer[data-location='top'],
+.vt-navigation-drawer[data-location='bottom'] {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.vt-navigation-drawer[data-location='top'] {
+  margin-block-end: auto;
+  border-block-end-width: thin;
+}
+
+.vt-navigation-drawer[data-location='bottom'] {
+  margin-block-start: auto;
+  border-block-start-width: thin;
+}
+
+/* temporary 抽屉位于 .vt-overlay 的 flex 行内：start/end 拉伸满高，top/bottom 贴边 */
+.vt-navigation-drawer[data-temporary] {
+  align-self: stretch;
+}
+
+.vt-navigation-drawer[data-temporary][data-location='top'] {
+  align-self: flex-start;
+}
+
+.vt-navigation-drawer[data-temporary][data-location='bottom'] {
+  align-self: flex-end;
+}
+
+/* ---------- border 变体（Vuetify useBorder 的 border / border-none / border-0 / border-*） ---------- */
+.vt-navigation-drawer[data-border='all'],
+.vt-navigation-drawer[data-border='thin'] {
+  border-width: thin;
+  box-shadow: none;
+}
+
+.vt-navigation-drawer[data-border='md'] {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+.vt-navigation-drawer[data-border='lg'] {
+  border-width: 4px;
+  box-shadow: none;
+}
+
+.vt-navigation-drawer[data-border='xl'] {
+  border-width: 8px;
+  box-shadow: none;
+}
+
+.vt-navigation-drawer[data-border='none'] {
+  border-style: none;
+}
+
+.vt-navigation-drawer[data-border='0'] {
+  border-width: 0;
+}
+
+/* Vuetify .v-navigation-drawer--floating { border: none } */
+.vt-navigation-drawer[data-floating] {
+  border: none;
+}
+
+/* absolute：非 temporary 时相对最近定位祖先铺满所在边（temporary 由 .vt-overlay[data-absolute] 承担） */
+.vt-navigation-drawer[data-absolute]:not([data-temporary]) {
+  position: absolute;
+  inset-block: 0;
+}
+
+.vt-navigation-drawer[data-absolute]:not([data-temporary])[data-location='start'] {
+  inset-inline-start: 0;
+}
+
+.vt-navigation-drawer[data-absolute]:not([data-temporary])[data-location='end'] {
+  inset-inline-end: 0;
+}
+
+.vt-navigation-drawer[data-absolute]:not([data-temporary])[data-location='top'] {
+  inset-block-start: 0;
+  inset-block-end: auto;
+  inset-inline: 0;
+}
+
+.vt-navigation-drawer[data-absolute]:not([data-temporary])[data-location='bottom'] {
+  inset-block-end: 0;
+  inset-block-start: auto;
+  inset-inline: 0;
+}
+
+/* ---------- Breadcrumbs：对齐 Vuetify VBreadcrumbs.css ---------- */
+.vt-breadcrumbs {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 16px 12px;
+  color: var(--vt-color-text);
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-typography-body-1-size);
+  line-height: var(--vt-typography-subtitle-2-line-height);
+}
+
+.vt-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vt-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.vt-breadcrumbs__item[data-active] {
+  color: var(--vt-color-text-muted);
+}
+
+/* Vuetify .v-breadcrumbs-item--disabled { opacity: var(--v-disabled-opacity); pointer-events: none } */
+.vt-breadcrumbs__item[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+  pointer-events: none;
+}
+
+.vt-breadcrumbs__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vt-breadcrumbs__link:hover {
+  text-decoration: underline;
+}
+
+.vt-breadcrumbs__link[aria-disabled='true'] {
+  pointer-events: none;
+}
+
+.vt-breadcrumbs__text {
+  color: inherit;
+}
+
+/* Vuetify .v-breadcrumbs-divider { display: inline-block; padding: 0 8px } */
+.vt-breadcrumbs__divider {
+  display: inline-block;
+  padding: 0 8px;
+  color: var(--vt-color-text-subtle);
+  vertical-align: middle;
+  user-select: none;
+}

@@ -1,0 +1,296 @@
+/* ============================================================
+ * Chip —— 默认皮肤样式（Vuetify VChip API + Vuetique 默认主题 外观）
+ *
+ * 规则：
+ *   1. 不写具体色值，全部走 --vt-* 语义令牌；自定义颜色由组件以内联局部变量传入。
+ *   2. 只认组件输出的 data-variant / data-color / data-size / data-label /
+ *      data-clickable / data-disabled 钩子。
+ *   3. 数值对齐 Vuetify 3.6.13 VChip 与 Vuetique 默认主题 覆写：
+ *      - 高度 x-small 20 / small 24 / default 32 / large 38 / x-large 44
+ *      - 字号 13px（x-small / small / default）、15px（large）、17px（x-large）；
+ *        字重 500、行高 20px；无 color 时文字 on-surface 90%
+ *      - 圆角默认胶囊 9999px；label（默认主题默认 true）6px，small / x-small 4px
+ *      - tonal 叠层 8%，有 color 时 16%；elevated / flat 无 color 时 on-surface 8% 叠底，
+ *        默认主题将 chip 阴影置 0
+ *      - 关闭按钮：default / large / x-large 20px，small / x-small 16px；
+ *        margin-inline 4px -6px，图标 70% 不透明
+ *      - 禁用：opacity 0.3、pointer-events none
+ * ============================================================ */
+
+.vt-chip {
+  /* 默认尺寸（default 档，其余 data-size 覆盖） */
+  --vt-chip-height: 32px;
+  --vt-chip-padding-inline: 12px;
+  --vt-chip-font-size: 0.8125rem;
+  --vt-chip-close-size: 20px;
+
+  /* 语义 / 自定义颜色（由 data-color 或内联局部变量覆盖） */
+  --vt-chip-fg: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  --vt-chip-accent: var(--vt-chip-fg);
+  --vt-chip-on-accent: var(--vt-chip-fg);
+  --vt-chip-bg: color-mix(in srgb, var(--vt-color-on-surface) 8%, transparent);
+  --vt-chip-border: var(--vt-color-border);
+  --vt-chip-activated-opacity: 0.08;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  height: var(--vt-chip-height);
+  padding: 0 var(--vt-chip-padding-inline);
+  overflow: hidden;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-chip-font-size);
+  font-weight: var(--vt-font-weight-medium);
+  line-height: 1.25rem;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: middle;
+  color: var(--vt-chip-accent);
+  background-color: transparent;
+  border: 0 solid var(--vt-chip-border);
+  border-radius: var(--vt-radius-full);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 尺寸：Vuetify 基准 + 默认主题覆盖（small 24px / x-small 13px 字号） ---------- */
+.vt-chip[data-size='x-small'] {
+  --vt-chip-height: 20px;
+  --vt-chip-padding-inline: 8px;
+  --vt-chip-font-size: 0.8125rem;
+  --vt-chip-close-size: 16px;
+}
+
+.vt-chip[data-size='small'] {
+  --vt-chip-height: 24px;
+  --vt-chip-padding-inline: 10px;
+  --vt-chip-font-size: 0.8125rem;
+  --vt-chip-close-size: 16px;
+}
+
+.vt-chip[data-size='default'] {
+  --vt-chip-height: 32px;
+  --vt-chip-padding-inline: 12px;
+  --vt-chip-font-size: 0.8125rem;
+  --vt-chip-close-size: 20px;
+}
+
+.vt-chip[data-size='large'] {
+  --vt-chip-height: 38px;
+  --vt-chip-padding-inline: 14px;
+  --vt-chip-font-size: 0.9375rem;
+  --vt-chip-close-size: 20px;
+}
+
+.vt-chip[data-size='x-large'] {
+  --vt-chip-height: 44px;
+  --vt-chip-padding-inline: 17px;
+  --vt-chip-font-size: 1.0625rem;
+  --vt-chip-close-size: 20px;
+}
+
+/* ---------- label：默认主题默认 true，6px 圆角；small / x-small 4px ---------- */
+.vt-chip[data-label] {
+  border-radius: var(--vt-radius-md);
+}
+
+.vt-chip[data-label][data-size='small'],
+.vt-chip[data-label][data-size='x-small'] {
+  border-radius: var(--vt-radius-sm);
+}
+
+.vt-chip[data-label][data-size='x-small'] {
+  --vt-chip-padding-inline: 10px;
+}
+
+/* ---------- 语义色（error 与 danger 共用 danger 令牌） ---------- */
+.vt-chip[data-color] {
+  --vt-chip-accent: var(--vt-chip-color);
+  --vt-chip-on-accent: var(--vt-chip-on-color);
+  --vt-chip-bg: var(--vt-chip-color);
+  --vt-chip-border: currentColor;
+  --vt-chip-activated-opacity: 0.16;
+}
+
+.vt-chip[data-color='primary'] {
+  --vt-chip-color: var(--vt-color-primary);
+  --vt-chip-on-color: var(--vt-color-on-primary);
+}
+
+.vt-chip[data-color='secondary'] {
+  --vt-chip-color: var(--vt-color-secondary);
+  --vt-chip-on-color: var(--vt-color-on-secondary);
+}
+
+.vt-chip[data-color='success'] {
+  --vt-chip-color: var(--vt-color-success);
+  --vt-chip-on-color: var(--vt-color-on-success);
+}
+
+.vt-chip[data-color='info'] {
+  --vt-chip-color: var(--vt-color-info);
+  --vt-chip-on-color: var(--vt-color-on-info);
+}
+
+.vt-chip[data-color='warning'] {
+  --vt-chip-color: var(--vt-color-warning);
+  --vt-chip-on-color: var(--vt-color-on-warning);
+}
+
+.vt-chip[data-color='danger'],
+.vt-chip[data-color='error'] {
+  --vt-chip-color: var(--vt-color-danger);
+  --vt-chip-on-color: var(--vt-color-on-danger);
+}
+
+/* ---------- 变体 ---------- */
+.vt-chip[data-variant='elevated'],
+.vt-chip[data-variant='flat'] {
+  color: var(--vt-chip-on-accent);
+  background-color: var(--vt-chip-bg);
+}
+
+.vt-chip[data-variant='tonal'],
+.vt-chip[data-variant='outlined'],
+.vt-chip[data-variant='text'],
+.vt-chip[data-variant='plain'] {
+  color: var(--vt-chip-accent);
+  background-color: transparent;
+}
+
+.vt-chip[data-variant='outlined'] {
+  border-width: 1px;
+  border-color: var(--vt-chip-border);
+}
+
+.vt-chip[data-variant='tonal'] .vt-chip__underlay {
+  background-color: currentColor;
+  opacity: var(--vt-chip-activated-opacity);
+}
+
+.vt-chip[data-variant='plain'] {
+  opacity: 0.26;
+}
+
+.vt-chip[data-variant='plain']:hover,
+.vt-chip[data-variant='plain']:focus-visible {
+  opacity: 1;
+}
+
+.vt-chip[data-variant='plain'] .vt-chip__overlay {
+  display: none;
+}
+
+/* ---------- overlay / underlay ---------- */
+.vt-chip__overlay,
+.vt-chip__underlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.vt-chip__overlay {
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.vt-chip[data-clickable]:hover > .vt-chip__overlay {
+  opacity: 0.06;
+}
+
+.vt-chip[data-clickable]:focus-visible > .vt-chip__overlay {
+  opacity: 0.1;
+}
+
+/* ---------- 交互与禁用 ---------- */
+.vt-chip[data-clickable] {
+  cursor: pointer;
+  user-select: none;
+}
+
+.vt-chip:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.vt-chip[data-disabled] {
+  opacity: 0.3;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- 内部结构 ---------- */
+.vt-chip__prepend,
+.vt-chip__append,
+.vt-chip__content,
+.vt-chip__close {
+  display: inline-flex;
+  align-items: center;
+}
+
+.vt-chip__content {
+  min-width: 0;
+}
+
+/* 默认主题：默认内容里的图标固定 20px */
+.vt-chip__content .vt-icon {
+  font-size: 20px;
+}
+
+/* Vuetify：chip 内图标为字号的 1.5em × (18/21) ≈ 1.2857em */
+.vt-chip__icon {
+  font-size: calc(var(--vt-chip-font-size) * 1.2857);
+}
+
+.vt-chip__prepend .vt-chip__icon {
+  margin-inline: calc(var(--vt-chip-padding-inline) * -0.5)
+    calc(var(--vt-chip-padding-inline) * 0.5);
+}
+
+.vt-chip__append .vt-chip__icon {
+  margin-inline: calc(var(--vt-chip-padding-inline) * 0.5)
+    calc(var(--vt-chip-padding-inline) * -0.5);
+}
+
+.vt-chip__close {
+  flex: 0 1 auto;
+  justify-content: center;
+  max-width: var(--vt-chip-close-size);
+  max-height: var(--vt-chip-close-size);
+  margin-inline: 4px -6px;
+  padding: 0;
+  color: inherit;
+  font-size: var(--vt-chip-close-size);
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  border-radius: var(--vt-radius-full);
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+}
+
+.vt-chip__close-icon {
+  font-size: inherit;
+  opacity: 0.7;
+}
+
+.vt-chip__close:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.vt-chip__close:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-chip__overlay {
+    transition: none;
+  }
+}

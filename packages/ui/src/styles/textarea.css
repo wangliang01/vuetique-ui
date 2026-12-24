@@ -1,0 +1,42 @@
+/* VtTextarea uses the VtTextField shell and keeps native textarea sizing. */
+.vt-textarea .vt-text-field__field {
+  padding-inline: 0;
+}
+
+.vt-textarea .vt-text-field__main {
+  align-items: stretch;
+}
+
+/* Vuetify 的 textarea 就是 .v-field__input 本身，内容内边距与文本框同一套令牌。 */
+.vt-textarea textarea.vt-text-field__input {
+  flex: 1 1 auto;
+  align-self: stretch;
+  padding-inline: var(--vt-text-field-padding-x);
+  resize: vertical;
+  white-space: pre-wrap;
+}
+
+/* Vuetify：textarea 的 label 静止时钉在 --v-input-padding-top 处
+ * （= --vt-text-field-input-padding-top；default 12 / comfortable 7 / compact 3，
+ * plain·underlined 为 14 / 7 / 3），激活后交给 text-field.css 的通用上浮规则。 */
+.vt-textarea .vt-text-field__label {
+  inset-inline-start: var(--vt-text-field-padding-x);
+  top: var(--vt-text-field-input-padding-top);
+  transform: none;
+}
+
+.vt-textarea--no-resize textarea.vt-text-field__input {
+  resize: none;
+}
+
+.vt-textarea__sizer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}

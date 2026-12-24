@@ -1,0 +1,168 @@
+/* ============================================================
+ * BtnToggle / BtnGroup —— 默认皮肤样式（Vuetify VBtnGroup + Vuetique 默认主题 覆写）
+ *
+ * 规则：
+ *   1. 不写具体色值，全部走 --vt-* 语义令牌。
+ *   2. 只认 data-vt-part / data-variant / data-density / data-divided / data-active /
+ *      data-icon / data-disabled 钩子。
+ *   3. 数值对齐 管理后台模板 _button.scss 的 `body .v-btn-group.v-btn-toggle` 覆写：
+ *      容器 padding 7px + 1px 边框，高 66 / 58 / 50px（default / comfortable / compact）；
+ *      组内按钮 52 / 44 / 36px 方形、圆角 8 / 6 / 4px；图标 1.5rem，未选中 medium-emphasis、
+ *      选中 high-emphasis；选中态叠 8% currentColor（激活不透明度 .08）。
+ *      与 默认主题的一处差异：保留 Vuetify 的 border-inline 处理，使 divided 分隔线生效。
+ * ============================================================ */
+
+/* ---------- VBtnGroup 基础（Vuetify VBtnGroup.css） ---------- */
+.vt-btn-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  vertical-align: middle;
+  border: 0 solid var(--vt-color-border);
+  border-color: var(--vt-color-border);
+  border-radius: var(--vt-radius-sm);
+  background: transparent;
+  color: var(--vt-color-on-surface);
+}
+
+.vt-btn-group[data-density='default'] {
+  height: 48px;
+}
+
+.vt-btn-group[data-density='comfortable'] {
+  height: 40px;
+}
+
+.vt-btn-group[data-density='compact'] {
+  height: 36px;
+}
+
+.vt-btn-group > .vt-btn {
+  border-radius: 0;
+  border-color: inherit;
+}
+
+.vt-btn-group > .vt-btn:not(:last-child) {
+  border-inline-end: none;
+}
+
+.vt-btn-group > .vt-btn:not(:first-child) {
+  border-inline-start: none;
+}
+
+.vt-btn-group > .vt-btn:first-child {
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+
+.vt-btn-group > .vt-btn:last-child {
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.vt-btn-group[data-divided] > .vt-btn:not(:last-child) {
+  border-inline-end-width: 1px;
+  border-inline-end-style: solid;
+  border-inline-end-color: var(--vt-color-border);
+}
+
+/* ---------- VBtnToggle（默认主题覆写） ---------- */
+.vt-btn-group.vt-btn-toggle {
+  --vt-btn-toggle-size: 52px;
+  --vt-btn-toggle-radius: var(--vt-radius-lg);
+  height: 66px;
+  padding: 7px;
+  border: 1px solid var(--vt-color-border);
+}
+
+.vt-btn-group.vt-btn-toggle[data-density='comfortable'] {
+  --vt-btn-toggle-size: 44px;
+  --vt-btn-toggle-radius: var(--vt-radius-md);
+  height: 58px;
+}
+
+.vt-btn-group.vt-btn-toggle[data-density='compact'] {
+  --vt-btn-toggle-size: 36px;
+  --vt-btn-toggle-radius: var(--vt-radius-sm);
+  height: 50px;
+}
+
+.vt-btn-group.vt-btn-toggle > .vt-btn {
+  width: var(--vt-btn-toggle-size);
+  height: var(--vt-btn-toggle-size);
+  border-radius: var(--vt-btn-toggle-radius);
+}
+
+/* 分段控件之间留一点间隙，多选相邻时不会粘成一片 */
+.vt-btn-group.vt-btn-toggle {
+  gap: 4px;
+}
+
+/* 未选中的 neutral tonal 按钮不铺灰底，只保留轻文字色；选中项才显示主题色 */
+.vt-btn-group.vt-btn-toggle
+  > .vt-btn[data-color='default'][data-variant='tonal']:not([data-active]) {
+  --vt-btn-bg: transparent;
+  --vt-btn-fg: var(--vt-color-text-muted);
+  --vt-btn-hover-bg: color-mix(in srgb, var(--vt-color-on-surface) 7%, transparent);
+  --vt-btn-active-bg: color-mix(in srgb, var(--vt-color-on-surface) 12%, transparent);
+  --vt-btn-soft: transparent;
+}
+
+/* 分组容器边框色被按钮继承（outlined 变体的边框不用 currentColor，而是组边框色） */
+.vt-btn-group.vt-btn-toggle > .vt-btn[data-variant='outlined'] {
+  border-color: inherit;
+}
+
+/* 图标按钮：1.5rem 图标，未选中 medium-emphasis，选中 high-emphasis */
+.vt-btn-group.vt-btn-toggle > .vt-btn[data-icon] .vt-btn__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.5rem;
+  color: var(--vt-color-text-muted);
+}
+
+.vt-btn-group.vt-btn-toggle > .vt-btn[data-icon][data-active] .vt-btn__icon {
+  color: var(--vt-color-text);
+}
+
+/* 选中态：8% currentColor 叠层（默认主题--v-activated-opacity: .08）；plain 不叠 */
+.vt-btn-group.vt-btn-toggle
+  > .vt-btn[data-active]:not([data-disabled]):not([data-variant='plain'])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0.08;
+  pointer-events: none;
+  transition: opacity 0.135s ease;
+}
+
+.vt-btn-group.vt-btn-toggle
+  > .vt-btn[data-active]:not([data-disabled]):not([data-variant='plain']):hover::after,
+.vt-btn-group.vt-btn-toggle
+  > .vt-btn[data-active]:not([data-disabled]):not([data-variant='plain']):focus-visible::after {
+  opacity: 0.16;
+}
+
+/* elevated 的 hover 不叠加 overlay（管理后台模板 hover-opacity: 0），tonal 叠 0.24（合计 0.32） */
+.vt-btn-group.vt-btn-toggle
+  > .vt-btn[data-variant='elevated'][data-active]:not([data-disabled]):hover::after {
+  opacity: 0.08;
+}
+
+.vt-btn-group.vt-btn-toggle
+  > .vt-btn[data-variant='tonal'][data-active]:not([data-disabled]):hover::after {
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-btn-group.vt-btn-toggle
+    > .vt-btn[data-active]:not([data-disabled]):not([data-variant='plain'])::after {
+    transition: none;
+  }
+}

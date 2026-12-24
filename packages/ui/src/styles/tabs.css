@@ -1,0 +1,415 @@
+/* ============================================================
+ * Tabs / Window —— 默认皮肤样式
+ *
+ * 对齐 Vuetify 3.6.13：
+ *   VTabs / VSlideGroup（VTabs.css、VSlideGroup.css）：
+ *     density 高度 default 48 / comfortable 44 / compact 36；
+ *     grow / align-tabs start|title|center|end；纵向改为 column 且根高度 auto；
+ *     内容区横向滚动、隐藏滚动条、溢出箭头；标签 min-width 90px / max-width 360px。
+ *   VTab（VTab.css）：
+ *     height: var(--v-tabs-height)、border-radius 0、激活指示条 2px（纵向在左侧）；
+ *     激活颜色默认 primary（默认主题默认值），未激活文字用 muted 令牌。
+ *   VWindow / VWindowItem（VWindow.css）：
+ *     根 overflow hidden、container 纵向 flex + position relative；
+ *     过渡类 vt-window-{x,y}{,-reverse}-transition（Vuetify 同名 v-* 前缀映射为 vt-*）。
+ *
+ * 规则：不写具体色值，只引用 --vt-* 语义令牌（或 currentColor）；
+ * 选择器只认 data-vt-part / data-* 钩子，不认组件类名状态。
+ * ============================================================ */
+
+/* ---------- VTabs 根与密度 ---------- */
+.vt-tabs {
+  --vt-tabs-accent-color: var(--vt-color-primary);
+  --vt-tabs-height: 44px;
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--vt-tabs-height);
+  font-family: var(--vt-font-family);
+  color: var(--vt-color-text-muted);
+  background-color: transparent;
+}
+
+.vt-tabs[data-density='default'] {
+  --vt-tabs-height: 48px;
+}
+
+.vt-tabs[data-density='comfortable'] {
+  --vt-tabs-height: 38px;
+}
+
+.vt-tabs[data-density='compact'] {
+  --vt-tabs-height: 36px;
+}
+
+.vt-tabs[data-direction='vertical'] {
+  flex: none;
+  flex-direction: column;
+  height: auto;
+  /* 默认主题纵向页签行高 38px */
+  --vt-tabs-height: 38px;
+}
+
+/* 默认主题纵向页签带右分隔线；横向页签带底部分隔线，指示条加厚到 3px。
+ * pill 变体的边框与滑块覆盖在模板 `_components.scss`（库不认模板类名）。 */
+.vt-tabs[data-direction='vertical'] {
+  border-inline-end: 1px solid var(--vt-color-border);
+}
+
+.vt-tabs[data-direction='horizontal'] {
+  border-block-end: 1px solid var(--vt-color-border);
+}
+
+.vt-tabs[data-direction='horizontal'] .vt-tab [data-vt-part='tabs-slider'] {
+  height: 3px;
+}
+
+/* ---------- 语义色（对应 VtAlert 的 7 个语义色；error 复用 danger 令牌） ---------- */
+.vt-tabs[data-color='primary'] {
+  --vt-tabs-accent-color: var(--vt-color-primary);
+}
+.vt-tabs[data-color='secondary'] {
+  --vt-tabs-accent-color: var(--vt-color-secondary);
+}
+.vt-tabs[data-color='success'] {
+  --vt-tabs-accent-color: var(--vt-color-success);
+}
+.vt-tabs[data-color='info'] {
+  --vt-tabs-accent-color: var(--vt-color-info);
+}
+.vt-tabs[data-color='warning'] {
+  --vt-tabs-accent-color: var(--vt-color-warning);
+}
+.vt-tabs[data-color='danger'] {
+  --vt-tabs-accent-color: var(--vt-color-danger);
+}
+.vt-tabs[data-color='error'] {
+  --vt-tabs-accent-color: var(--vt-color-danger);
+}
+
+.vt-tabs[data-slider-color='primary'] {
+  --vt-tabs-slider-color: var(--vt-color-primary);
+}
+.vt-tabs[data-slider-color='secondary'] {
+  --vt-tabs-slider-color: var(--vt-color-secondary);
+}
+.vt-tabs[data-slider-color='success'] {
+  --vt-tabs-slider-color: var(--vt-color-success);
+}
+.vt-tabs[data-slider-color='info'] {
+  --vt-tabs-slider-color: var(--vt-color-info);
+}
+.vt-tabs[data-slider-color='warning'] {
+  --vt-tabs-slider-color: var(--vt-color-warning);
+}
+.vt-tabs[data-slider-color='danger'] {
+  --vt-tabs-slider-color: var(--vt-color-danger);
+}
+.vt-tabs[data-slider-color='error'] {
+  --vt-tabs-slider-color: var(--vt-color-danger);
+}
+
+/* ---------- 滚动容器 / 内容区（对齐 VSlideGroup.css） ---------- */
+.vt-tabs [data-vt-part='tabs-container'] {
+  display: flex;
+  flex: 1 1 auto;
+  contain: content;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
+}
+
+.vt-tabs [data-vt-part='tabs-container']::-webkit-scrollbar {
+  display: none;
+}
+
+.vt-tabs [data-vt-part='tabs-content'] {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  white-space: nowrap;
+}
+
+.vt-tabs [data-vt-part='tabs-content'] > * {
+  white-space: initial;
+}
+
+.vt-tabs[data-direction='vertical'],
+.vt-tabs[data-direction='vertical'] [data-vt-part='tabs-container'],
+.vt-tabs[data-direction='vertical'] [data-vt-part='tabs-content'] {
+  flex-direction: column;
+}
+
+.vt-tabs[data-direction='vertical'] [data-vt-part='tabs-container'] {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ---------- 溢出箭头（对齐 VSlideGroup.css 的 prev / next） ---------- */
+.vt-tabs [data-vt-part='tabs-prev'],
+.vt-tabs [data-vt-part='tabs-next'] {
+  display: flex;
+  flex: 0 1 52px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 52px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vt-tabs [data-vt-part='tabs-prev']:focus-visible,
+.vt-tabs [data-vt-part='tabs-next']:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.vt-tabs [data-vt-part='tabs-prev'][data-disabled],
+.vt-tabs [data-vt-part='tabs-next'][data-disabled] {
+  pointer-events: none;
+  opacity: var(--vt-disabled-opacity);
+}
+
+/* ---------- 对齐 / grow（对齐 VTabs.css） ---------- */
+.vt-tabs[data-grow] [data-vt-part='tab'] {
+  flex: 1 0 auto;
+  max-width: none;
+}
+
+.vt-tabs[data-align-tabs='title']:not([data-has-affixes]) [data-vt-part='tab']:first-child {
+  margin-inline-start: 42px;
+}
+
+.vt-tabs[data-align-tabs='center'] [data-vt-part='tab']:first-child {
+  margin-inline-start: auto;
+}
+
+.vt-tabs[data-align-tabs='center'] [data-vt-part='tab']:last-child {
+  margin-inline-end: auto;
+}
+
+.vt-tabs[data-align-tabs='end'] [data-vt-part='tab']:first-child {
+  margin-inline-start: auto;
+}
+
+.vt-tabs[data-align-tabs='end'] [data-vt-part='tab']:last-child {
+  margin-inline-end: 0;
+}
+
+/* ---------- VTab ---------- */
+.vt-tab {
+  position: relative;
+  display: grid;
+  grid-template-areas: 'prepend content append';
+  grid-template-columns: max-content auto max-content;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 90px;
+  max-width: 100%;
+  height: var(--vt-tabs-height);
+  margin: 0;
+  padding: 0 20px;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-typography-button-size);
+  font-weight: var(--vt-typography-button-weight);
+  line-height: 1.375rem;
+  letter-spacing: var(--vt-typography-button-letter-spacing);
+  text-indent: var(--vt-typography-button-letter-spacing);
+  text-transform: var(--vt-typography-button-text-transform);
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--vt-duration-normal) var(--vt-ease-in-out),
+    background-color var(--vt-duration-normal) var(--vt-ease-in-out);
+}
+
+.vt-tabs[data-direction='vertical'] [data-vt-part='tab'] {
+  justify-content: start;
+}
+
+/* 默认主题：hover 时文字转主题色，并由指示条以 16% 激活色提示 */
+.vt-tab:hover:not([data-disabled]):not([data-state='active']) {
+  color: var(--vt-color-primary);
+  background-color: transparent;
+}
+
+.vt-tab:hover:not([data-disabled]):not([data-state='active']) [data-vt-part='tabs-slider'] {
+  opacity: var(--vt-activated-opacity, 0.16);
+}
+
+.vt-tab:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.vt-tab[data-state='active'] {
+  color: var(--vt-tabs-accent-color);
+}
+
+.vt-tab[data-disabled] {
+  color: var(--vt-color-text-disabled);
+  cursor: default;
+  pointer-events: none;
+  opacity: var(--vt-disabled-opacity);
+}
+
+.vt-tab [data-vt-part='tab-icon'] {
+  grid-area: prepend;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* 默认主题页签图标 1.125rem，前后各留 6px 间距 */
+  margin-inline: -2px 6px;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.vt-tab [data-vt-part='tab-icon'] .vt-icon {
+  font-size: 1.125rem;
+}
+
+.vt-tab [data-vt-part='tab-content'] {
+  grid-area: content;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* 指示条（对齐 VTab.css：横向底部 2px，纵向左侧 2px） */
+.vt-tab [data-vt-part='tabs-slider'] {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background-color: var(--vt-tabs-slider-color, currentColor);
+  opacity: 0;
+}
+
+.vt-tab[data-state='active'] [data-vt-part='tabs-slider'] {
+  opacity: 1;
+}
+
+.vt-tabs[data-direction='vertical'] [data-vt-part='tabs-slider'] {
+  top: 0;
+  bottom: auto;
+  width: 2px;
+  height: 100%;
+}
+
+/* ---------- VWindow / VWindowItem ---------- */
+.vt-window {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.vt-window [data-vt-part='window-container'] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: inherit;
+  transition: height var(--vt-duration-slower) var(--vt-ease-in-out);
+}
+
+.vt-window [data-vt-part='window-item'] {
+  flex: 0 0 auto;
+}
+
+/* ---------- VWindow 过渡（对齐 Vuetify VWindow.css，类名前缀 v- → vt-） ---------- */
+.vt-window-x-transition-enter-active,
+.vt-window-x-transition-leave-active,
+.vt-window-x-reverse-transition-enter-active,
+.vt-window-x-reverse-transition-leave-active,
+.vt-window-y-transition-enter-active,
+.vt-window-y-transition-leave-active,
+.vt-window-y-reverse-transition-enter-active,
+.vt-window-y-reverse-transition-leave-active {
+  transition: transform var(--vt-duration-slower) var(--vt-ease-in-out) !important;
+}
+
+.vt-window-x-transition-leave-from,
+.vt-window-x-transition-leave-to,
+.vt-window-x-reverse-transition-leave-from,
+.vt-window-x-reverse-transition-leave-to,
+.vt-window-y-transition-leave-from,
+.vt-window-y-transition-leave-to,
+.vt-window-y-reverse-transition-leave-from,
+.vt-window-y-reverse-transition-leave-to {
+  position: absolute !important;
+  top: 0;
+  width: 100%;
+}
+
+.vt-window-x-transition-enter-from {
+  transform: translateX(100%);
+}
+
+.vt-window-x-transition-leave-to {
+  transform: translateX(-100%);
+}
+
+.vt-window-x-reverse-transition-enter-from {
+  transform: translateX(-100%);
+}
+
+.vt-window-x-reverse-transition-leave-to {
+  transform: translateX(100%);
+}
+
+.vt-window-y-transition-enter-from {
+  transform: translateY(100%);
+}
+
+.vt-window-y-transition-leave-to {
+  transform: translateY(-100%);
+}
+
+.vt-window-y-reverse-transition-enter-from {
+  transform: translateY(-100%);
+}
+
+.vt-window-y-reverse-transition-leave-to {
+  transform: translateY(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-tab,
+  .vt-window [data-vt-part='window-container'] {
+    transition: none;
+  }
+
+  .vt-window-x-transition-enter-active,
+  .vt-window-x-transition-leave-active,
+  .vt-window-x-reverse-transition-enter-active,
+  .vt-window-x-reverse-transition-leave-active,
+  .vt-window-y-transition-enter-active,
+  .vt-window-y-transition-leave-active,
+  .vt-window-y-reverse-transition-enter-active,
+  .vt-window-y-reverse-transition-leave-active {
+    transition: none !important;
+  }
+}

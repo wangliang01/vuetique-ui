@@ -1,0 +1,325 @@
+/* ============================================================
+ * Slider —— 默认皮肤样式（VtSlider / VtRangeSlider 共用）
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 主题样式认 data-direction / data-color；
+ * 状态样式只认 data-disabled / data-readonly / data-invalid。
+ * ============================================================ */
+
+.vt-slider {
+  /* 颜色（primary 默认值） */
+  --vt-slider-color: var(--vt-color-primary);
+  /* 轨道底色 */
+  --vt-slider-track-bg: var(--vt-color-fill);
+  /* 尺寸 */
+  --vt-slider-thumb-size: 20px;
+  --vt-slider-track-size: 4px;
+  --vt-slider-tick-size: 2px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--vt-color-text);
+  font-size: var(--vt-font-size-md);
+}
+
+.vt-slider[data-color='secondary'] {
+  --vt-slider-color: var(--vt-color-secondary);
+}
+
+.vt-slider[data-color='success'] {
+  --vt-slider-color: var(--vt-color-success);
+}
+
+.vt-slider[data-color='info'] {
+  --vt-slider-color: var(--vt-color-info);
+}
+
+.vt-slider[data-color='warning'] {
+  --vt-slider-color: var(--vt-color-warning);
+}
+
+.vt-slider[data-color='danger'],
+.vt-slider[data-color='error'] {
+  --vt-slider-color: var(--vt-color-danger);
+}
+
+/* 错误态统一走 danger */
+.vt-slider[data-invalid] {
+  --vt-slider-color: var(--vt-color-danger);
+}
+
+.vt-slider[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+  pointer-events: none;
+}
+
+/* ---------- 前置 / 后置 ---------- */
+.vt-slider__prepend,
+.vt-slider__append {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.vt-slider__label {
+  cursor: pointer;
+  color: var(--vt-color-text);
+  font-size: var(--vt-font-size-md);
+  white-space: nowrap;
+}
+
+.vt-slider[data-readonly] .vt-slider__label {
+  cursor: default;
+}
+
+/* ---------- 控件 ---------- */
+.vt-slider__control {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.vt-slider__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  cursor: pointer;
+}
+
+.vt-slider[data-readonly] .vt-slider__container {
+  cursor: default;
+}
+
+/* ---------- 轨道 ---------- */
+.vt-slider__track {
+  position: relative;
+  width: 100%;
+  height: calc(var(--vt-slider-track-size) + 2px);
+  touch-action: pan-y;
+}
+
+.vt-slider__track-background,
+.vt-slider__track-fill {
+  position: absolute;
+  border-radius: var(--vt-radius-full);
+  transition:
+    background-color var(--vt-duration-normal) var(--vt-ease-in-out),
+    opacity var(--vt-duration-normal) var(--vt-ease-in-out);
+}
+
+.vt-slider__track-background {
+  background-color: var(--vt-slider-track-bg);
+}
+
+/* 有强调色时轨道底色用强调色的浅色（同 Vuetify 的 opacity 表现） */
+.vt-slider[data-accent]:not([data-track-color]) .vt-slider__track-background {
+  background-color: var(--vt-slider-color);
+  opacity: 0.38;
+}
+
+.vt-slider__track-fill {
+  background-color: var(--vt-slider-fill-color, var(--vt-slider-color));
+}
+
+.vt-slider[data-direction='horizontal'] .vt-slider__track-background,
+.vt-slider[data-direction='horizontal'] .vt-slider__track-fill {
+  height: var(--vt-slider-track-size);
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__track-background,
+.vt-slider[data-direction='vertical'] .vt-slider__track-fill {
+  width: var(--vt-slider-track-size);
+}
+
+/* ---------- 刻度 ---------- */
+.vt-slider__ticks {
+  position: absolute;
+  inset: 0;
+}
+
+.vt-slider__tick {
+  position: absolute;
+  width: var(--vt-slider-tick-size);
+  height: var(--vt-slider-tick-size);
+  border-radius: var(--vt-radius-xs);
+  background-color: var(--vt-slider-track-bg);
+  opacity: 0;
+  transition: opacity var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+.vt-slider__tick[data-filled] {
+  background-color: var(--vt-slider-color);
+}
+
+.vt-slider[data-show-ticks='always'] .vt-slider__tick,
+.vt-slider[data-focused] .vt-slider__tick,
+.vt-slider:hover .vt-slider__tick {
+  opacity: 1;
+}
+
+.vt-slider[data-direction='horizontal'] .vt-slider__tick {
+  transform: translate(-50%, -50%);
+}
+
+.vt-slider[data-direction='horizontal'] .vt-slider__tick[data-first] {
+  inset-inline-start: 0;
+  transform: translate(0, -50%);
+}
+
+.vt-slider[data-direction='horizontal'] .vt-slider__tick[data-last] {
+  inset-inline-start: 100%;
+  transform: translate(-100%, -50%);
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__tick {
+  transform: translate(-50%, 50%);
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__tick[data-first] {
+  inset-block-end: 0;
+  transform: translate(-50%, 100%);
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__tick[data-last] {
+  inset-block-end: 100%;
+  transform: translate(-50%, 0);
+}
+
+.vt-slider__tick-label {
+  position: absolute;
+  user-select: none;
+  white-space: nowrap;
+  font-size: var(--vt-font-size-xs);
+  color: var(--vt-color-text-muted);
+}
+
+.vt-slider[data-direction='horizontal'] .vt-slider__tick-label {
+  top: calc(var(--vt-slider-track-size) / 2 + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__tick-label {
+  left: calc(var(--vt-slider-track-size) / 2 + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ---------- 滑块 ---------- */
+.vt-slider__thumb {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  color: var(--vt-slider-thumb-color, var(--vt-slider-color));
+  touch-action: none;
+}
+
+.vt-slider[data-direction='horizontal'] .vt-slider__thumb {
+  top: 50%;
+  inset-inline-start: calc(var(--vt-slider-thumb-position) - var(--vt-slider-thumb-size) / 2);
+  transform: translateY(-50%);
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__thumb {
+  inset-inline-start: 50%;
+  top: calc(var(--vt-slider-thumb-position) - var(--vt-slider-thumb-size) / 2);
+  transform: translateX(-50%);
+}
+
+.vt-slider__thumb-surface {
+  width: var(--vt-slider-thumb-size);
+  height: var(--vt-slider-thumb-size);
+  border-radius: var(--vt-radius-full);
+  background-color: currentColor;
+  box-shadow: var(--vt-shadow-sm);
+  cursor: grab;
+  transition: transform var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-slider__thumb:focus-visible .vt-slider__thumb-surface {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.vt-slider__thumb-label-container {
+  position: absolute;
+  pointer-events: none;
+}
+
+.vt-slider[data-direction='horizontal'] .vt-slider__thumb-label-container {
+  left: calc(var(--vt-slider-thumb-size) / 2);
+  bottom: calc(var(--vt-slider-thumb-size) / 2 + 4px);
+  transform: translateX(-50%);
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__thumb-label-container {
+  top: calc(var(--vt-slider-thumb-size) / 2 + 4px);
+  right: 0;
+}
+
+.vt-slider__thumb-label {
+  padding: 2px 8px;
+  border-radius: var(--vt-radius-sm);
+  background-color: var(--vt-color-surface-raised);
+  color: var(--vt-color-text);
+  font-size: var(--vt-font-size-xs);
+  line-height: var(--vt-line-height-tight);
+  white-space: nowrap;
+  box-shadow: var(--vt-shadow-sm);
+}
+
+/* ---------- 详情 ---------- */
+.vt-slider__details {
+  padding-top: 4px;
+}
+
+.vt-slider__message {
+  color: var(--vt-color-danger);
+  font-size: var(--vt-font-size-xs);
+}
+
+.vt-slider[data-has-labels] .vt-slider__details {
+  padding-top: 16px;
+}
+
+/* ---------- 竖直方向 ---------- */
+.vt-slider[data-direction='vertical'] {
+  --vt-slider-vertical-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+}
+
+/* 高度链必须可解析：control 给明确高度，container / track 的 height:100% 才能生效，
+   否则轨道高度为 0，竖向拖动无法换算值 */
+.vt-slider[data-direction='vertical'] .vt-slider__control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--vt-slider-vertical-height);
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__container {
+  width: calc(var(--vt-slider-track-size) + 2px);
+  height: 100%;
+}
+
+.vt-slider[data-direction='vertical'] .vt-slider__track {
+  width: calc(var(--vt-slider-track-size) + 2px);
+  height: 100%;
+  touch-action: pan-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-slider__track-background,
+  .vt-slider__track-fill,
+  .vt-slider__tick,
+  .vt-slider__thumb-surface {
+    transition: none;
+  }
+}

@@ -1,0 +1,121 @@
+/* ============================================================
+ * Pagination —— 默认皮肤样式（对齐 Vuetify 3.6.13 VPagination + Vuetique 默认主题 覆写）
+ *
+ * 规则：
+ *   1. 只使用 --vt-* 语义令牌，不写具体色值。
+ *   2. 只认 data-vt-part / data-active / data-ellipsis / data-disabled / data-variant 等钩子，
+ *      状态与变体不依赖类名。
+ *   3. 布局对齐 Vuetify VPagination.css：nav > ul 横向居中，每个 li 外边距 0.3rem。
+ *   4. 外观对齐 管理后台模板 _pagination.scss：
+ *      - 普通按钮 0.8125rem / 400 / line-height 1；large 档 0.9375rem
+ *      - 禁用不透明度 0.45（覆盖 VtBtn 的 0.65）
+ *      - 翻页图标 small 1rem / default 1.125rem / large 1.5rem
+ *      - 页码按钮禁用按压缩放动画
+ *      - 显式传入 activeColor 时，当前页实心主题色 + 反白文字 + elevation 2
+ * ============================================================ */
+
+.vt-pagination {
+  display: flex;
+  justify-content: center;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+}
+
+.vt-pagination__list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.vt-pagination__list > [data-vt-part] {
+  display: inline-flex;
+  margin: 0.1875rem;
+}
+
+/* ---------- 按钮排版：管理后台模板 _pagination.scss ---------- */
+.vt-pagination .vt-btn {
+  border-radius: var(--vt-pagination-radius, var(--vt-radius-md));
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* 管理后台模板 _pagination.scss：pagination 按钮 --v-activated-opacity: 0.08 → tonal 底色 8%；
+   当前页叠加后约 16%（active 状态保持 16%） */
+.vt-pagination .vt-btn[data-variant='tonal'] {
+  --vt-btn-bg: color-mix(in srgb, var(--vt-btn-color) 8%, transparent);
+  --vt-btn-hover-bg: color-mix(in srgb, var(--vt-btn-color) 23%, transparent);
+  --vt-btn-active-bg: color-mix(in srgb, var(--vt-btn-color) 16%, transparent);
+}
+
+.vt-pagination
+  [data-vt-part='pagination-item'][data-active]
+  .vt-btn[data-variant='tonal']:not([data-disabled]) {
+  --vt-btn-bg: color-mix(in srgb, var(--vt-btn-color) 16%, transparent);
+}
+
+.vt-pagination .vt-btn[data-size='large'] {
+  font-size: 0.9375rem;
+}
+
+/* 图标尺寸：默认主题只对 .v-pagination__next / __prev 覆写（_pagination.scss），
+ * 首/末页与省略号按钮沿用 1.5em（按钮字号 13px → 19.5px） */
+.vt-pagination .vt-btn[data-icon] {
+  --vt-btn-icon-size: 19.5px;
+}
+
+.vt-pagination [data-vt-part='pagination-prev'] .vt-btn[data-icon],
+.vt-pagination [data-vt-part='pagination-next'] .vt-btn[data-icon] {
+  --vt-btn-icon-size: 1.125rem;
+}
+
+.vt-pagination [data-vt-part='pagination-prev'] .vt-btn[data-icon][data-size='small'],
+.vt-pagination [data-vt-part='pagination-next'] .vt-btn[data-icon][data-size='small'] {
+  --vt-btn-icon-size: 1rem;
+}
+
+.vt-pagination [data-vt-part='pagination-prev'] .vt-btn[data-icon][data-size='large'],
+.vt-pagination [data-vt-part='pagination-next'] .vt-btn[data-icon][data-size='large'] {
+  --vt-btn-icon-size: 1.5rem;
+}
+
+/* ---------- 禁用态 ---------- */
+.vt-pagination .vt-btn[data-disabled]:not([data-loading]) {
+  opacity: 0.45;
+}
+
+/* ---------- 页码项：禁用按压缩放与过渡（默认主题） ---------- */
+.vt-pagination [data-vt-part='pagination-item'] .vt-btn {
+  transition-duration: 0s;
+}
+
+.vt-pagination [data-vt-part='pagination-item'] .vt-btn:active:not([data-disabled]) {
+  transform: scale(1);
+}
+
+/* ---------- 显式 activeColor：当前页实心主题色（管理后台模板 active 页项覆写） ---------- */
+.vt-pagination
+  [data-vt-part='pagination-item'][data-active][data-active-color]
+  .vt-btn:not([data-disabled]) {
+  --vt-btn-bg: var(--vt-btn-color);
+  --vt-btn-fg: var(--vt-btn-on-color);
+  --vt-btn-hover-bg: var(--vt-btn-color-hover);
+  --vt-btn-active-bg: var(--vt-btn-color-active);
+  --vt-btn-border: transparent;
+  --vt-btn-shadow: 0 2px 6px 0 color-mix(in srgb, var(--vt-btn-color) 30%, transparent);
+  --vt-btn-shadow-hover: 0 2px 6px 0 color-mix(in srgb, var(--vt-btn-color) 30%, transparent);
+  --vt-btn-shadow-active: 0 2px 6px 0 color-mix(in srgb, var(--vt-btn-color) 30%, transparent);
+  border-width: 0;
+  box-shadow: 0 2px 6px 0 color-mix(in srgb, var(--vt-btn-color) 30%, transparent);
+}
+
+/* ---------- 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vt-pagination .vt-btn {
+    transition: none;
+  }
+}

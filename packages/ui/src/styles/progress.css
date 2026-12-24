@@ -1,0 +1,418 @@
+/* ============================================================
+ * Progress —— 默认皮肤样式（VtProgressLinear / VtProgressCircular）
+ *
+ * 以 Vuetify 3.6.13 源码为基准，并叠加 Vuetique 默认主题 的全局覆写：
+ *   - VProgressLinear defaults.js：height 6、rounded / roundedBar、bg-color 为轨道色
+ *   - $progress-linear-background-opacity: 1（轨道不透明，取 bg-color）
+ *   - 其余尺寸、动画时长、keyframes、SVG 几何与 Vuetify 一致
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；自定义颜色由组件以内联 CSS 变量传入。
+ * 状态与变体只认 data-rounded / data-rounded-bar / data-indeterminate /
+ * data-disable-shrink / data-active / data-reverse / data-striped / data-stream 钩子。
+ * ============================================================ */
+
+/* ==================== VtProgressLinear ==================== */
+.vt-progress-linear {
+  /* 局部颜色变量：组件按 Vuetify 的取色优先级（bar / background / buffer）以内联样式覆盖 */
+  --vt-progress-linear-bar-color: currentColor;
+  --vt-progress-linear-bg-color: var(--vt-progress-linear-bar-color);
+  --vt-progress-linear-buffer-color: var(--vt-progress-linear-bg-color);
+  /* 管理后台模板 $progress-linear-background-opacity: 1 */
+  --vt-progress-linear-background-opacity: 1;
+  --vt-progress-linear-stream-opacity: 0.3;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  transition: 0.2s var(--vt-ease-in-out);
+}
+
+.vt-progress-linear[data-rounded] {
+  border-radius: var(--vt-radius-full);
+}
+
+.vt-progress-linear__background,
+.vt-progress-linear__buffer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--vt-progress-linear-bg-color);
+  opacity: var(--vt-progress-linear-background-opacity);
+  transition: inherit;
+  transition-property: width, left, right;
+}
+
+.vt-progress-linear__buffer {
+  background-color: var(--vt-progress-linear-buffer-color);
+}
+
+.vt-progress-linear__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vt-progress-linear__determinate,
+.vt-progress-linear__indeterminate {
+  background-color: var(--vt-progress-linear-bar-color);
+}
+
+.vt-progress-linear__determinate {
+  position: absolute;
+  left: 0;
+  height: inherit;
+  transition: inherit;
+  transition-property: width, left, right;
+}
+
+.vt-progress-linear__indeterminate .long,
+.vt-progress-linear__indeterminate .short {
+  position: absolute;
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: inherit;
+  animation-duration: 2.2s;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.vt-progress-linear__indeterminate .long {
+  animation-name: vt-progress-linear-indeterminate-ltr;
+}
+
+.vt-progress-linear__indeterminate .short {
+  animation-name: vt-progress-linear-indeterminate-short-ltr;
+}
+
+.vt-progress-linear__stream {
+  position: absolute;
+  right: auto;
+  bottom: 0;
+  left: auto;
+  color: var(--vt-progress-linear-bar-color);
+  opacity: var(--vt-progress-linear-stream-opacity);
+  pointer-events: none;
+  animation: vt-progress-linear-stream 0.25s infinite linear;
+  animation-play-state: paused;
+  transition: inherit;
+  transition-property: width, left, right;
+}
+
+/* ---------- reverse（已合并 RTL） ---------- */
+.vt-progress-linear[data-reverse] .vt-progress-linear__background,
+.vt-progress-linear[data-reverse] .vt-progress-linear__determinate,
+.vt-progress-linear[data-reverse] .vt-progress-linear__content {
+  right: 0;
+  left: auto;
+}
+
+.vt-progress-linear[data-reverse] .vt-progress-linear__indeterminate .long,
+.vt-progress-linear[data-reverse] .vt-progress-linear__indeterminate .short {
+  right: 0;
+  left: auto;
+}
+
+.vt-progress-linear[data-reverse] .vt-progress-linear__indeterminate .long {
+  animation-name: vt-progress-linear-indeterminate-rtl;
+}
+
+.vt-progress-linear[data-reverse] .vt-progress-linear__indeterminate .short {
+  animation-name: vt-progress-linear-indeterminate-short-rtl;
+}
+
+.vt-progress-linear[data-reverse] .vt-progress-linear__stream {
+  right: auto;
+}
+
+/* ---------- active ---------- */
+.vt-progress-linear[data-active] .vt-progress-linear__indeterminate .long,
+.vt-progress-linear[data-active] .vt-progress-linear__indeterminate .short {
+  animation-play-state: running;
+}
+
+.vt-progress-linear[data-active] .vt-progress-linear__stream {
+  animation-play-state: running;
+}
+
+/* ---------- rounded-bar ---------- */
+.vt-progress-linear[data-rounded][data-rounded-bar] .vt-progress-linear__determinate,
+.vt-progress-linear[data-rounded][data-rounded-bar] .vt-progress-linear__indeterminate {
+  border-radius: inherit;
+}
+
+.vt-progress-linear[data-rounded-bar] .vt-progress-linear__determinate,
+.vt-progress-linear[data-rounded-bar] .vt-progress-linear__indeterminate,
+.vt-progress-linear[data-rounded-bar]
+  .vt-progress-linear__stream
+  + .vt-progress-linear__background {
+  border-radius: var(--vt-radius-full);
+}
+
+.vt-progress-linear[data-rounded-bar] .vt-progress-linear__determinate {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* ---------- striped ---------- */
+.vt-progress-linear[data-striped] .vt-progress-linear__determinate {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--vt-color-text-on-accent) 25%, transparent) 25%,
+    transparent 0,
+    transparent 50%,
+    color-mix(in srgb, var(--vt-color-text-on-accent) 25%, transparent) 0,
+    color-mix(in srgb, var(--vt-color-text-on-accent) 25%, transparent) 75%,
+    transparent 0,
+    transparent
+  );
+  background-repeat: repeat;
+  background-size: var(--vt-progress-linear-height);
+  animation: vt-progress-linear-stripes 1s infinite linear;
+}
+
+@media (forced-colors: active) {
+  .vt-progress-linear {
+    border: thin solid buttontext;
+  }
+
+  .vt-progress-linear__buffer {
+    background-color: highlight;
+    opacity: var(--vt-progress-linear-stream-opacity);
+  }
+
+  .vt-progress-linear__determinate,
+  .vt-progress-linear__indeterminate {
+    background-color: highlight;
+  }
+}
+
+@keyframes vt-progress-linear-indeterminate-ltr {
+  0% {
+    left: -90%;
+    right: 100%;
+  }
+
+  60% {
+    left: -90%;
+    right: 100%;
+  }
+
+  100% {
+    left: 100%;
+    right: -35%;
+  }
+}
+
+@keyframes vt-progress-linear-indeterminate-rtl {
+  0% {
+    left: 100%;
+    right: -90%;
+  }
+
+  60% {
+    left: 100%;
+    right: -90%;
+  }
+
+  100% {
+    left: -35%;
+    right: 100%;
+  }
+}
+
+@keyframes vt-progress-linear-indeterminate-short-ltr {
+  0% {
+    left: -200%;
+    right: 100%;
+  }
+
+  60% {
+    left: 107%;
+    right: -8%;
+  }
+
+  100% {
+    left: 107%;
+    right: -8%;
+  }
+}
+
+@keyframes vt-progress-linear-indeterminate-short-rtl {
+  0% {
+    left: 100%;
+    right: -200%;
+  }
+
+  60% {
+    left: -8%;
+    right: 107%;
+  }
+
+  100% {
+    left: -8%;
+    right: 107%;
+  }
+}
+
+@keyframes vt-progress-linear-stream {
+  to {
+    transform: translateX(var(--vt-progress-linear-stream-to));
+  }
+}
+
+@keyframes vt-progress-linear-stripes {
+  0% {
+    background-position-x: var(--vt-progress-linear-height);
+  }
+}
+
+/* ==================== VtProgressCircular ==================== */
+.vt-progress-circular {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.vt-progress-circular > svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+}
+
+.vt-progress-circular__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vt-progress-circular__underlay {
+  color: var(--vt-progress-circular-underlay-color, var(--vt-color-border));
+  stroke: currentColor;
+  z-index: 1;
+}
+
+.vt-progress-circular__overlay {
+  stroke: currentColor;
+  z-index: 2;
+  transition:
+    all 0.2s ease-in-out,
+    stroke-width 0s;
+}
+
+/* 尺寸：Vuetify $progress-circular-sizes（32px 基准，每档 8px） */
+.vt-progress-circular[data-size='x-small'] {
+  width: 16px;
+  height: 16px;
+}
+
+.vt-progress-circular[data-size='small'] {
+  width: 24px;
+  height: 24px;
+}
+
+.vt-progress-circular[data-size='default'] {
+  width: 32px;
+  height: 32px;
+}
+
+.vt-progress-circular[data-size='large'] {
+  width: 48px;
+  height: 48px;
+}
+
+.vt-progress-circular[data-size='x-large'] {
+  width: 64px;
+  height: 64px;
+}
+
+/* ---------- indeterminate ---------- */
+.vt-progress-circular[data-indeterminate] > svg {
+  animation: vt-progress-circular-rotate 1.4s linear infinite;
+  transform-origin: center center;
+  transition: all 0.2s ease-in-out;
+}
+
+.vt-progress-circular[data-indeterminate] .vt-progress-circular__overlay {
+  animation:
+    vt-progress-circular-dash 1.4s ease-in-out infinite,
+    vt-progress-circular-rotate 1.4s linear infinite;
+  stroke-dasharray: 25, 200;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  transform-origin: center center;
+  transform: rotate(-90deg);
+}
+
+.vt-progress-circular[data-disable-shrink] > svg {
+  animation-duration: 0.7s;
+}
+
+.vt-progress-circular[data-disable-shrink] .vt-progress-circular__overlay {
+  animation: none;
+}
+
+@keyframes vt-progress-circular-dash {
+  0% {
+    stroke-dasharray: 1, 200;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 100, 200;
+    stroke-dashoffset: -15px;
+  }
+
+  100% {
+    stroke-dasharray: 100, 200;
+    stroke-dashoffset: -124px;
+  }
+}
+
+@keyframes vt-progress-circular-rotate {
+  100% {
+    transform: rotate(270deg);
+  }
+}
+
+/* ==================== 减少动态 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .vt-progress-linear,
+  .vt-progress-linear__background,
+  .vt-progress-linear__buffer,
+  .vt-progress-linear__determinate,
+  .vt-progress-linear__stream,
+  .vt-progress-circular__overlay {
+    transition: none;
+  }
+
+  .vt-progress-linear__indeterminate .long,
+  .vt-progress-linear__indeterminate .short,
+  .vt-progress-linear__stream {
+    animation-duration: 6.6s;
+  }
+
+  .vt-progress-linear[data-striped] .vt-progress-linear__determinate {
+    animation-duration: 3s;
+  }
+
+  .vt-progress-circular[data-indeterminate] > svg,
+  .vt-progress-circular[data-indeterminate] .vt-progress-circular__overlay {
+    animation-duration: 4.2s;
+  }
+}

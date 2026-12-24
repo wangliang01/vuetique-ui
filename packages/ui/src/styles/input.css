@@ -1,0 +1,123 @@
+/* ============================================================
+ * Input —— VtInput 默认皮肤样式（对齐 Vuetify 3.6 VInput）
+ * 结构：.vt-input > __prepend + __control + __append + __details(__messages)
+ * 网格：horizontal（默认）prepend | control | append；vertical 三者上下排列。
+ * 密度只影响 --vt-input-height / --vt-input-padding-top，供字段盒（.vt-input-field）取用。
+ * ============================================================ */
+
+.vt-input {
+  --vt-input-height: 56px;
+  --vt-input-padding-top: 16px;
+  --vt-input-padding-x: 16px;
+  --vt-input-padding-x-icon: 12px;
+
+  display: grid;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--vt-color-text);
+}
+
+.vt-input[data-density='comfortable'] {
+  --vt-input-height: 48px;
+  --vt-input-padding-top: 12px;
+  --vt-input-padding-x: 12px;
+  --vt-input-padding-x-icon: 8px;
+}
+.vt-input[data-density='compact'] {
+  --vt-input-height: 40px;
+  --vt-input-padding-top: 8px;
+  --vt-input-padding-x: 8px;
+  --vt-input-padding-x-icon: 4px;
+}
+
+/* ---------- 排布 ---------- */
+.vt-input--horizontal {
+  grid-template-areas: 'prepend control append' 'a messages b';
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-rows: auto auto;
+}
+.vt-input--horizontal > .vt-input__prepend {
+  margin-inline-end: 16px;
+}
+.vt-input--horizontal > .vt-input__append {
+  margin-inline-start: 16px;
+}
+
+.vt-input--vertical {
+  grid-template-areas: 'append' 'control' 'prepend';
+  grid-template-columns: min-content;
+  grid-template-rows: max-content auto max-content;
+}
+.vt-input--vertical > .vt-input__prepend {
+  margin-block-start: 16px;
+}
+.vt-input--vertical > .vt-input__append {
+  margin-block-end: 16px;
+}
+
+.vt-input__prepend,
+.vt-input__append {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  color: var(--vt-color-text-muted);
+}
+.vt-input__prepend {
+  grid-area: prepend;
+}
+.vt-input__append {
+  grid-area: append;
+}
+.vt-input__control {
+  display: flex;
+  grid-area: control;
+  min-width: 0;
+}
+
+/* ---------- 详情消息 ---------- */
+.vt-input__details {
+  display: flex;
+  grid-area: messages;
+  align-items: flex-end;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 22px;
+  padding-top: 6px;
+  overflow: hidden;
+  font-size: var(--vt-font-size-xs);
+  font-weight: 400;
+  letter-spacing: 0.033em;
+  line-height: normal;
+}
+.vt-input__messages {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 14px;
+  overflow: hidden;
+  color: var(--vt-color-text-muted);
+}
+.vt-input__message {
+  overflow-wrap: break-word;
+}
+.vt-input--error .vt-input__messages {
+  color: var(--vt-color-danger);
+}
+
+/* ---------- 禁用 / 只读 ---------- */
+.vt-input--disabled {
+  pointer-events: none;
+}
+.vt-input--disabled .vt-input__prepend,
+.vt-input--disabled .vt-input__append,
+.vt-input--disabled .vt-input__details {
+  opacity: var(--vt-disabled-opacity);
+}
+
+/* ---------- 图标可点击 ---------- */
+.vt-input__icon--action {
+  cursor: pointer;
+}

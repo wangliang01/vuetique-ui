@@ -1,0 +1,37 @@
+{
+  "name": "vuetique-ui",
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:libs": "npm run build -w @vuetique/core && npm run build -w @vuetique/ui",
+    "dev": "npm run build:libs && npm run docs:dev",
+    "build": "npm run build:libs && npm run docs:build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run build:libs && npm run typecheck --workspaces --if-present",
+    "docs:dev": "npm run dev -w @vuetique/docs",
+    "docs:build": "npm run build -w @vuetique/docs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "vite": "^5.1.6",
+    "vite-plugin-dts": "^5.1.2",
+    "vitepress": "^1.6.4",
+    "vitest": "^3.2.4",
+    "vitest-axe": "^0.1.0",
+    "vue-component-meta": "^3.4.3",
+    "vue-tsc": "^3.4.3"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,156 @@
+/* ============================================================
+ * Menu —— 默认皮肤样式
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态样式只认内核输出的 data-placement / data-side / data-align /
+ * data-transition / data-location-strategy。
+ * 动画只动 opacity / scale / translate（独立 CSS 属性）：
+ * 不碰 Floating UI 写在内联 style 上的 transform 定位。
+ * ============================================================ */
+
+.vt-menu-content {
+  position: absolute;
+  z-index: 1000;
+  box-sizing: border-box;
+  max-width: var(--vt-menu-max-width, none);
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  line-height: var(--vt-line-height-tight);
+  color: var(--vt-color-text);
+  background-color: var(--vt-color-surface-raised);
+  border: 1px solid var(--vt-color-border);
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(--vt-shadow-popover);
+  outline: none;
+  transform-origin: top left;
+  animation: vt-menu-dialog-in var(--vt-duration-normal) var(--vt-ease-out);
+}
+
+/* ---------- 动画原点跟随实际弹出方向 ---------- */
+.vt-menu-content[data-side='bottom'] {
+  transform-origin: top left;
+}
+.vt-menu-content[data-side='bottom'][data-align='center'] {
+  transform-origin: top center;
+}
+.vt-menu-content[data-side='bottom'][data-align='end'] {
+  transform-origin: top right;
+}
+.vt-menu-content[data-side='top'] {
+  transform-origin: bottom left;
+}
+.vt-menu-content[data-side='top'][data-align='center'] {
+  transform-origin: bottom center;
+}
+.vt-menu-content[data-side='top'][data-align='end'] {
+  transform-origin: bottom right;
+}
+.vt-menu-content[data-side='left'] {
+  transform-origin: right top;
+}
+.vt-menu-content[data-side='left'][data-align='center'] {
+  transform-origin: right center;
+}
+.vt-menu-content[data-side='left'][data-align='end'] {
+  transform-origin: right bottom;
+}
+.vt-menu-content[data-side='right'] {
+  transform-origin: left top;
+}
+.vt-menu-content[data-side='right'][data-align='center'] {
+  transform-origin: left center;
+}
+.vt-menu-content[data-side='right'][data-align='end'] {
+  transform-origin: left bottom;
+}
+
+/* ---------- transition 变体（对齐 Vuetify 过渡名） ---------- */
+.vt-menu-content[data-transition='dialog-transition'] {
+  animation-name: vt-menu-dialog-in;
+}
+.vt-menu-content[data-transition='scale-transition'] {
+  animation-name: vt-menu-scale-in;
+}
+.vt-menu-content[data-transition='slide-x-transition'] {
+  animation-name: vt-menu-slide-x-in;
+}
+.vt-menu-content[data-transition='slide-x-reverse-transition'] {
+  animation-name: vt-menu-slide-x-reverse-in;
+}
+.vt-menu-content[data-transition='slide-y-transition'] {
+  animation-name: vt-menu-slide-y-in;
+}
+.vt-menu-content[data-transition='slide-y-reverse-transition'] {
+  animation-name: vt-menu-slide-y-reverse-in;
+}
+
+@keyframes vt-menu-dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes vt-menu-scale-in {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes vt-menu-slide-x-in {
+  from {
+    opacity: 0;
+    translate: -15px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes vt-menu-slide-x-reverse-in {
+  from {
+    opacity: 0;
+    translate: 15px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes vt-menu-slide-y-in {
+  from {
+    opacity: 0;
+    translate: 0 -15px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes vt-menu-slide-y-reverse-in {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-menu-content {
+    animation: none;
+  }
+}

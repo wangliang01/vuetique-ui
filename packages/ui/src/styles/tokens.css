@@ -1,0 +1,451 @@
+/* ============================================================
+ * Vuetique Design Tokens
+ *
+ * 第 1 层 原始色板（palette）：整个库唯一允许出现具体色值的地方（取自 Vuetique 管理后台模板 theme.js）
+ * 第 2 层 语义令牌（semantic）：组件只准用这一层
+ *
+ * 优先级模型（从低到高）：
+ *   色板 → 语义令牌 → 深色主题类（.vt-theme-dark）→ 运行时主题（applyTheme 注入的 <style data-vt-theme>，
+ *   与下方选择器完全相同、靠排在文档末尾后写覆盖 6 个品牌令牌，见 docs/guide/theming.md）
+ *
+ * 默认主题 = 下方亮 / 暗全色板、Public Sans 字体、排版档位、6px 圆角基准与多档 elevation 阴影；
+ * 传入自定义主题色时只覆盖 6 个品牌令牌，其余语义令牌不变。
+ * 前缀 --vt- 避免与业务项目变量撞车。
+ * ============================================================ */
+
+/* ========== 第 1 层：原始色板 ========== */
+:root {
+  /* 品牌与功能色：默认主题色板（亮 / 暗两套同值） */
+  --vt-palette-primary: #7367f0;
+  --vt-palette-primary-darken-1: #675dd8;
+  --vt-palette-secondary: #808390;
+  --vt-palette-secondary-darken-1: #737682;
+  --vt-palette-success: #28c76f;
+  --vt-palette-success-darken-1: #24b364;
+  --vt-palette-info: #00bad1;
+  --vt-palette-info-darken-1: #00a7bc;
+  --vt-palette-warning: #ff9f43;
+  --vt-palette-warning-darken-1: #e68f3c;
+  --vt-palette-error: #ff4c51;
+  --vt-palette-error-darken-1: #e64449;
+  --vt-palette-white: #ffffff;
+
+  /* 亮色灰阶与表面：默认主题色板 light（grey-50~900） */
+  --vt-palette-light-grey-50: #fafafa;
+  --vt-palette-light-grey-100: #f5f5f5;
+  --vt-palette-light-grey-200: #eeeeee;
+  --vt-palette-light-grey-300: #e0e0e0;
+  --vt-palette-light-grey-400: #bdbdbd;
+  --vt-palette-light-grey-500: #9e9e9e;
+  --vt-palette-light-grey-600: #757575;
+  --vt-palette-light-grey-700: #616161;
+  --vt-palette-light-grey-800: #424242;
+  --vt-palette-light-grey-900: #212121;
+  --vt-palette-light-grey-light: #fafafa;
+  --vt-palette-light-background: #f8f7fa;
+  --vt-palette-light-on-background: #2f2b3d;
+  --vt-palette-light-surface: #ffffff;
+  --vt-palette-light-on-surface: #2f2b3d;
+  --vt-palette-light-border: rgb(47 43 61 / 0.12);
+  --vt-palette-light-table-header: #eaeaec;
+  --vt-palette-light-track: #f1f0f2;
+  --vt-palette-light-shadow: 47 43 61;
+  /* 默认主题色板 light colors.perfect-scrollbar-thumb */
+  --vt-palette-light-scrollbar-thumb: #dbdade;
+  /* 默认主题色板 light variables.tooltip-background */
+  --vt-palette-light-tooltip: #2f2b3d;
+  /* 默认主题色板 light variables.overlay-scrim-background（同 tooltip 值，单独存一份便于分离覆盖） */
+  --vt-palette-light-overlay-scrim: #2f2b3d;
+
+  /* 暗色灰阶与表面：默认主题色板 dark（grey-50~900） */
+  --vt-palette-dark-grey-50: #26293a;
+  --vt-palette-dark-grey-100: #2f3349;
+  --vt-palette-dark-grey-200: #26293a;
+  --vt-palette-dark-grey-300: #4a5072;
+  --vt-palette-dark-grey-400: #5e6692;
+  --vt-palette-dark-grey-500: #7983bb;
+  --vt-palette-dark-grey-600: #aab3de;
+  --vt-palette-dark-grey-700: #b6bee3;
+  --vt-palette-dark-grey-800: #cfd3ec;
+  --vt-palette-dark-grey-900: #e7e9f6;
+  --vt-palette-dark-grey-light: #353a52;
+  --vt-palette-dark-background: #25293c;
+  --vt-palette-dark-on-background: #e1def5;
+  --vt-palette-dark-surface: #2f3349;
+  --vt-palette-dark-on-surface: #e1def5;
+  --vt-palette-dark-border: rgb(225 222 245 / 0.12);
+  --vt-palette-dark-table-header: #535876;
+  --vt-palette-dark-track: #3a3f57;
+  --vt-palette-dark-shadow: 19 17 32;
+  /* 默认主题色板 dark colors.perfect-scrollbar-thumb */
+  --vt-palette-dark-scrollbar-thumb: #4a5072;
+  /* 默认主题色板 dark variables.tooltip-background */
+  --vt-palette-dark-tooltip: #f7f4ff;
+  /* 默认主题色板 dark variables.overlay-scrim-background */
+  --vt-palette-dark-overlay-scrim: #171925;
+}
+
+/* ========== 第 2 层：语义令牌 ========== */
+/* :root 是默认浅色；.vt-theme-light / [data-vt-theme='light'] 与 .vt-theme-dark 对称，
+ * 用于在暗色容器内把局部（如对照面板）切回浅色。色板仍只在 :root 定义一次。 */
+:root,
+.vt-theme-light,
+[data-vt-theme='light'] {
+  color-scheme: light;
+
+  /* 品牌与意图：亮 / 暗同色；-darken-1 同时用于 hover / active（按钮三种状态共用），
+   * soft 为语义色的 activated-opacity 0.16（16% 透明叠底）。
+   * 默认主题按 ADR-0005 采用管理后台风格的常见配色：on-* 均为白字、实心与 tonal 状态的对比度低于 AA 是既有取舍，
+   * AA 约束只对种子派生主题与正文字令牌保留。 */
+  --vt-color-primary: var(--vt-palette-primary);
+  --vt-color-primary-hover: var(--vt-palette-primary-darken-1);
+  --vt-color-primary-active: var(--vt-palette-primary-darken-1);
+  --vt-color-primary-soft: color-mix(in srgb, var(--vt-palette-primary) 16%, transparent);
+  --vt-color-on-primary: var(--vt-palette-white);
+
+  --vt-color-secondary: var(--vt-palette-secondary);
+  --vt-color-secondary-hover: var(--vt-palette-secondary-darken-1);
+  --vt-color-secondary-active: var(--vt-palette-secondary-darken-1);
+  --vt-color-secondary-soft: color-mix(in srgb, var(--vt-palette-secondary) 16%, transparent);
+  --vt-color-on-secondary: var(--vt-palette-white);
+
+  --vt-color-success: var(--vt-palette-success);
+  --vt-color-success-hover: var(--vt-palette-success-darken-1);
+  --vt-color-success-active: var(--vt-palette-success-darken-1);
+  --vt-color-success-soft: color-mix(in srgb, var(--vt-palette-success) 16%, transparent);
+  --vt-color-on-success: var(--vt-palette-white);
+
+  --vt-color-info: var(--vt-palette-info);
+  --vt-color-info-hover: var(--vt-palette-info-darken-1);
+  --vt-color-info-active: var(--vt-palette-info-darken-1);
+  --vt-color-info-soft: color-mix(in srgb, var(--vt-palette-info) 16%, transparent);
+  --vt-color-on-info: var(--vt-palette-white);
+
+  --vt-color-warning: var(--vt-palette-warning);
+  --vt-color-warning-hover: var(--vt-palette-warning-darken-1);
+  --vt-color-warning-active: var(--vt-palette-warning-darken-1);
+  --vt-color-warning-soft: color-mix(in srgb, var(--vt-palette-warning) 16%, transparent);
+  --vt-color-on-warning: var(--vt-palette-white);
+
+  /* danger 对齐 默认主题的 error */
+  --vt-color-danger: var(--vt-palette-error);
+  --vt-color-danger-hover: var(--vt-palette-error-darken-1);
+  --vt-color-danger-active: var(--vt-palette-error-darken-1);
+  --vt-color-danger-soft: color-mix(in srgb, var(--vt-palette-error) 16%, transparent);
+  --vt-color-on-danger: var(--vt-palette-white);
+
+  /* 表面（默认主题色板 light） */
+  --vt-color-background: var(--vt-palette-light-background);
+  --vt-color-on-background: var(--vt-palette-light-on-background);
+  --vt-color-surface: var(--vt-palette-light-surface);
+  --vt-color-on-surface: var(--vt-palette-light-on-surface);
+  --vt-color-surface-raised: var(--vt-palette-light-surface);
+  --vt-color-surface-muted: var(--vt-palette-light-grey-100);
+  --vt-color-surface-sunken: var(--vt-palette-light-background);
+  /* 控件关闭态等实色填充：管理后台模板 track-bg */
+  --vt-color-fill: var(--vt-palette-light-track);
+  --vt-color-fill-hover: var(--vt-palette-light-grey-300);
+
+  /* 滑块 / 开关旋钮 */
+  --vt-color-knob: var(--vt-palette-white);
+
+  /* 悬浮提示：默认主题色板 tooltip-background + 前景 surface */
+  --vt-color-tooltip: var(--vt-palette-light-tooltip);
+  --vt-color-on-tooltip: var(--vt-palette-light-surface);
+
+  /* 边框：12% 主题边框色 + 默认主题灰阶 */
+  --vt-color-border: var(--vt-palette-light-border);
+  --vt-color-border-strong: var(--vt-palette-light-grey-300);
+  --vt-color-border-hover: var(--vt-palette-light-grey-400);
+  /* 滚动条滑块：默认主题色板 light perfect-scrollbar-thumb */
+  --vt-color-scrollbar-thumb: var(--vt-palette-light-scrollbar-thumb);
+
+  /* 文字：muted 取 grey-700（grey-600 在页面底色 #F8F7FA 上只有 4.32:1，达不到 AA） */
+  --vt-color-text: var(--vt-palette-light-on-background);
+  --vt-color-text-muted: var(--vt-palette-light-grey-700);
+  --vt-color-text-subtle: var(--vt-palette-light-grey-500);
+  --vt-color-text-disabled: var(--vt-palette-light-grey-500);
+  --vt-color-text-on-accent: var(--vt-palette-white);
+
+  /* 交互反馈 */
+  --vt-color-highlight: var(--vt-palette-light-grey-100);
+  --vt-color-focus-ring: var(--vt-palette-primary);
+
+  /* 灰阶语义令牌（管理后台模板 grey-50~900） */
+  --vt-color-grey-50: var(--vt-palette-light-grey-50);
+  --vt-color-grey-100: var(--vt-palette-light-grey-100);
+  --vt-color-grey-200: var(--vt-palette-light-grey-200);
+  --vt-color-grey-300: var(--vt-palette-light-grey-300);
+  --vt-color-grey-400: var(--vt-palette-light-grey-400);
+  --vt-color-grey-500: var(--vt-palette-light-grey-500);
+  --vt-color-grey-600: var(--vt-palette-light-grey-600);
+  --vt-color-grey-700: var(--vt-palette-light-grey-700);
+  --vt-color-grey-800: var(--vt-palette-light-grey-800);
+  --vt-color-grey-900: var(--vt-palette-light-grey-900);
+
+  /* 字体：管理后台模板 $font-family-custom，Public Sans 打头 */
+  --vt-font-family:
+    'Public Sans', sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+
+  /* 排版档位：管理后台模板 $typography（h1–h6 / subtitle / body / button / caption / overline） */
+  --vt-typography-h1-size: 2.875rem;
+  --vt-typography-h1-weight: 500;
+  --vt-typography-h1-line-height: 4.25rem;
+  --vt-typography-h1-letter-spacing: normal;
+
+  --vt-typography-h2-size: 2.375rem;
+  --vt-typography-h2-weight: 500;
+  --vt-typography-h2-line-height: 3.5rem;
+  --vt-typography-h2-letter-spacing: normal;
+
+  --vt-typography-h3-size: 1.75rem;
+  --vt-typography-h3-weight: 500;
+  --vt-typography-h3-line-height: 2.625rem;
+  --vt-typography-h3-letter-spacing: normal;
+
+  --vt-typography-h4-size: 1.5rem;
+  --vt-typography-h4-weight: 500;
+  --vt-typography-h4-line-height: 2.375rem;
+  --vt-typography-h4-letter-spacing: normal;
+
+  --vt-typography-h5-size: 1.125rem;
+  --vt-typography-h5-weight: 500;
+  --vt-typography-h5-line-height: 1.75rem;
+  --vt-typography-h5-letter-spacing: normal;
+
+  --vt-typography-h6-size: 0.9375rem;
+  --vt-typography-h6-weight: 500;
+  --vt-typography-h6-line-height: 1.375rem;
+  --vt-typography-h6-letter-spacing: normal;
+
+  --vt-typography-subtitle-1-size: 0.9375rem;
+  --vt-typography-subtitle-1-weight: 400;
+  --vt-typography-subtitle-1-line-height: 1.375rem;
+  --vt-typography-subtitle-1-letter-spacing: 0.009375em;
+
+  --vt-typography-subtitle-2-size: 0.8125rem;
+  --vt-typography-subtitle-2-weight: 400;
+  --vt-typography-subtitle-2-line-height: 1.25rem;
+  --vt-typography-subtitle-2-letter-spacing: normal;
+
+  --vt-typography-body-1-size: 0.9375rem;
+  --vt-typography-body-1-weight: 400;
+  --vt-typography-body-1-line-height: 1.375rem;
+  --vt-typography-body-1-letter-spacing: normal;
+
+  --vt-typography-body-2-size: 0.8125rem;
+  --vt-typography-body-2-weight: 400;
+  --vt-typography-body-2-line-height: 1.25rem;
+  --vt-typography-body-2-letter-spacing: normal;
+
+  --vt-typography-button-size: 0.9375rem;
+  --vt-typography-button-weight: 500;
+  --vt-typography-button-line-height: 1.125rem;
+  --vt-typography-button-letter-spacing: 0.0269rem;
+  --vt-typography-button-text-transform: capitalize;
+
+  --vt-typography-caption-size: 0.8125rem;
+  --vt-typography-caption-weight: 400;
+  --vt-typography-caption-line-height: 1.125rem;
+  --vt-typography-caption-letter-spacing: 0.025rem;
+
+  --vt-typography-overline-size: 0.75rem;
+  --vt-typography-overline-weight: 400;
+  --vt-typography-overline-line-height: 0.875rem;
+  --vt-typography-overline-letter-spacing: 0.05rem;
+  --vt-typography-overline-text-transform: uppercase;
+
+  /* 控件字号别名：映射到 默认主题排版档位（xs 12 / sm 13 / md 15 / lg 18） */
+  --vt-font-size-xs: var(--vt-typography-overline-size);
+  --vt-font-size-sm: var(--vt-typography-body-2-size);
+  --vt-font-size-md: var(--vt-typography-body-1-size);
+  --vt-font-size-lg: var(--vt-typography-h5-size);
+  --vt-font-weight-normal: 400;
+  --vt-font-weight-medium: 500;
+  --vt-font-weight-semibold: 600;
+  --vt-line-height-tight: 1.25;
+
+  /* 控件尺寸 */
+  --vt-control-height-sm: 28px;
+  --vt-control-height-md: 36px;
+  --vt-control-height-lg: 44px;
+
+  /* 栅格：Vuetify $grid-gutter 24px / $form-grid-gutter 8px / $container-padding-x 16px；
+     默认主题将 $container-max-widths 的 xl / xxl 覆盖为 1440px */
+  --vt-grid-gutter: 24px;
+  --vt-grid-gutter-dense: 8px;
+  --vt-container-padding-x: 16px;
+  --vt-container-max-width-md: 900px;
+  --vt-container-max-width-lg: 1200px;
+  --vt-container-max-width-xl: 1440px;
+  --vt-container-max-width-xxl: 1440px;
+
+  /* 圆角：$border-radius-root: 6px，sm 4px / lg 8px */
+  --vt-radius-xs: 4px;
+  --vt-radius-sm: 4px;
+  --vt-radius-md: 6px;
+  --vt-radius-lg: 8px;
+  --vt-radius-full: 9999px;
+
+  /* Elevation 阴影：管理后台模板 $shadow-key-umbra 0–24 档（penumbra / ambient 均为 transparent，只保留可见 umbra）。
+   * 亮 / 暗的阴影色与 xs~xl 不透明度见下方主题块，elevation 变量引用它们自动切换。 */
+  --vt-shadow-key-umbra-color: var(--vt-palette-light-shadow);
+  --vt-shadow-xs-opacity: 0.1;
+  --vt-shadow-sm-opacity: 0.12;
+  --vt-shadow-md-opacity: 0.14;
+  --vt-shadow-lg-opacity: 0.16;
+  --vt-shadow-xl-opacity: 0.18;
+
+  --vt-elevation-0: 0 0 0 0 rgb(var(--vt-shadow-key-umbra-color) / 1);
+  --vt-elevation-1: 0 2px 4px rgb(var(--vt-shadow-key-umbra-color) / 0.12);
+  --vt-elevation-2: 0 1px 6px rgb(var(--vt-shadow-key-umbra-color) / var(--vt-shadow-xs-opacity));
+  --vt-elevation-3: 0 3px 8px rgb(var(--vt-shadow-key-umbra-color) / 0.14);
+  --vt-elevation-4: 0 2px 8px rgb(var(--vt-shadow-key-umbra-color) / var(--vt-shadow-sm-opacity));
+  --vt-elevation-5: 0 4px 10px rgb(var(--vt-shadow-key-umbra-color) / 0.15);
+  --vt-elevation-6: 0 3px 12px rgb(var(--vt-shadow-key-umbra-color) / var(--vt-shadow-md-opacity));
+  --vt-elevation-7: 0 4px 18px rgb(var(--vt-shadow-key-umbra-color) / 0.1);
+  --vt-elevation-8: 0 4px 18px rgb(var(--vt-shadow-key-umbra-color) / var(--vt-shadow-lg-opacity));
+  --vt-elevation-9: 0 5px 14px rgb(var(--vt-shadow-key-umbra-color) / 0.18);
+  --vt-elevation-10: 0 5px 30px rgb(var(--vt-shadow-key-umbra-color) / var(--vt-shadow-xl-opacity));
+  --vt-elevation-11: 0 5px 16px rgb(var(--vt-shadow-key-umbra-color) / 0.2);
+  --vt-elevation-12: 0 6px 17px rgb(var(--vt-shadow-key-umbra-color) / 0.22);
+  --vt-elevation-13: 0 6px 18px rgb(var(--vt-shadow-key-umbra-color) / 0.22);
+  --vt-elevation-14: 0 6px 19px rgb(var(--vt-shadow-key-umbra-color) / 0.24);
+  --vt-elevation-15: 0 7px 20px rgb(var(--vt-shadow-key-umbra-color) / 0.24);
+  --vt-elevation-16: 0 7px 21px rgb(var(--vt-shadow-key-umbra-color) / 0.26);
+  --vt-elevation-17: 0 7px 22px rgb(var(--vt-shadow-key-umbra-color) / 0.26);
+  --vt-elevation-18: 0 8px 23px rgb(var(--vt-shadow-key-umbra-color) / 0.28);
+  --vt-elevation-19: 0 8px 24px 6px rgb(var(--vt-shadow-key-umbra-color) / 0.28);
+  --vt-elevation-20: 0 9px 25px rgb(var(--vt-shadow-key-umbra-color) / 0.3);
+  --vt-elevation-21: 0 9px 26px rgb(var(--vt-shadow-key-umbra-color) / 0.32);
+  --vt-elevation-22: 0 9px 27px rgb(var(--vt-shadow-key-umbra-color) / 0.32);
+  --vt-elevation-23: 0 10px 28px rgb(var(--vt-shadow-key-umbra-color) / 0.34);
+  --vt-elevation-24: 0 10px 30px rgb(var(--vt-shadow-key-umbra-color) / 0.34);
+
+  /* 语义阴影别名 */
+  --vt-shadow-xs: var(--vt-elevation-2);
+  --vt-shadow-sm: var(--vt-elevation-4);
+  --vt-shadow-md: var(--vt-elevation-6);
+  --vt-shadow-lg: var(--vt-elevation-8);
+  --vt-shadow-xl: var(--vt-elevation-10);
+  --vt-shadow-popover: var(--vt-elevation-8);
+
+  /* 动效：Vuetify 过渡时长为 0.3s / move 0.5s，scale 离场 0.1s */
+  --vt-duration-fastest: 100ms;
+  --vt-duration-fast: 120ms;
+  --vt-duration-normal: 180ms;
+  --vt-duration-slow: 240ms;
+  --vt-duration-slower: 300ms;
+  --vt-duration-slowest: 500ms;
+  --vt-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --vt-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 其他：管理后台模板 variables.disabled-opacity */
+  --vt-disabled-opacity: 0.4;
+  /* 浮层：默认主题色板 variables.overlay-scrim-background / -opacity（亮色 0.5） */
+  --vt-color-overlay-scrim: var(--vt-palette-light-overlay-scrim);
+  --vt-color-overlay-scrim-opacity: 0.5;
+  /* 浮层层级：菜单 1000、悬浮提示 1000、对话框 2400（对齐 管理后台模板 VDialog） */
+  --vt-dialog-z-index: 2400;
+}
+
+/* ========== 深色主题：只覆盖第 2 层 ========== */
+.vt-theme-dark,
+[data-vt-theme='dark'] {
+  color-scheme: dark;
+
+  /* 默认主题暗色品牌与功能色与亮色相同（theme.js dark） */
+  --vt-color-primary: var(--vt-palette-primary);
+  --vt-color-primary-hover: var(--vt-palette-primary-darken-1);
+  --vt-color-primary-active: var(--vt-palette-primary-darken-1);
+  --vt-color-primary-soft: color-mix(in srgb, var(--vt-palette-primary) 16%, transparent);
+  --vt-color-on-primary: var(--vt-palette-white);
+
+  --vt-color-secondary: var(--vt-palette-secondary);
+  --vt-color-secondary-hover: var(--vt-palette-secondary-darken-1);
+  --vt-color-secondary-active: var(--vt-palette-secondary-darken-1);
+  --vt-color-secondary-soft: color-mix(in srgb, var(--vt-palette-secondary) 16%, transparent);
+  --vt-color-on-secondary: var(--vt-palette-white);
+
+  --vt-color-success: var(--vt-palette-success);
+  --vt-color-success-hover: var(--vt-palette-success-darken-1);
+  --vt-color-success-active: var(--vt-palette-success-darken-1);
+  --vt-color-success-soft: color-mix(in srgb, var(--vt-palette-success) 16%, transparent);
+  --vt-color-on-success: var(--vt-palette-white);
+
+  --vt-color-info: var(--vt-palette-info);
+  --vt-color-info-hover: var(--vt-palette-info-darken-1);
+  --vt-color-info-active: var(--vt-palette-info-darken-1);
+  --vt-color-info-soft: color-mix(in srgb, var(--vt-palette-info) 16%, transparent);
+  --vt-color-on-info: var(--vt-palette-white);
+
+  --vt-color-warning: var(--vt-palette-warning);
+  --vt-color-warning-hover: var(--vt-palette-warning-darken-1);
+  --vt-color-warning-active: var(--vt-palette-warning-darken-1);
+  --vt-color-warning-soft: color-mix(in srgb, var(--vt-palette-warning) 16%, transparent);
+  --vt-color-on-warning: var(--vt-palette-white);
+
+  --vt-color-danger: var(--vt-palette-error);
+  --vt-color-danger-hover: var(--vt-palette-error-darken-1);
+  --vt-color-danger-active: var(--vt-palette-error-darken-1);
+  --vt-color-danger-soft: color-mix(in srgb, var(--vt-palette-error) 16%, transparent);
+  --vt-color-on-danger: var(--vt-palette-white);
+
+  /* 表面（默认主题色板 dark） */
+  --vt-color-background: var(--vt-palette-dark-background);
+  --vt-color-on-background: var(--vt-palette-dark-on-background);
+  --vt-color-surface: var(--vt-palette-dark-surface);
+  --vt-color-on-surface: var(--vt-palette-dark-on-surface);
+  --vt-color-surface-raised: var(--vt-palette-dark-surface);
+  --vt-color-surface-muted: var(--vt-palette-dark-grey-light);
+  --vt-color-surface-sunken: var(--vt-palette-dark-background);
+  --vt-color-fill: var(--vt-palette-dark-track);
+  --vt-color-fill-hover: var(--vt-palette-dark-grey-400);
+  --vt-color-knob: var(--vt-palette-white);
+
+  /* 悬浮提示：暗色背景 #F7F4FF + 暗色 surface 前景 */
+  --vt-color-tooltip: var(--vt-palette-dark-tooltip);
+  --vt-color-on-tooltip: var(--vt-palette-dark-surface);
+
+  /* 边框 */
+  --vt-color-border: var(--vt-palette-dark-border);
+  --vt-color-border-strong: var(--vt-palette-dark-grey-300);
+  --vt-color-border-hover: var(--vt-palette-dark-grey-400);
+  /* 滚动条滑块：默认主题色板 dark perfect-scrollbar-thumb */
+  --vt-color-scrollbar-thumb: var(--vt-palette-dark-scrollbar-thumb);
+
+  /* 文字 */
+  --vt-color-text: var(--vt-palette-dark-on-background);
+  --vt-color-text-muted: var(--vt-palette-dark-grey-600);
+  --vt-color-text-subtle: var(--vt-palette-dark-grey-500);
+  --vt-color-text-disabled: var(--vt-palette-dark-grey-400);
+  --vt-color-text-on-accent: var(--vt-palette-white);
+
+  /* 交互反馈 */
+  --vt-color-highlight: var(--vt-palette-dark-grey-300);
+  --vt-color-focus-ring: var(--vt-palette-primary);
+
+  /* 灰阶语义令牌（管理后台模板 dark grey-50~900） */
+  --vt-color-grey-50: var(--vt-palette-dark-grey-50);
+  --vt-color-grey-100: var(--vt-palette-dark-grey-100);
+  --vt-color-grey-200: var(--vt-palette-dark-grey-200);
+  --vt-color-grey-300: var(--vt-palette-dark-grey-300);
+  --vt-color-grey-400: var(--vt-palette-dark-grey-400);
+  --vt-color-grey-500: var(--vt-palette-dark-grey-500);
+  --vt-color-grey-600: var(--vt-palette-dark-grey-600);
+  --vt-color-grey-700: var(--vt-palette-dark-grey-700);
+  --vt-color-grey-800: var(--vt-palette-dark-grey-800);
+  --vt-color-grey-900: var(--vt-palette-dark-grey-900);
+
+  /* 默认主题暗色阴影色 #131120 与 xs~xl 不透明度 */
+  --vt-shadow-key-umbra-color: var(--vt-palette-dark-shadow);
+  --vt-shadow-xs-opacity: 0.16;
+  --vt-shadow-sm-opacity: 0.18;
+  --vt-shadow-md-opacity: 0.2;
+  --vt-shadow-lg-opacity: 0.22;
+  --vt-shadow-xl-opacity: 0.24;
+  /* 浮层遮罩：默认主题色板 dark overlay-scrim-background / -opacity 0.6 */
+  --vt-color-overlay-scrim: var(--vt-palette-dark-overlay-scrim);
+  --vt-color-overlay-scrim-opacity: 0.6;
+}

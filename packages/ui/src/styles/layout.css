@@ -1,0 +1,212 @@
+/* ============================================================
+ * Layout —— 默认皮肤样式（VtLayout / VtMain / VtAppBar / VtAppBarTitle /
+ * VtToolbar / VtToolbarTitle / VtToolbarItems）
+ *
+ * 对齐 Vuetify 3.6.13 布局壳子集与 Vuetique 默认主题 页面用法：
+ *   - VLayout：flex 容器 + 视口高度链（100vh / 100dvh）+ 可选背景 / 固定覆盖
+ *   - VMain：主内容区弹性撑满；scrollable 时绝对铺满并由 __scroller 纵向滚动
+ *   - VAppBar：固定顶/底停靠、默认 2 档阴影、bottom / absolute / floating / order
+ *   - VToolbar：surface 背景 + on-surface 前景，语义色走 data-color 令牌映射，
+ *     任意 CSS 颜色由内联样式覆盖；density 扣减由组件写入内联高度
+ *   - 标题：20px / 28px 单行省略；items 横向拉伸至内容高度
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态与变体只认 data-* 钩子（data-color / data-density / data-location 等）。
+ * ============================================================ */
+
+/* ---------- Layout ---------- */
+.vt-layout {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  font-family: var(--vt-font-family);
+}
+
+/* fullHeight：撑满视口（dvh 可用时优先，移动端地址栏收缩更稳） */
+.vt-layout[data-full-height] {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* overlay：固定覆盖视口，用于全屏页面或浮层内布局 */
+.vt-layout[data-overlay] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* hasBg：页面背景与前景（默认主题页面底色） */
+.vt-layout[data-has-bg] {
+  color: var(--vt-color-on-background);
+  background-color: var(--vt-color-background);
+}
+
+/* ---------- Main ---------- */
+.vt-main {
+  /* 非 scrollable 时保持 static：绝对定位的抽屉相对最近的定位祖先（VtLayout）铺满，与 Vuetify VMain 一致 */
+  flex: 1 0 auto;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--vt-layout-top, 0px) var(--vt-layout-right, 0px) var(--vt-layout-bottom, 0px)
+    var(--vt-layout-left, 0px);
+  transition: padding var(--vt-duration-normal) var(--vt-ease-in-out);
+}
+
+/* scrollable：根铺满布局高度，内容交给内部滚动容器（对齐 Vuetify VMain） */
+.vt-main[data-scrollable] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.vt-main__scroller {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* ---------- Toolbar / AppBar 共用结构 ---------- */
+.vt-toolbar {
+  /* 默认外观：surface 背景 + on-surface 前景；语义色由 data-color 覆盖 */
+  --vt-toolbar-bg: var(--vt-color-surface);
+  --vt-toolbar-fg: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-typography-subtitle-1-size);
+  color: var(--vt-toolbar-fg);
+  background-color: var(--vt-toolbar-bg);
+  box-shadow: var(--vt-toolbar-elevation, none);
+  transition: box-shadow var(--vt-duration-normal) var(--vt-ease-in-out);
+}
+
+/* 语义色：只认 data-color 令牌映射（对齐 VtAlert） */
+.vt-toolbar[data-color='primary'] {
+  --vt-toolbar-bg: var(--vt-color-primary);
+  --vt-toolbar-fg: var(--vt-color-on-primary);
+}
+
+.vt-toolbar[data-color='secondary'] {
+  --vt-toolbar-bg: var(--vt-color-secondary);
+  --vt-toolbar-fg: var(--vt-color-on-secondary);
+}
+
+.vt-toolbar[data-color='success'] {
+  --vt-toolbar-bg: var(--vt-color-success);
+  --vt-toolbar-fg: var(--vt-color-on-success);
+}
+
+.vt-toolbar[data-color='info'] {
+  --vt-toolbar-bg: var(--vt-color-info);
+  --vt-toolbar-fg: var(--vt-color-on-info);
+}
+
+.vt-toolbar[data-color='warning'] {
+  --vt-toolbar-bg: var(--vt-color-warning);
+  --vt-toolbar-fg: var(--vt-color-on-warning);
+}
+
+.vt-toolbar[data-color='danger'],
+.vt-toolbar[data-color='error'] {
+  --vt-toolbar-bg: var(--vt-color-danger);
+  --vt-toolbar-fg: var(--vt-color-on-danger);
+}
+
+/* border：线宽由组件写入 --vt-toolbar-border-width，颜色跟随前景 */
+.vt-toolbar[data-border] {
+  border-style: solid;
+  border-width: var(--vt-toolbar-border-width, thin);
+  border-color: currentColor;
+}
+
+.vt-toolbar__content {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 默认内容高度 64px 由组件写入内联 height；density 通过扣减实现 */
+.vt-toolbar__prepend {
+  display: flex;
+  align-items: center;
+  margin-inline: 4px auto;
+}
+
+.vt-toolbar__append {
+  display: flex;
+  align-items: center;
+  margin-inline: auto 4px;
+}
+
+/* ---------- AppBar ---------- */
+.vt-app-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  /* 默认主题变量 --v-layout-vertical-nav-layout-navbar-z-index 默认 11 */
+  z-index: var(--vt-layout-appbar-z-index, 11);
+}
+
+.vt-app-bar[data-location='bottom'] {
+  top: auto;
+  bottom: 0;
+}
+
+/* absolute：相对父容器定位（而非 fixed） */
+.vt-app-bar[data-absolute] {
+  position: absolute;
+}
+
+/* floating：行内弹性宽度（对齐 Vuetify VAppBar floating） */
+.vt-app-bar[data-floating] {
+  display: inline-flex;
+  width: auto;
+}
+
+/* ---------- ToolbarTitle / AppBarTitle ---------- */
+.vt-toolbar-title {
+  flex: 1 1;
+  align-self: center;
+  min-width: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+  letter-spacing: normal;
+}
+
+.vt-toolbar-title__placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- ToolbarItems ---------- */
+.vt-toolbar-items {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  height: inherit;
+}

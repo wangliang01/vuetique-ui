@@ -1,0 +1,20 @@
+/* ============================================================
+ * Label —— VtLabel 默认皮肤样式（对齐 Vuetify 3.6 VLabel）
+ * 结构：单个 <label.vt-label>；可点击时追加 .vt-label--clickable。
+ * ============================================================ */
+
+.vt-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--vt-font-size-md);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.009375em;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+}
+
+.vt-label--clickable {
+  cursor: pointer;
+}

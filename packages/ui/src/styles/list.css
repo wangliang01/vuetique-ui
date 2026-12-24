@@ -1,0 +1,358 @@
+/* ============================================================
+ * List —— 默认皮肤样式（VtList / VtListItem / VtListItemTitle /
+ * VtListItemSubtitle / VtListItemAction / VtListSubheader / VtListGroup）
+ *
+ * 数值对齐 Vuetique 默认主题 对 Vuetify VList 的覆盖（template/libs/vuetify/_variables.scss）：
+ *   $list-density: default 0 / comfortable -1.5 / compact -2.5（×4px）
+ *   $list-item-padding: 8px 20px、$list-item-icon-size: 22px、
+ *   $list-item-icon-margin-start: 12px、$list-item-icon-margin-end: 10px、
+ *   $list-item-subtitle-line-height: 20px、$list-item-subtitle-opacity: 1、
+ *   $list-subheader-font-size: 13px、$list-subheader-line-height: 1.25rem、
+ *   $list-subheader-padding: 20px、$list-subheader-min-height: 40px、
+ *   $list-disabled-opacity: 0.4、hover-opacity: 0.06、activated-opacity: 0.16。
+ * 行高 / 内边距同时参考 Vuetify VList.sass 的 $list-item-min-height（one 48 / two 64 / three 88）。
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态只认 data-density / data-lines / data-nav / data-active / data-disabled 等钩子。
+ * ============================================================ */
+
+.vt-list {
+  /* 组件局部变量（--vt-list-* 前缀，不进入全局令牌清单） */
+  --vt-list-item-min-height: 48px;
+  --vt-list-item-icon-size: 22px;
+  --vt-list-item-spacer: 16px;
+  --vt-list-indent-size: 16px;
+  --vt-list-item-active-color: var(--vt-color-primary);
+
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  line-height: 1.375rem;
+}
+
+/* ---------- lines × density：最小行高（管理后台模板 density 为行高减 6 / 10px） ---------- */
+.vt-list[data-lines='two'] {
+  --vt-list-item-min-height: 64px;
+}
+
+.vt-list[data-lines='three'] {
+  --vt-list-item-min-height: 88px;
+}
+
+.vt-list[data-density='comfortable'] {
+  --vt-list-item-min-height: 42px;
+}
+
+.vt-list[data-density='comfortable'][data-lines='two'] {
+  --vt-list-item-min-height: 58px;
+}
+
+.vt-list[data-density='comfortable'][data-lines='three'] {
+  --vt-list-item-min-height: 82px;
+}
+
+.vt-list[data-density='compact'] {
+  --vt-list-item-min-height: 38px;
+}
+
+.vt-list[data-density='compact'][data-lines='two'] {
+  --vt-list-item-min-height: 54px;
+}
+
+.vt-list[data-density='compact'][data-lines='three'] {
+  --vt-list-item-min-height: 78px;
+}
+
+/* ---------- 列表项：三栏布局 ---------- */
+.vt-list-item {
+  display: grid;
+  grid-template-areas: 'prepend content append';
+  grid-template-columns: max-content 1fr auto;
+  align-items: center;
+  max-width: 100%;
+  padding: 8px 20px;
+  outline: none;
+  position: relative;
+  min-height: var(--vt-list-item-min-height, 48px);
+  color: inherit;
+  font-size: var(--vt-font-size-md);
+  line-height: 1.375rem;
+  text-decoration: none;
+  border-radius: inherit;
+  transition-duration: 0.2s;
+  transition-property: background-color, box-shadow, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vt-list-item[data-link] {
+  cursor: pointer;
+}
+
+/* 状态叠层：Vuetify VListItem 的 __overlay（currentColor + hover / activated 不透明度） */
+.vt-list-item__overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vt-list-item:hover > .vt-list-item__overlay {
+  opacity: 0.06; /* 管理后台模板 hover-opacity */
+}
+
+.vt-list-item[data-active] > .vt-list-item__overlay {
+  opacity: 0.16; /* 管理后台模板 activated-opacity */
+}
+
+/* 默认主题：分组页头展开时不显示激活叠层，只换图标 / 标题颜色 */
+.vt-list-item[data-group-header][data-active] > .vt-list-item__overlay {
+  opacity: 0;
+}
+
+.vt-list-item:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.vt-list-item[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+  pointer-events: none;
+}
+
+/* ---------- prepend / content / append（对齐 Vuetify VListItem 的三栏 grid） ---------- */
+.vt-list-item__prepend {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  grid-area: prepend;
+}
+
+.vt-list-item__append {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  grid-area: append;
+}
+
+/* spacer 宽度按前一个兄弟决定（Vuetify VListItem.sass + 默认主题覆盖值）；无匹配兄弟时为 0 */
+.vt-list-item__spacer {
+  width: 0;
+  flex: none;
+}
+
+.vt-list-item__prepend > .vt-icon ~ .vt-list-item__spacer,
+.vt-list-item__prepend > .vt-avatar ~ .vt-list-item__spacer {
+  width: 12px; /* 管理后台模板 $list-item-icon-margin-start / $list-item-avatar-margin-start */
+}
+
+.vt-list-item__append > .vt-icon ~ .vt-list-item__spacer {
+  width: 10px; /* 管理后台模板 $list-item-icon-margin-end */
+}
+
+.vt-list-item__append > .vt-avatar ~ .vt-list-item__spacer {
+  width: 12px; /* 管理后台模板 $list-item-avatar-margin-end */
+}
+
+.vt-list-item__prepend > .vt-list-item-action ~ .vt-list-item__spacer,
+.vt-list-item__append > .vt-list-item-action ~ .vt-list-item__spacer {
+  width: 16px; /* Vuetify $list-item-action-spacer-width */
+}
+
+.vt-list-item__append > .vt-list-item__spacer {
+  order: -1;
+}
+
+.vt-list-item__prepend .vt-icon,
+.vt-list-item__append .vt-icon {
+  flex: none;
+  font-size: var(--vt-list-item-icon-size, 22px); /* 管理后台模板 $list-item-icon-size */
+}
+
+.vt-list-item__content {
+  align-self: center;
+  grid-area: content;
+  overflow: hidden;
+}
+
+/* 独立组件 VtListItemTitle / Subtitle 输出无 __ 的类名，两种类名共用同一套样式 */
+.vt-list-item__title,
+.vt-list-item-title {
+  display: block;
+  overflow: hidden;
+  font-size: var(--vt-font-size-md);
+  font-weight: 400;
+  line-height: 1.375rem;
+  letter-spacing: 0.009375em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vt-list-item__subtitle,
+.vt-list-item-subtitle {
+  overflow: hidden;
+  font-size: var(--vt-font-size-sm);
+  font-weight: 400;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 非分组页头的激活项：标题使用列表激活色（默认主题默认 primary） */
+.vt-list-item[data-active]:not([data-group-header])
+  > .vt-list-item__content
+  > .vt-list-item__title {
+  color: var(--vt-list-item-active-color);
+}
+
+.vt-list-item[data-group-header][data-active] .vt-list-item__group-icon {
+  color: var(--vt-list-item-active-color);
+}
+
+/* 语义激活色映射：VtListItem 继承 VtList 的 data-color */
+.vt-list-item[data-color='secondary'] {
+  --vt-list-item-active-color: var(--vt-color-secondary);
+}
+
+.vt-list-item[data-color='success'] {
+  --vt-list-item-active-color: var(--vt-color-success);
+}
+
+.vt-list-item[data-color='info'] {
+  --vt-list-item-active-color: var(--vt-color-info);
+}
+
+.vt-list-item[data-color='warning'] {
+  --vt-list-item-active-color: var(--vt-color-warning);
+}
+
+.vt-list-item[data-color='danger'] {
+  --vt-list-item-active-color: var(--vt-color-danger);
+}
+
+/* ---------- nav：Vuetify VList--nav + 默认主题菜单样式 ---------- */
+.vt-list[data-nav] {
+  padding-inline: 8px;
+}
+
+.vt-list[data-nav] > .vt-list-item {
+  padding-inline: 8px;
+  border-radius: var(--vt-radius-sm);
+  margin-bottom: 4px;
+}
+
+.vt-list[data-nav] > .vt-list-item:last-child {
+  margin-bottom: 0;
+}
+
+.vt-list[data-nav] > .vt-list-item .vt-list-item__title {
+  font-size: var(--vt-font-size-sm);
+  font-weight: 500;
+  line-height: 1rem;
+}
+
+/* ---------- 分组：子项缩进（Vuetify $list-indent-size / $list-item-prepend-width 40px） ---------- */
+.vt-list-group__items > .vt-list-item {
+  padding-inline-start: calc(20px + var(--vt-list-indent-size));
+}
+
+.vt-list[data-has-prepend] .vt-list-group__items > .vt-list-item {
+  padding-inline-start: calc(60px + var(--vt-list-indent-size));
+}
+
+.vt-list-group[data-fluid] > .vt-list-group__items > .vt-list-item {
+  padding-inline-start: 20px;
+}
+
+/* ---------- 子标题 ---------- */
+.vt-list-subheader {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 20px;
+  font-size: var(--vt-font-size-sm);
+  font-weight: 400;
+  line-height: 1.25rem;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+}
+
+.vt-list-subheader__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vt-list-subheader[data-inset] {
+  padding-inline-start: 56px; /* 20px + 22px 图标 + 14px 间距，与带 prepend 的标题对齐 */
+}
+
+.vt-list-subheader[data-sticky] {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--vt-color-surface);
+}
+
+.vt-list[data-density='comfortable'] .vt-list-subheader {
+  min-height: 34px;
+}
+
+.vt-list[data-density='compact'] .vt-list-subheader {
+  min-height: 30px;
+}
+
+.vt-list-subheader[data-color='primary'] {
+  color: var(--vt-color-primary);
+}
+
+.vt-list-subheader[data-color='secondary'] {
+  color: var(--vt-color-secondary);
+}
+
+.vt-list-subheader[data-color='success'] {
+  color: var(--vt-color-success);
+}
+
+.vt-list-subheader[data-color='info'] {
+  color: var(--vt-color-info);
+}
+
+.vt-list-subheader[data-color='warning'] {
+  color: var(--vt-color-warning);
+}
+
+.vt-list-subheader[data-color='danger'] {
+  color: var(--vt-color-danger);
+}
+
+/* ---------- 操作区 ---------- */
+.vt-list-item-action {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  min-width: 24px;
+  flex: none;
+}
+
+.vt-list-item-action[data-start] {
+  margin-inline-end: 12px;
+}
+
+.vt-list-item-action[data-end] {
+  margin-inline-start: 12px;
+}
+
+/* ---------- 动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vt-list-item,
+  .vt-list-item__overlay {
+    transition: none;
+  }
+}

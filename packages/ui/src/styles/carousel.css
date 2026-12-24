@@ -1,0 +1,159 @@
+/* VtCarousel / VtCarouselItem 样式
+ * 对齐依据：vuetify@3.6.13 VCarousel.css（VWindow 容器、箭头布局、指示点与过渡）
+ * 与 Vuetique 默认主题 模板对 VCarousel 的 sass 覆盖（指示点 margin: 0、非激活透明度 0.4、悬停 0.8、激活 1）。
+ * 只认 data-vt-part 部件钩子与 data-* 状态属性，不认类名状态。 */
+
+.vt-carousel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* VWindow：高度继承根元素；根元素的高度由内联 style 提供 */
+.vt-carousel__container {
+  display: flex;
+  flex-direction: column;
+  height: inherit;
+  position: relative;
+}
+
+.vt-carousel [data-vt-part='carousel-item'] {
+  height: inherit;
+  overflow: hidden;
+}
+
+/* 直接包 VtImg 时让图片区域撑满轮播项（VtImg 根为 position: relative） */
+.vt-carousel [data-vt-part='carousel-item'] > [data-vt-part='img'] {
+  height: inherit;
+}
+
+/* VWindow__controls：左右箭头容器，绝对定位覆盖内容；默认 hover 策略下向两侧隐藏 */
+.vt-carousel [data-vt-part='carousel-controls'] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vt-carousel [data-vt-part='carousel-controls'] > * {
+  pointer-events: auto;
+}
+
+.vt-carousel [data-vt-part='carousel-prev'],
+.vt-carousel [data-vt-part='carousel-next'] {
+  transition: transform var(--vt-duration-slow, 240ms) var(--vt-ease-in-out, ease-in-out);
+}
+
+.vt-carousel[data-show-arrows='hover'] [data-vt-part='carousel-prev'] {
+  transform: translateX(-200%);
+}
+
+.vt-carousel[data-show-arrows='hover'] [data-vt-part='carousel-next'] {
+  transform: translateX(200%);
+}
+
+.vt-carousel[data-show-arrows='hover']:hover [data-vt-part='carousel-prev'],
+.vt-carousel[data-show-arrows='hover']:hover [data-vt-part='carousel-next'],
+.vt-carousel[data-show-arrows='hover']:focus-within [data-vt-part='carousel-prev'],
+.vt-carousel[data-show-arrows='hover']:focus-within [data-vt-part='carousel-next'] {
+  transform: translateX(0);
+}
+
+/* VCarousel__delimiters：底部居中指示点条，默认 30% 的 surface-muted 背景 */
+.vt-carousel [data-vt-part='carousel-delimiters'] {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  z-index: 1;
+  background: color-mix(in srgb, var(--vt-color-surface-muted) 30%, transparent);
+}
+
+.vt-carousel[data-hide-delimiter-background] [data-vt-part='carousel-delimiters'] {
+  background: transparent;
+}
+
+/* 默认主题覆盖：指示点间距为 0，非激活 0.4 / 悬停 0.8 / 激活 1 */
+.vt-carousel [data-vt-part='carousel-delimiter'] {
+  display: inline-flex;
+  margin: 0;
+  opacity: 0.4;
+  transition: opacity var(--vt-duration-fast, 150ms) ease;
+}
+
+.vt-carousel [data-vt-part='carousel-delimiter']:hover {
+  opacity: 0.8;
+}
+
+.vt-carousel [data-vt-part='carousel-delimiter'][data-active] {
+  opacity: 1;
+}
+/* VCarousel__progress：底部进度条（Vuetify 以 margin: 0 覆盖 VProgressLinear 默认外边距） */
+.vt-carousel [data-vt-part='carousel-progress'] {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+}
+
+/* VCarouselXTransition：水平滑动 ±100% */
+.vt-carousel-x-transition-enter-active,
+.vt-carousel-x-transition-leave-active,
+.vt-carousel-x-reverse-transition-enter-active,
+.vt-carousel-x-reverse-transition-leave-active {
+  transition: transform var(--vt-duration-slow, 240ms) var(--vt-ease-in-out, ease-in-out);
+  will-change: transform;
+}
+
+.vt-carousel-x-transition-leave-active,
+.vt-carousel-x-reverse-transition-leave-active {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.vt-carousel-x-transition-enter-from,
+.vt-carousel-x-transition-leave-to {
+  transform: translateX(100%);
+}
+
+.vt-carousel-x-transition-enter-to,
+.vt-carousel-x-transition-leave-from {
+  transform: translateX(0);
+}
+
+.vt-carousel-x-reverse-transition-enter-from,
+.vt-carousel-x-reverse-transition-leave-to {
+  transform: translateX(-100%);
+}
+
+.vt-carousel-x-reverse-transition-enter-to,
+.vt-carousel-x-reverse-transition-leave-from {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-carousel-x-transition-enter-active,
+  .vt-carousel-x-transition-leave-active,
+  .vt-carousel-x-reverse-transition-enter-active,
+  .vt-carousel-x-reverse-transition-leave-active,
+  .vt-carousel [data-vt-part='carousel-prev'],
+  .vt-carousel [data-vt-part='carousel-next'] {
+    transition: none;
+  }
+}

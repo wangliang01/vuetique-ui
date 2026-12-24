@@ -1,0 +1,946 @@
+/* ============================================================
+ * TextField —— 默认皮肤样式（VtTextField，对齐 Vuetify 3.6 VTextField / VField）
+ *
+ * 结构：.vt-text-field > __prepend + __control(__field(__prepend-inner / __main[label + input] /
+ *       __clearable / __append-inner) + __details(__messages + __counter)) + __append
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌（叠层用 color-mix）；
+ * 变体 / 密度 / 状态只认 data-variant / data-density / data-color / data-has-label /
+ * data-active / data-focused / data-invalid / data-disabled / data-readonly / data-dirty。
+ *
+ * 尺寸对齐 Vuetify（默认主题覆盖后的 $input-density 表）：default 48 / comfortable 38 / compact 30；
+ * plain / underlined 为 40 / 31 / 27；横向内边距 default 16 / comfortable 14 / compact 12；
+ * ============================================================ */
+
+.vt-text-field {
+  --vt-text-field-height: 48px;
+  --vt-text-field-padding-x: 16px;
+  /* filled / solo 浮起 label 的 top：Vuetify `7px + $input-density * 4 * 0.25`（density mixin 把档位值乘 4），
+   * 默认主题把 $input-density 覆盖为 default -2 / comfortable -4.5 / compact -6.5 → 5 / 2.5 / 0.5px */
+  --vt-text-field-label-top: 5px;
+  /* Vuetify --v-input-padding-top：textarea 的 label 静止时钉在这个位置，plain / underlined 的浮起 label 也读它 */
+  --vt-text-field-input-padding-top: 12px;
+  /* Vuetify --v-field-input-padding-top / -bottom：default 12，filled/solo 为 input-padding-top + 7 且底部为 0 */
+  --vt-text-field-content-padding-top: 12px;
+  --vt-text-field-content-padding-bottom: 12px;
+  --vt-text-field-accent: var(--vt-color-primary);
+  /* 默认主题覆盖：$field-outline-opacity: 0.22，悬停 0.6（_field.scss:66）；
+   * Vuetify 的 outline 自身是 medium-emphasis 色（0.7）再乘不透明度，所以合成色是 0.7×0.22 */
+  --vt-text-field-outline-color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+  --vt-text-field-border-color: color-mix(
+    in srgb,
+    var(--vt-text-field-outline-color) 22%,
+    transparent
+  );
+  --vt-text-field-border-hover: color-mix(
+    in srgb,
+    var(--vt-text-field-outline-color) 60%,
+    transparent
+  );
+  /* 字段底色：Vuetify 的 .v-field 继承 medium-emphasis（0.7），输入文字另有 0.9 */
+  --vt-text-field-field-color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+  --vt-text-field-input-color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  --vt-text-field-placeholder-color: color-mix(
+    in srgb,
+    var(--vt-color-on-surface) 40%,
+    transparent
+  );
+  /* 管理后台模板 $v-input-density 的 line-height：default 1.5rem / compact 1.375rem */
+  --vt-text-field-line-height: 1.5rem;
+  --vt-text-field-border: var(--vt-text-field-border-color);
+  /* 内部前后缀与字段内容之间的间距：管理后台模板 $field-control-affixed-padding: 14px */
+  --vt-text-field-affixed-padding: 14px;
+  --vt-text-field-affix-icon-color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  /* 内部前后缀图标：管理后台模板 $v-input-density 的 icon-size（comfortable 1rem / default 1.125rem / compact 0.8125rem） */
+  --vt-text-field-affix-icon-size: 1.125rem;
+  --vt-text-field-filled-bg: color-mix(
+    in srgb,
+    var(--vt-color-on-surface) 6%,
+    var(--vt-color-surface)
+  );
+  --vt-text-field-filled-bg-hover: color-mix(
+    in srgb,
+    var(--vt-color-on-surface) 10%,
+    var(--vt-color-surface)
+  );
+
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--vt-color-text);
+  transition: opacity var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+/* ---------- 语义色（默认 primary；自定义 CSS 颜色由内联 --vt-text-field-accent 覆盖） ---------- */
+.vt-text-field[data-color='primary'] {
+  --vt-text-field-accent: var(--vt-color-primary);
+}
+.vt-text-field[data-color='secondary'] {
+  --vt-text-field-accent: var(--vt-color-secondary);
+}
+.vt-text-field[data-color='success'] {
+  --vt-text-field-accent: var(--vt-color-success);
+}
+.vt-text-field[data-color='info'] {
+  --vt-text-field-accent: var(--vt-color-info);
+}
+.vt-text-field[data-color='warning'] {
+  --vt-text-field-accent: var(--vt-color-warning);
+}
+.vt-text-field[data-color='danger'],
+.vt-text-field[data-color='error'] {
+  --vt-text-field-accent: var(--vt-color-danger);
+}
+
+/* ---------- 密度 ---------- */
+.vt-text-field[data-density='comfortable'] {
+  --vt-text-field-height: 38px;
+  --vt-text-field-padding-x: 14px;
+  --vt-text-field-label-top: 2.5px;
+  --vt-text-field-affix-icon-size: 1rem;
+  --vt-text-field-input-padding-top: 7px;
+  --vt-text-field-content-padding-top: 7px;
+  --vt-text-field-content-padding-bottom: 7px;
+}
+.vt-text-field[data-density='compact'] {
+  --vt-text-field-height: 30px;
+  --vt-text-field-padding-x: 12px;
+  --vt-text-field-label-top: 0.5px;
+  --vt-text-field-input-padding-top: 3px;
+  --vt-text-field-content-padding-top: 3px;
+  --vt-text-field-content-padding-bottom: 3px;
+  --vt-text-field-affix-icon-size: 0.8125rem;
+  --vt-text-field-line-height: 1.375rem;
+  --vt-text-field-font-size: 13px;
+}
+
+/* plain / underlined：Vuetify 让字段盒随内容长高（min-height = max(control-height, 行高 22.5px + 上内边距)），
+ * 高度 40 / 31 / 27px（31 + 1px 底框），内容上内边距恒为 14 / 7 / 3px（激活时不位移）。
+ * Vuetify 里 --v-input-padding-top 与 --v-field-padding-top 同值，所以这里只覆盖 input-padding-top，
+ * 浮起 label 的 top 直接读它。 */
+.vt-text-field[data-variant='plain'],
+.vt-text-field[data-variant='underlined'] {
+  --vt-text-field-height: 40px;
+  --vt-text-field-padding-x: 0px;
+  --vt-text-field-plain-padding-top: 14px;
+  --vt-text-field-input-padding-top: 14px;
+  --vt-text-field-content-padding-top: 14px;
+  --vt-text-field-content-padding-bottom: 0px;
+}
+.vt-text-field[data-variant='plain'][data-density='comfortable'],
+.vt-text-field[data-variant='underlined'][data-density='comfortable'] {
+  --vt-text-field-height: 31px;
+  --vt-text-field-plain-padding-top: 7px;
+  --vt-text-field-input-padding-top: 7px;
+  --vt-text-field-content-padding-top: 7px;
+}
+.vt-text-field[data-variant='plain'][data-density='compact'],
+.vt-text-field[data-variant='underlined'][data-density='compact'] {
+  --vt-text-field-height: 27px;
+  --vt-text-field-plain-padding-top: 3px;
+  --vt-text-field-input-padding-top: 3px;
+  --vt-text-field-content-padding-top: 3px;
+}
+
+/* filled / solo：默认主题把 --v-field-padding-top 提到 7px，合成内容上内边距 = input-padding-top + 7（19 / 14 / 10），底部 0。 */
+.vt-text-field[data-variant='filled'],
+.vt-text-field[data-variant='solo'] {
+  --vt-text-field-content-padding-top: calc(var(--vt-text-field-input-padding-top) + 7px);
+  --vt-text-field-content-padding-bottom: 0px;
+}
+
+/* ---------- 外层 prepend / append ---------- */
+.vt-text-field__prepend,
+.vt-text-field__append {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: var(--vt-text-field-height);
+  color: var(--vt-color-text-muted);
+}
+.vt-text-field__prepend {
+  margin-inline-end: 16px;
+}
+.vt-text-field__append {
+  margin-inline-start: 16px;
+}
+
+.vt-text-field__control {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---------- 字段盒 ----------
+ * 描边用 inset box-shadow 叠在外层，而不是 border：Vuetify 的 outline 是叠在 .v-field
+ * 之上的独立图层，透明描边叠在透明底色上才能得到 22%（#e3e2e5）；写成 border 会与
+ * 字段底色相乘（#dfdee1），颜色明显偏淡。 */
+.vt-text-field__field {
+  font-size: var(--vt-text-field-font-size, var(--vt-font-size-md));
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-height: max(var(--vt-text-field-height), 1.5em);
+  padding-inline: var(--vt-text-field-padding-x);
+  letter-spacing: 0.009375em;
+  border-radius: var(--vt-radius-md);
+  cursor: text;
+  transition:
+    box-shadow var(--vt-duration-fast) var(--vt-ease-in-out),
+    background-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    opacity var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+.vt-text-field__main {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.vt-text-field__prefix,
+.vt-text-field__suffix {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: stretch;
+  min-height: max(var(--vt-text-field-height), 1.5em);
+  color: var(--vt-text-field-placeholder-color);
+  white-space: nowrap;
+}
+.vt-text-field__prefix {
+  padding: 7px 0 7px 16px;
+  margin-inline-start: calc(-1 * var(--vt-text-field-padding-x));
+}
+.vt-text-field__suffix {
+  padding: 7px 16px 7px 0;
+  margin-inline-end: calc(-1 * var(--vt-text-field-padding-x));
+}
+
+/* Vuetify 的 .v-field__input：内容盒居中，上下内边距决定高度
+ * （min-height: max(control-height, 1.5rem + 上下内边距)），原生控件更高时盒随之长高。 */
+.vt-text-field__input {
+  flex: 1 1 auto;
+  align-self: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding-block: var(--vt-text-field-content-padding-top)
+    var(--vt-text-field-content-padding-bottom);
+  margin: 0;
+  font: inherit;
+  line-height: var(--vt-text-field-line-height);
+  letter-spacing: inherit;
+  color: var(--vt-text-field-input-color);
+  background: transparent;
+  border: 0;
+  outline: none;
+  appearance: none;
+  transition: opacity var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+.vt-text-field__input::placeholder {
+  color: var(--vt-text-field-placeholder-color);
+  opacity: 1;
+}
+.vt-text-field__input:disabled {
+  cursor: not-allowed;
+}
+.vt-text-field__input[data-readonly] {
+  cursor: default;
+}
+
+/* ---------- 浮动 label ---------- */
+.vt-text-field__label {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  z-index: 1;
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--vt-color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: left top;
+  transition:
+    top var(--vt-duration-fast) var(--vt-ease-in-out),
+    transform var(--vt-duration-fast) var(--vt-ease-in-out),
+    color var(--vt-duration-fast) var(--vt-ease-in-out),
+    padding var(--vt-duration-fast) var(--vt-ease-in-out),
+    background-color var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+.vt-text-field[data-has-label][data-active] .vt-text-field__label {
+  top: var(--vt-text-field-label-top);
+  transform: translateY(0) scale(0.75);
+}
+
+/* outlined：label 浮在外框缺口上 */
+.vt-text-field[data-variant='outlined'][data-has-label][data-active] .vt-text-field__label {
+  inset-inline-start: -4px;
+  top: 0;
+  padding-inline: 4px;
+  background-color: var(--vt-color-surface);
+  transform: translateY(-50%) scale(0.75);
+  transform-origin: left center;
+}
+
+/* 空值且未激活时：label 居中占位，原生 input（连同 placeholder）隐藏 */
+.vt-text-field[data-has-label]:not([data-active]) .vt-text-field__input {
+  opacity: 0;
+}
+
+.vt-text-field[data-focused][data-active] .vt-text-field__label {
+  color: var(--vt-text-field-accent);
+}
+.vt-text-field[data-invalid] .vt-text-field__label {
+  color: var(--vt-color-danger);
+}
+.vt-text-field[data-disabled] .vt-text-field__label {
+  color: var(--vt-color-text-muted);
+}
+
+/* ---------- 内部前后缀图标 ----------
+ * Vuetify：prepend/append-inner 用 padding-inline（管理后台模板 $field-control-affixed-padding: 14px）
+ * 而非 margin；颜色继承字段色（0.7），图标本身取高强调 0.9。 */
+.vt-text-field__prepend-inner,
+.vt-text-field__append-inner {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  color: inherit;
+}
+.vt-text-field__prepend-inner {
+  padding-inline-end: var(--vt-text-field-affixed-padding);
+}
+.vt-text-field__append-inner {
+  padding-inline-start: var(--vt-text-field-affixed-padding);
+}
+.vt-text-field .vt-text-field__prepend-inner .vt-icon,
+.vt-text-field .vt-text-field__append-inner .vt-icon {
+  color: var(--vt-text-field-affix-icon-color);
+  font-size: var(--vt-text-field-affix-icon-size);
+  opacity: 1;
+}
+
+/* ---------- clearable ---------- */
+.vt-text-field__clearable {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  margin-inline-start: 4px;
+  color: var(--vt-color-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    color var(--vt-duration-fast) var(--vt-ease-in-out),
+    opacity var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+.vt-text-field__field:hover .vt-text-field__clearable,
+.vt-text-field[data-focused] .vt-text-field__clearable,
+.vt-text-field[data-persistent-clear] .vt-text-field__clearable {
+  opacity: 1;
+}
+.vt-text-field__clearable:hover {
+  color: var(--vt-color-text);
+}
+
+/* ---------- 变体：filled（默认） ---------- */
+.vt-text-field[data-variant='filled'] .vt-text-field__field {
+  color: var(--vt-text-field-field-color);
+  background-color: var(--vt-text-field-filled-bg);
+  border-radius: var(--vt-radius-md) var(--vt-radius-md) 0 0;
+  box-shadow: inset 0 -1px 0 var(--vt-text-field-border);
+}
+.vt-text-field[data-variant='filled']:not([data-disabled]):not([data-invalid])
+  .vt-text-field__field:hover {
+  background-color: var(--vt-text-field-filled-bg-hover);
+  box-shadow: inset 0 -1px 0 var(--vt-text-field-border-hover);
+}
+.vt-text-field[data-variant='filled'][data-focused] .vt-text-field__field {
+  background-color: var(--vt-text-field-filled-bg-hover);
+  box-shadow: inset 0 -2px 0 var(--vt-text-field-accent);
+}
+.vt-text-field[data-variant='filled'][data-invalid] .vt-text-field__field {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--vt-color-danger) 22%, transparent);
+}
+.vt-text-field[data-variant='filled'][data-invalid][data-focused] .vt-text-field__field {
+  box-shadow: inset 0 -2px 0 var(--vt-color-danger);
+}
+
+/* ---------- 变体：solo ---------- */
+.vt-text-field[data-variant='solo'] .vt-text-field__field {
+  color: var(--vt-text-field-field-color);
+  background-color: var(--vt-color-surface);
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(--vt-elevation-2);
+}
+.vt-text-field[data-variant='solo']:not([data-disabled]):not([data-invalid])
+  .vt-text-field__field:hover {
+  box-shadow: var(--vt-elevation-4);
+}
+.vt-text-field[data-variant='solo'][data-focused] .vt-text-field__field {
+  box-shadow:
+    var(--vt-elevation-4),
+    0 0 0 2px color-mix(in srgb, var(--vt-text-field-accent) 32%, transparent);
+}
+.vt-text-field[data-variant='solo'][data-invalid] .vt-text-field__field {
+  box-shadow: 0 0 0 1px var(--vt-color-danger);
+}
+.vt-text-field[data-variant='solo'][data-invalid][data-focused] .vt-text-field__field {
+  box-shadow:
+    var(--vt-elevation-4),
+    0 0 0 2px color-mix(in srgb, var(--vt-color-danger) 32%, transparent);
+}
+
+/* ---------- 变体：outlined ---------- */
+.vt-text-field[data-variant='outlined'] .vt-text-field__field {
+  background-color: transparent;
+  border-radius: var(--vt-radius-md);
+  box-shadow: inset 0 0 0 1px var(--vt-text-field-border);
+}
+.vt-text-field[data-variant='outlined']:not([data-disabled]):not([data-invalid])
+  .vt-text-field__field:hover {
+  box-shadow: inset 0 0 0 1px var(--vt-text-field-border-hover);
+}
+.vt-text-field[data-variant='outlined'][data-focused] .vt-text-field__field {
+  box-shadow: inset 0 0 0 2px var(--vt-text-field-accent);
+}
+.vt-text-field[data-variant='outlined'][data-invalid] .vt-text-field__field {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--vt-color-danger) 22%, transparent);
+}
+.vt-text-field[data-variant='outlined'][data-invalid][data-focused] .vt-text-field__field {
+  box-shadow: inset 0 0 0 2px var(--vt-color-danger);
+}
+
+/* ---------- 变体：underlined ---------- */
+.vt-text-field[data-variant='underlined'] .vt-text-field__field {
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--vt-text-field-border);
+}
+.vt-text-field[data-variant='underlined']:not([data-disabled]):not([data-invalid])
+  .vt-text-field__field:hover {
+  box-shadow: inset 0 -1px 0 var(--vt-text-field-border-hover);
+}
+.vt-text-field[data-variant='underlined'][data-focused] .vt-text-field__field {
+  box-shadow: inset 0 -2px 0 var(--vt-text-field-accent);
+}
+.vt-text-field[data-variant='underlined'][data-invalid] .vt-text-field__field {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--vt-color-danger) 22%, transparent);
+}
+.vt-text-field[data-variant='underlined'][data-invalid][data-focused] .vt-text-field__field {
+  box-shadow: inset 0 -2px 0 var(--vt-color-danger);
+}
+
+/* Vuetify：plain / underlined 的 prepend-inner / append-inner 顶部对齐并让出字段内上边距 */
+.vt-text-field[data-variant='plain'] .vt-text-field__prepend-inner,
+.vt-text-field[data-variant='plain'] .vt-text-field__append-inner,
+.vt-text-field[data-variant='underlined'] .vt-text-field__prepend-inner,
+.vt-text-field[data-variant='underlined'] .vt-text-field__append-inner {
+  align-self: flex-start;
+  padding-top: var(--vt-text-field-plain-padding-top);
+}
+
+/* Vuetify：plain / underlined 的 label 钉在内容上内边距处（不垂直居中），激活时上浮 16px 并缩到 0.75 */
+.vt-text-field[data-variant='plain'][data-has-label] .vt-text-field__label,
+.vt-text-field[data-variant='underlined'][data-has-label] .vt-text-field__label {
+  top: var(--vt-text-field-plain-padding-top);
+  transform: none;
+}
+.vt-text-field[data-variant='plain'][data-has-label][data-active] .vt-text-field__label,
+.vt-text-field[data-variant='underlined'][data-has-label][data-active] .vt-text-field__label {
+  top: var(--vt-text-field-input-padding-top);
+  transform: translateY(-16px) scale(0.75);
+}
+
+/* ---------- 变体：plain ---------- */
+.vt-text-field[data-variant='plain'] .vt-text-field__field {
+  color: var(--vt-text-field-field-color);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------- 底部 details / messages / counter ---------- */
+.vt-text-field__details {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 22px;
+  padding-top: 4px;
+  padding-inline: 16px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.0333333333em;
+  line-height: normal;
+}
+.vt-text-field__messages {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 14px;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+}
+.vt-text-field[data-invalid] .vt-text-field__messages {
+  color: var(--vt-color-danger);
+}
+.vt-text-field__message {
+  font-size: 13px;
+  line-height: 13px;
+  overflow-wrap: break-word;
+}
+.vt-text-field__counter {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--vt-color-text-muted);
+  white-space: nowrap;
+}
+.vt-text-field__counter[data-over] {
+  color: var(--vt-color-danger);
+}
+
+/* ---------- 只读 / 禁用 ---------- */
+.vt-text-field[data-readonly] .vt-text-field__field {
+  cursor: text;
+}
+.vt-text-field[data-disabled] {
+  cursor: not-allowed;
+}
+.vt-text-field[data-disabled] .vt-text-field__field {
+  opacity: var(--vt-disabled-opacity);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.vt-text-field[data-disabled] .vt-text-field__prepend,
+.vt-text-field[data-disabled] .vt-text-field__append,
+.vt-text-field[data-disabled] .vt-text-field__details {
+  opacity: var(--vt-disabled-opacity);
+  pointer-events: none;
+}
+
+/* ============================================================
+ * VtField（.vt-input-field）专属样式
+ *
+ * VtField 的根 .vt-input-field 本身就是字段盒（对应 VtTextField 的 .vt-text-field__field 角色），
+ * 状态 data-variant / data-color / data-active / data-focused / data-error / data-disabled 等
+ * 都在字段盒自身；内部是 .vt-input-field__field（label + 控件的 flex 层）以及
+ * __prepend-inner / __clearable / __append-inner。上方 VtTextField 规则保持不变。
+ * 尺寸令牌取外层 VtInput 的 --vt-input-height / --vt-input-padding-*（由 input.css 按密度给出）。
+ * ============================================================ */
+.vt-input-field {
+  --vt-text-field-height: var(--vt-input-height, 56px);
+  --vt-text-field-padding-x: var(--vt-input-padding-x, 16px);
+  --vt-text-field-label-top: calc(var(--vt-input-padding-top, 16px) / 2 - 10px);
+  --vt-text-field-label-offset: var(--vt-input-padding-top, 16px);
+  --vt-text-field-accent: var(--vt-color-primary);
+  --vt-text-field-border-color: color-mix(in srgb, var(--vt-color-on-surface) 22%, transparent);
+  --vt-text-field-border-hover: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+  --vt-text-field-filled-bg: color-mix(
+    in srgb,
+    var(--vt-color-on-surface) 6%,
+    var(--vt-color-surface)
+  );
+  --vt-text-field-filled-bg-hover: color-mix(
+    in srgb,
+    var(--vt-color-on-surface) 10%,
+    var(--vt-color-surface)
+  );
+  --vt-input-field-padding-x-icon: var(--vt-input-padding-x-icon, 12px);
+
+  position: relative;
+  display: grid;
+  grid-area: control;
+  grid-template-areas: 'prepend-inner field clear append-inner';
+  grid-template-columns: min-content minmax(0, 1fr) min-content min-content;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--vt-text-field-height);
+  padding-inline: var(--vt-text-field-padding-x);
+  border-radius: var(--vt-radius-md);
+  cursor: text;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--vt-color-text);
+  transition:
+    border-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    box-shadow var(--vt-duration-fast) var(--vt-ease-in-out),
+    background-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    opacity var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+/* ---------- 语义色（默认 primary；自定义 CSS 颜色由内联 --vt-text-field-accent 覆盖） ---------- */
+.vt-input-field[data-color='primary'] {
+  --vt-text-field-accent: var(--vt-color-primary);
+}
+.vt-input-field[data-color='secondary'] {
+  --vt-text-field-accent: var(--vt-color-secondary);
+}
+.vt-input-field[data-color='success'] {
+  --vt-text-field-accent: var(--vt-color-success);
+}
+.vt-input-field[data-color='info'] {
+  --vt-text-field-accent: var(--vt-color-info);
+}
+.vt-input-field[data-color='warning'] {
+  --vt-text-field-accent: var(--vt-color-warning);
+}
+.vt-input-field[data-color='danger'],
+.vt-input-field[data-color='error'] {
+  --vt-text-field-accent: var(--vt-color-danger);
+}
+
+/* plain / underlined：与 VtTextField 同款——盒高 40 / 31 / 27px，内容上内边距 14 / 7 / 3px */
+.vt-input-field[data-variant='plain'],
+.vt-input-field[data-variant='underlined'] {
+  --vt-text-field-height: 40px;
+  --vt-text-field-padding-x: 0px;
+  --vt-text-field-label-top: 0px;
+  --vt-text-field-label-offset: 14px;
+  --vt-text-field-plain-padding-top: 14px;
+  --vt-text-field-input-padding-top: 14px;
+  --vt-text-field-content-padding-top: 14px;
+  --vt-text-field-content-padding-bottom: 0px;
+}
+.vt-input[data-density='comfortable'] .vt-input-field[data-variant='plain'],
+.vt-input[data-density='comfortable'] .vt-input-field[data-variant='underlined'] {
+  --vt-text-field-height: 31px;
+  --vt-text-field-label-offset: 7px;
+  --vt-text-field-plain-padding-top: 7px;
+  --vt-text-field-input-padding-top: 7px;
+  --vt-text-field-content-padding-top: 7px;
+  --vt-text-field-content-padding-bottom: 0px;
+}
+.vt-input[data-density='compact'] .vt-input-field[data-variant='plain'],
+.vt-input[data-density='compact'] .vt-input-field[data-variant='underlined'] {
+  --vt-text-field-height: 27px;
+  --vt-text-field-label-offset: 3px;
+  --vt-text-field-plain-padding-top: 3px;
+  --vt-text-field-input-padding-top: 3px;
+  --vt-text-field-content-padding-top: 3px;
+  --vt-text-field-content-padding-bottom: 0px;
+}
+
+/* ---------- 内部网格元素 ---------- */
+.vt-input-field > .vt-input-field__prepend-inner {
+  grid-area: prepend-inner;
+}
+.vt-input-field > .vt-input-field__field {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  grid-area: field;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  transition: padding-block-start var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+.vt-input-field > .vt-input-field__clearable {
+  grid-area: clear;
+}
+.vt-input-field > .vt-input-field__append-inner {
+  grid-area: append-inner;
+}
+
+.vt-input-field__input {
+  flex: 1 1 auto;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: max(var(--vt-text-field-height, 56px), 1.5rem);
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  line-height: 1.5;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+  appearance: none;
+  transition: opacity var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+.vt-input-field__input::placeholder {
+  color: var(--vt-color-text-subtle);
+  opacity: 1;
+}
+.vt-input-field__input:disabled {
+  cursor: not-allowed;
+}
+.vt-input-field__input[data-readonly] {
+  cursor: default;
+}
+
+/* ---------- 浮动 label ---------- */
+.vt-input-field__label {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  z-index: 1;
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--vt-color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: left top;
+  transition:
+    top var(--vt-duration-fast) var(--vt-ease-in-out),
+    transform var(--vt-duration-fast) var(--vt-ease-in-out),
+    color var(--vt-duration-fast) var(--vt-ease-in-out),
+    padding var(--vt-duration-fast) var(--vt-ease-in-out),
+    background-color var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+.vt-input-field[data-has-label][data-active] .vt-input-field__label {
+  top: var(--vt-text-field-label-top);
+  transform: translateY(0) scale(0.75);
+}
+.vt-input-field[data-has-label][data-active] > .vt-input-field__field {
+  padding-block-start: var(--vt-text-field-label-offset);
+}
+
+/* Vuetify：plain / underlined 的 label 钉在内容上内边距处，激活时上浮 16px */
+.vt-input-field[data-variant='plain'][data-has-label] .vt-input-field__label,
+.vt-input-field[data-variant='underlined'][data-has-label] .vt-input-field__label {
+  top: var(--vt-text-field-plain-padding-top);
+  transform: none;
+}
+.vt-input-field[data-variant='plain'][data-has-label][data-active] .vt-input-field__label,
+.vt-input-field[data-variant='underlined'][data-has-label][data-active] .vt-input-field__label {
+  top: var(--vt-text-field-input-padding-top);
+  transform: translateY(-16px) scale(0.75);
+}
+
+/* outlined：label 浮在外框缺口上，输入区不额外下移 */
+.vt-input-field[data-variant='outlined'][data-has-label][data-active] .vt-input-field__label {
+  inset-inline-start: -4px;
+  top: 0;
+  padding-inline: 4px;
+  background-color: var(--vt-color-surface);
+  transform: translateY(-50%) scale(0.75);
+  transform-origin: left center;
+}
+.vt-input-field[data-variant='outlined'][data-has-label][data-active] > .vt-input-field__field {
+  padding-block-start: 0;
+}
+
+/* 空值且未激活时：label 居中占位，原生 input（连同 placeholder）隐藏 */
+.vt-input-field[data-has-label]:not([data-active]) .vt-input-field__input {
+  opacity: 0;
+}
+
+.vt-input-field[data-focused][data-active] .vt-input-field__label {
+  color: var(--vt-text-field-accent);
+}
+.vt-input-field[data-error] .vt-input-field__label {
+  color: var(--vt-color-danger);
+}
+.vt-input-field[data-disabled] .vt-input-field__label {
+  color: var(--vt-color-text-muted);
+}
+
+/* ---------- 内部前后缀图标 ---------- */
+.vt-input-field > .vt-input-field__prepend-inner,
+.vt-input-field > .vt-input-field__append-inner {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  color: var(--vt-color-text-muted);
+}
+.vt-input-field > .vt-input-field__prepend-inner {
+  margin-inline-end: 8px;
+}
+.vt-input-field > .vt-input-field__append-inner {
+  margin-inline-start: 4px;
+}
+.vt-input-field__prepend-inner .vt-icon,
+.vt-input-field__append-inner .vt-icon {
+  color: inherit;
+}
+
+/* ---------- clearable（根内直接子元素，hover / focus 根时显示） ---------- */
+.vt-input-field__clearable {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  margin-inline-start: 4px;
+  color: var(--vt-color-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    color var(--vt-duration-fast) var(--vt-ease-in-out),
+    opacity var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+.vt-input-field:hover > .vt-input-field__clearable,
+.vt-input-field[data-focused] > .vt-input-field__clearable,
+.vt-input-field[data-persistent-clear] > .vt-input-field__clearable {
+  opacity: 1;
+}
+.vt-input-field__clearable:hover {
+  color: var(--vt-color-text);
+}
+
+/* ---------- 变体：filled（默认） ---------- */
+.vt-input-field[data-variant='filled'] {
+  background-color: var(--vt-text-field-filled-bg);
+  border-bottom: 1px solid var(--vt-text-field-border-color);
+  border-radius: var(--vt-radius-md) var(--vt-radius-md) 0 0;
+}
+.vt-input-field[data-variant='filled']:not([data-disabled]):not([data-error]):hover {
+  background-color: var(--vt-text-field-filled-bg-hover);
+  border-bottom-color: var(--vt-text-field-border-hover);
+}
+.vt-input-field[data-variant='filled'][data-focused] {
+  background-color: var(--vt-text-field-filled-bg-hover);
+  border-bottom-color: var(--vt-text-field-accent);
+  box-shadow: inset 0 -1px 0 var(--vt-text-field-accent);
+}
+.vt-input-field[data-variant='filled'][data-error] {
+  border-bottom-color: var(--vt-color-danger);
+}
+.vt-input-field[data-variant='filled'][data-error][data-focused] {
+  border-bottom-color: var(--vt-color-danger);
+  box-shadow: inset 0 -1px 0 var(--vt-color-danger);
+}
+
+/* ---------- 变体：solo ---------- */
+.vt-input-field[data-variant='solo'] {
+  background-color: var(--vt-color-surface);
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(--vt-elevation-2);
+}
+.vt-input-field[data-variant='solo']:not([data-disabled]):not([data-error]):hover {
+  box-shadow: var(--vt-elevation-4);
+}
+.vt-input-field[data-variant='solo'][data-focused] {
+  box-shadow:
+    var(--vt-elevation-4),
+    0 0 0 2px color-mix(in srgb, var(--vt-text-field-accent) 32%, transparent);
+}
+.vt-input-field[data-variant='solo'][data-error] {
+  box-shadow: 0 0 0 1px var(--vt-color-danger);
+}
+.vt-input-field[data-variant='solo'][data-error][data-focused] {
+  box-shadow:
+    var(--vt-elevation-4),
+    0 0 0 2px color-mix(in srgb, var(--vt-color-danger) 32%, transparent);
+}
+
+/* ---------- 变体：outlined ---------- */
+.vt-input-field[data-variant='outlined'] {
+  background-color: var(--vt-color-surface);
+  border: 1px solid var(--vt-text-field-border-color);
+  border-radius: var(--vt-radius-md);
+}
+.vt-input-field[data-variant='outlined']:not([data-disabled]):not([data-error]):hover {
+  border-color: var(--vt-text-field-border-hover);
+}
+.vt-input-field[data-variant='outlined'][data-focused] {
+  border-color: var(--vt-text-field-accent);
+  box-shadow: inset 0 0 0 1px var(--vt-text-field-accent);
+}
+.vt-input-field[data-variant='outlined'][data-error] {
+  border-color: var(--vt-color-danger);
+}
+.vt-input-field[data-variant='outlined'][data-error][data-focused] {
+  border-color: var(--vt-color-danger);
+  box-shadow: inset 0 0 0 1px var(--vt-color-danger);
+}
+
+/* ---------- 变体：underlined ---------- */
+.vt-input-field[data-variant='underlined'] {
+  background-color: transparent;
+  border-bottom: 1px solid var(--vt-text-field-border-color);
+  border-radius: 0;
+}
+.vt-input-field[data-variant='underlined']:not([data-disabled]):not([data-error]):hover {
+  border-bottom-color: var(--vt-text-field-border-hover);
+}
+.vt-input-field[data-variant='underlined'][data-focused] {
+  border-bottom-color: var(--vt-text-field-accent);
+  box-shadow: inset 0 -1px 0 var(--vt-text-field-accent);
+}
+.vt-input-field[data-variant='underlined'][data-error] {
+  border-bottom-color: var(--vt-color-danger);
+}
+.vt-input-field[data-variant='underlined'][data-error][data-focused] {
+  border-bottom-color: var(--vt-color-danger);
+  box-shadow: inset 0 -1px 0 var(--vt-color-danger);
+}
+
+/* ---------- 变体：plain ---------- */
+.vt-input-field[data-variant='plain'] {
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------- 禁用：整体（字段盒即根，含内部图标 / 清空） ---------- */
+.vt-input-field[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- 前后缀内缩、自定义底色、flat ---------- */
+.vt-input-field--prepended > .vt-input-field__field {
+  padding-inline-start: var(--vt-input-field-padding-x-icon);
+}
+.vt-input-field--appended > .vt-input-field__field {
+  padding-inline-end: var(--vt-input-field-padding-x-icon);
+}
+.vt-input-field[data-has-background] > .vt-input-field__field {
+  background-color: var(--vt-input-field-bg);
+}
+.vt-input-field[data-flat][data-variant] {
+  box-shadow: none;
+}
+
+/* ---------- 动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vt-text-field,
+  .vt-text-field__field,
+  .vt-text-field__main,
+  .vt-text-field__input,
+  .vt-text-field__label,
+  .vt-text-field__clearable {
+    transition: none;
+  }
+  .vt-input-field,
+  .vt-input-field__field,
+  .vt-input-field__input,
+  .vt-input-field__label,
+  .vt-input-field__clearable {
+    transition: none;
+  }
+}

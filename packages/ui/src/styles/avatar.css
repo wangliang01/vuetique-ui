@@ -1,0 +1,217 @@
+/* ============================================================
+ * Avatar —— 默认皮肤样式（VtAvatar）
+ *
+ * 对齐 Vuetify 3.6.13 VAvatar 与 Vuetique 默认主题 默认 / 覆盖：
+ *   - 默认 variant="flat"（Vuetify VAvatar 默认 + 默认主题默认值 覆盖），默认圆形 50%；
+ *   - 五档预设尺寸 24 / 32 / 40 / 48 / 56px；
+ *   - elevated / flat 用 surface 底 + 70% on-surface 字，elevated 加 elevation-1 阴影；
+ *   - tonal 叠层无 color 8%（管理后台模板 _avatar.scss）、有 color 16%（Vuetify activated-opacity）；
+ *   - 图标固定 1.5rem（默认主题.v-avatar .v-icon 覆盖），图片 cover 铺满；
+ *   - 圆角对齐 管理后台模板 $border-radius-root: 6px 与 $rounded（sm 4 / lg 8 / xl 36 / shaped 30 0）。
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；自定义颜色由组件以内联样式传入；
+ * 状态与变体只认 data-variant / data-color / data-size / data-rounded 钩子。
+ * ============================================================ */
+
+.vt-avatar {
+  /* 默认尺寸（data-size 档位覆盖；自定义尺寸由组件内联 width / height 覆盖） */
+  --vt-avatar-height: 40px;
+
+  /* 默认语义色：elevated / flat 的 surface 底与 medium-emphasis 文字 */
+  --vt-avatar-accent: var(--vt-color-surface);
+  --vt-avatar-accent-on: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--vt-avatar-height);
+  height: var(--vt-avatar-height);
+  overflow: hidden;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  line-height: normal;
+  text-align: center;
+  vertical-align: middle;
+  border-width: 0;
+  border-style: solid;
+  border-color: currentColor;
+  border-radius: 50%;
+  transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: width, height;
+}
+
+/* ---------- 预设尺寸 ---------- */
+.vt-avatar[data-size='x-small'] {
+  --vt-avatar-height: 24px;
+}
+
+.vt-avatar[data-size='small'] {
+  --vt-avatar-height: 32px;
+}
+
+.vt-avatar[data-size='default'] {
+  --vt-avatar-height: 40px;
+}
+
+.vt-avatar[data-size='large'] {
+  --vt-avatar-height: 48px;
+}
+
+.vt-avatar[data-size='x-large'] {
+  --vt-avatar-height: 56px;
+}
+
+/* ---------- variant ---------- */
+.vt-avatar[data-variant='elevated'],
+.vt-avatar[data-variant='flat'] {
+  color: var(--vt-avatar-accent-on);
+  background-color: var(--vt-avatar-accent);
+}
+
+.vt-avatar[data-variant='elevated'] {
+  box-shadow: var(--vt-elevation-1);
+}
+
+.vt-avatar[data-variant='flat'] {
+  box-shadow: none;
+}
+
+.vt-avatar[data-variant='plain'],
+.vt-avatar[data-variant='outlined'],
+.vt-avatar[data-variant='text'],
+.vt-avatar[data-variant='tonal'] {
+  color: inherit;
+  background-color: transparent;
+}
+
+/* 无语义色的 flat 头像无底色（基线与 Vuetify 一致；图片头像依赖透明底） */
+.vt-avatar[data-variant='flat']:not([data-color]) {
+  background-color: transparent;
+}
+
+.vt-avatar[data-variant='plain'] {
+  opacity: 0.62;
+}
+
+.vt-avatar[data-variant='plain']:hover,
+.vt-avatar[data-variant='plain']:focus {
+  opacity: 1;
+}
+
+.vt-avatar[data-variant='outlined'] {
+  border-width: thin;
+}
+
+/* 管理后台模板 _components.scss：没有语义色的 outlined 边框用 12% 边框令牌 */
+.vt-avatar[data-variant='outlined']:not([data-color]) {
+  border-color: var(--vt-color-border);
+}
+
+.vt-avatar[data-variant='tonal'] .vt-avatar__underlay {
+  background-color: currentColor;
+  opacity: 0.08; /* 管理后台模板 _avatar.scss：无 color 的 tonal 叠层 8% */
+}
+
+.vt-avatar[data-variant='tonal'][data-color] .vt-avatar__underlay {
+  opacity: 0.16; /* Vuetify activated-opacity */
+}
+
+/* ---------- 语义色 ---------- */
+.vt-avatar[data-color='primary'] {
+  --vt-avatar-accent: var(--vt-color-primary);
+  --vt-avatar-accent-on: var(--vt-color-on-primary);
+}
+
+.vt-avatar[data-color='secondary'] {
+  --vt-avatar-accent: var(--vt-color-secondary);
+  --vt-avatar-accent-on: var(--vt-color-on-secondary);
+}
+
+.vt-avatar[data-color='success'] {
+  --vt-avatar-accent: var(--vt-color-success);
+  --vt-avatar-accent-on: var(--vt-color-on-success);
+}
+
+.vt-avatar[data-color='info'] {
+  --vt-avatar-accent: var(--vt-color-info);
+  --vt-avatar-accent-on: var(--vt-color-on-info);
+}
+
+.vt-avatar[data-color='warning'] {
+  --vt-avatar-accent: var(--vt-color-warning);
+  --vt-avatar-accent-on: var(--vt-color-on-warning);
+}
+
+/* 默认主题/ Vuetify 用 error；danger 是 Vuetique 的别名，两者指向同一组令牌 */
+.vt-avatar[data-color='danger'],
+.vt-avatar[data-color='error'] {
+  --vt-avatar-accent: var(--vt-color-danger);
+  --vt-avatar-accent-on: var(--vt-color-on-danger);
+}
+
+/* 非实底变体：语义色作为文字色；default 保持继承（与 Vuetify 的 text-default 一致） */
+.vt-avatar[data-variant='plain'][data-color]:not([data-color='default']),
+.vt-avatar[data-variant='outlined'][data-color]:not([data-color='default']),
+.vt-avatar[data-variant='text'][data-color]:not([data-color='default']),
+.vt-avatar[data-variant='tonal'][data-color]:not([data-color='default']) {
+  /* !important：模板会同时用工具类语义色给头像上色，语义色 prop 需压过它 */
+  color: var(--vt-avatar-accent) !important;
+}
+
+/* ---------- underlay（tonal 叠色层） ---------- */
+.vt-avatar__underlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ---------- rounded / square ---------- */
+.vt-avatar[data-rounded='true'] {
+  border-radius: var(--vt-radius-md);
+}
+
+.vt-avatar[data-rounded='0'] {
+  border-radius: 0;
+}
+
+.vt-avatar[data-rounded='sm'] {
+  border-radius: var(--vt-radius-sm);
+}
+
+.vt-avatar[data-rounded='lg'] {
+  border-radius: var(--vt-radius-lg);
+}
+
+.vt-avatar[data-rounded='xl'] {
+  border-radius: calc(var(--vt-radius-md) * 6);
+}
+
+.vt-avatar[data-rounded='pill'] {
+  border-radius: var(--vt-radius-full);
+}
+
+.vt-avatar[data-rounded='circle'] {
+  border-radius: 50%;
+}
+
+.vt-avatar[data-rounded='shaped'] {
+  border-radius: calc(var(--vt-radius-md) * 5) 0;
+}
+
+/* ---------- 内容：图片 / 图标 ---------- */
+.vt-avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-avatar {
+    transition: none;
+  }
+}

@@ -1,0 +1,62 @@
+/* ============================================================
+ * Tooltip —— 默认皮肤样式
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 对齐 Vuetify 3.6.13 VTooltip + Vuetique 默认主题 覆盖：
+ *   背景 theme.js tooltip-background（亮 #2F2B3D / 暗 #F7F4FF）、前景 surface、
+ *   字号 0.8125rem、字重 500、行高 1.6、圆角 4px、内边距 5px 12px、
+ *   pointer-events: none、overflow-wrap: break-word；过渡入 150ms / 出 75ms。
+ * ============================================================ */
+
+.vt-tooltip {
+  box-sizing: border-box;
+  display: inline-block;
+  width: auto;
+  max-width: none;
+  padding: 5px 12px;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-sm);
+  font-weight: var(--vt-font-weight-medium);
+  line-height: 1.6;
+  color: var(--vt-color-on-tooltip);
+  text-transform: initial;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  background-color: var(--vt-color-tooltip);
+  border-radius: var(--vt-radius-sm);
+  z-index: 1000;
+}
+
+/* activator="parent" 的定位锚点：只用于找到父元素，不参与布局 */
+.vt-tooltip-anchor {
+  display: none;
+}
+
+/* Vuetify VTooltip 覆盖 transitions.css 的 300ms：进场 150ms（decelerated）/ 离场 75ms（accelerated） */
+.vt-tooltip.vt-fade-transition-enter-active,
+.vt-tooltip.vt-scale-transition-enter-active,
+.vt-tooltip.vt-scroll-x-transition-enter-active,
+.vt-tooltip.vt-scroll-y-transition-enter-active {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1) !important;
+  transition-duration: 150ms !important;
+}
+
+.vt-tooltip.vt-fade-transition-leave-active,
+.vt-tooltip.vt-scale-transition-leave-active,
+.vt-tooltip.vt-scroll-x-transition-leave-active,
+.vt-tooltip.vt-scroll-y-transition-leave-active {
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1) !important;
+  transition-duration: 75ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-tooltip.vt-fade-transition-enter-active,
+  .vt-tooltip.vt-fade-transition-leave-active,
+  .vt-tooltip.vt-scale-transition-enter-active,
+  .vt-tooltip.vt-scale-transition-leave-active,
+  .vt-tooltip.vt-scroll-x-transition-enter-active,
+  .vt-tooltip.vt-scroll-x-transition-leave-active,
+  .vt-tooltip.vt-scroll-y-transition-enter-active,
+  .vt-tooltip.vt-scroll-y-transition-leave-active {
+    transition-duration: 0.01ms !important;
+  }
+}

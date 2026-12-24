@@ -1,0 +1,162 @@
+/* ============================================================
+ * Dialog —— 默认皮肤样式
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 结构只认 data-vt-part 钩子与 data-state / data-* 状态（不认其它组件的类名）。
+ * 尺寸（width / max-width …）由组件写在内容元素的内联 style 上。
+ * ============================================================ */
+
+.vt-dialog {
+  position: fixed;
+  inset: 0;
+  /* 默认层级在 tokens.css 的 --vt-dialog-z-index；组件按 zIndex prop 内联覆盖 */
+  z-index: var(--vt-dialog-z-index, 2400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+/* ---------- 遮罩 ---------- */
+.vt-dialog__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--vt-color-overlay-scrim);
+  opacity: var(--vt-color-overlay-scrim-opacity);
+}
+
+/* ---------- 内容 ---------- */
+/* 非 fullscreen 时内容超高由内容区自身滚动（Vuetify 的 .v-overlay__content 同款） */
+.vt-dialog__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: calc(100% - 48px);
+  max-width: calc(100% - 48px);
+  max-height: calc(100% - 48px);
+  margin: 24px;
+  overflow-y: auto;
+  outline: none;
+}
+
+/* Vuetify 对对话框里的卡片统一给 dialog-elevation（默认主题覆盖为 8）与圆角 */
+.vt-dialog__content > [data-vt-part='card'] {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(--vt-elevation-8);
+}
+
+/* 管理后台模板 $dialog-card-text-padding: 24px */
+.vt-dialog__content > [data-vt-part='card'] > [data-vt-part='card-text'] {
+  font-size: inherit;
+  line-height: inherit;
+  padding: 24px;
+}
+
+/* ---------- scrollable：卡片正文区滚动 ---------- */
+.vt-dialog[data-scrollable] .vt-dialog__content > [data-vt-part='card'] {
+  flex: 1 1 100%;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.vt-dialog[data-scrollable]
+  .vt-dialog__content
+  > [data-vt-part='card']
+  > [data-vt-part='card-text'] {
+  backface-visibility: hidden;
+  overflow-y: auto;
+}
+
+/* ---------- fullscreen ---------- */
+.vt-dialog[data-fullscreen] .vt-dialog__content {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  border-radius: 0;
+  overflow-y: auto;
+}
+
+.vt-dialog[data-fullscreen] .vt-dialog__content > [data-vt-part='card'] {
+  min-width: 100%;
+  min-height: 100%;
+  border-radius: 0;
+}
+
+/* ---------- persistent：外点 / Esc 时的晃动提示 ---------- */
+.vt-dialog[data-shake] .vt-dialog__content {
+  animation: vt-dialog-shake var(--vt-duration-slower) var(--vt-ease-in-out);
+}
+
+@keyframes vt-dialog-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+/* ---------- 滚动锁定（共享底座的 lockScroll 维护） ---------- */
+html.vt-scroll-lock {
+  overflow: hidden;
+}
+
+/* ---------- 过渡：对齐 Vuetify dialog-transition（入场 225ms scale .9，离场 125ms） ---------- */
+.vt-dialog-transition-enter-active {
+  transition:
+    opacity 225ms var(--vt-ease-out),
+    transform 225ms var(--vt-ease-out);
+}
+
+.vt-dialog-transition-leave-active {
+  transition:
+    opacity 125ms var(--vt-ease-in-out),
+    transform 125ms var(--vt-ease-in-out);
+}
+
+.vt-dialog-transition-enter-from,
+.vt-dialog-transition-leave-to {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* Vuetify 的 dialog-bottom-transition：自底部滑入（225ms / 125ms，对齐 VDialogTransition） */
+.vt-dialog-bottom-transition-enter-active {
+  transition:
+    opacity 225ms var(--vt-ease-out),
+    transform 225ms var(--vt-ease-out);
+}
+
+.vt-dialog-bottom-transition-leave-active {
+  transition:
+    opacity 125ms var(--vt-ease-in-out),
+    transform 125ms var(--vt-ease-in-out);
+}
+
+.vt-dialog-bottom-transition-enter-from,
+.vt-dialog-bottom-transition-leave-to {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-dialog-transition-enter-active,
+  .vt-dialog-transition-leave-active,
+  .vt-dialog-bottom-transition-enter-active,
+  .vt-dialog-bottom-transition-leave-active,
+  .vt-dialog[data-shake] .vt-dialog__content {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,241 @@
+/* ============================================================
+ * OtpInput —— 默认皮肤样式（VtOtpInput，对齐 Vuetify 3.6 VOtpInput）
+ *
+ * 结构：.vt-otp-input > __content(每格 __field > __input，格间 __divider)
+ *       + __hidden（隐藏域，承载表单值）+ __details（校验文案）+ __loader（加载遮罩）
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌（叠层用 color-mix）；
+ * 变体 / 密度 / 状态只认 data-variant / data-density / data-color /
+ * data-focused / data-invalid / data-disabled，格子聚焦态用 __field[data-focused]。
+ * ============================================================ */
+
+.vt-otp-input {
+  --vt-otp-input-cell-width: 48px;
+  --vt-otp-input-cell-height: 48px;
+  --vt-otp-input-gap: 8px;
+  --vt-otp-input-accent: var(--vt-color-primary);
+  --vt-otp-input-border-color: color-mix(in srgb, var(--vt-color-on-surface) 38%, transparent);
+  --vt-otp-input-border-hover: color-mix(in srgb, var(--vt-color-on-surface) 60%, transparent);
+  --vt-otp-input-filled-bg: color-mix(
+    in srgb,
+    var(--vt-color-on-surface) 6%,
+    var(--vt-color-surface)
+  );
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  font-weight: 400;
+  line-height: var(--vt-typography-body-1-line-height);
+  color: var(--vt-color-text);
+}
+
+/* ---------- 语义色 ---------- */
+.vt-otp-input[data-color='primary'] {
+  --vt-otp-input-accent: var(--vt-color-primary);
+}
+.vt-otp-input[data-color='secondary'] {
+  --vt-otp-input-accent: var(--vt-color-secondary);
+}
+.vt-otp-input[data-color='success'] {
+  --vt-otp-input-accent: var(--vt-color-success);
+}
+.vt-otp-input[data-color='info'] {
+  --vt-otp-input-accent: var(--vt-color-info);
+}
+.vt-otp-input[data-color='warning'] {
+  --vt-otp-input-accent: var(--vt-color-warning);
+}
+.vt-otp-input[data-color='danger'],
+.vt-otp-input[data-color='error'] {
+  --vt-otp-input-accent: var(--vt-color-danger);
+}
+
+/* ---------- 密度 ---------- */
+.vt-otp-input[data-density='comfortable'] {
+  --vt-otp-input-cell-height: 40px;
+}
+.vt-otp-input[data-density='compact'] {
+  --vt-otp-input-cell-height: 32px;
+}
+
+/* ---------- 格子 ---------- */
+.vt-otp-input__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vt-otp-input-gap);
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 0;
+  border-radius: inherit;
+}
+
+.vt-otp-input__field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--vt-otp-input-cell-width);
+  height: var(--vt-otp-input-cell-height);
+  background-color: transparent;
+  border: 1px solid var(--vt-otp-input-border-color);
+  border-radius: var(--vt-radius-md);
+  transition:
+    border-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    box-shadow var(--vt-duration-fast) var(--vt-ease-in-out),
+    background-color var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+.vt-otp-input__field[data-focused] {
+  border-color: var(--vt-otp-input-accent);
+  box-shadow: inset 0 0 0 1px var(--vt-otp-input-accent);
+}
+
+.vt-otp-input__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: var(--vt-typography-body-1-line-height);
+  color: inherit;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  outline: none;
+  appearance: none;
+}
+
+.vt-otp-input__input::placeholder {
+  color: var(--vt-color-text-subtle);
+  opacity: 1;
+}
+
+.vt-otp-input__input:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- 分组分隔符 ---------- */
+.vt-otp-input__divider {
+  margin: 0 4px;
+  font-size: var(--vt-font-size-lg);
+  color: var(--vt-color-text-muted);
+  user-select: none;
+}
+
+/* ---------- 变体：outlined（默认） ---------- */
+.vt-otp-input[data-variant='outlined'] .vt-otp-input__field:hover {
+  border-color: var(--vt-otp-input-border-hover);
+}
+
+/* ---------- 变体：filled ---------- */
+.vt-otp-input[data-variant='filled'] .vt-otp-input__field {
+  background-color: var(--vt-otp-input-filled-bg);
+  border: 0;
+  border-bottom: 1px solid var(--vt-otp-input-border-color);
+  border-radius: var(--vt-radius-md) var(--vt-radius-md) 0 0;
+}
+.vt-otp-input[data-variant='filled'] .vt-otp-input__field[data-focused] {
+  border-bottom-color: var(--vt-otp-input-accent);
+  box-shadow: inset 0 -1px 0 var(--vt-otp-input-accent);
+}
+
+/* ---------- 变体：solo ---------- */
+.vt-otp-input[data-variant='solo'] .vt-otp-input__field {
+  border: 0;
+  box-shadow: var(--vt-elevation-2);
+}
+.vt-otp-input[data-variant='solo'] .vt-otp-input__field[data-focused] {
+  box-shadow:
+    var(--vt-elevation-4),
+    0 0 0 2px color-mix(in srgb, var(--vt-otp-input-accent) 32%, transparent);
+}
+
+/* ---------- 变体：underlined ---------- */
+.vt-otp-input[data-variant='underlined'] .vt-otp-input__field {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--vt-otp-input-border-color);
+  border-radius: 0;
+}
+.vt-otp-input[data-variant='underlined'] .vt-otp-input__field[data-focused] {
+  border-bottom-color: var(--vt-otp-input-accent);
+  box-shadow: inset 0 -1px 0 var(--vt-otp-input-accent);
+}
+
+/* ---------- 变体：plain ---------- */
+.vt-otp-input[data-variant='plain'] .vt-otp-input__field {
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ---------- 错误态 ---------- */
+.vt-otp-input[data-invalid] .vt-otp-input__field {
+  border-color: var(--vt-color-danger);
+}
+.vt-otp-input[data-invalid] .vt-otp-input__field[data-focused] {
+  border-color: var(--vt-color-danger);
+  box-shadow: inset 0 0 0 1px var(--vt-color-danger);
+}
+.vt-otp-input[data-invalid][data-variant='filled'] .vt-otp-input__field,
+.vt-otp-input[data-invalid][data-variant='underlined'] .vt-otp-input__field {
+  border-bottom-color: var(--vt-color-danger);
+}
+
+/* ---------- 校验文案 ---------- */
+.vt-otp-input__details {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 22px;
+  padding-top: 6px;
+  overflow: hidden;
+  font-size: var(--vt-font-size-xs);
+  letter-spacing: 0.033em;
+  color: var(--vt-color-text-muted);
+}
+
+.vt-otp-input__message {
+  overflow-wrap: break-word;
+}
+
+.vt-otp-input[data-invalid] .vt-otp-input__details {
+  color: var(--vt-color-danger);
+}
+
+/* ---------- 加载遮罩 ---------- */
+.vt-otp-input__loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--vt-color-surface) 72%, transparent);
+  border-radius: var(--vt-radius-md);
+}
+
+/* ---------- 禁用 ---------- */
+.vt-otp-input[data-disabled] {
+  cursor: not-allowed;
+}
+.vt-otp-input[data-disabled] .vt-otp-input__content,
+.vt-otp-input[data-disabled] .vt-otp-input__details {
+  opacity: var(--vt-disabled-opacity);
+  pointer-events: none;
+}
+
+/* ---------- 动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vt-otp-input__field {
+    transition: none;
+  }
+}

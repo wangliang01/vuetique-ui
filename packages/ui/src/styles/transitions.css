@@ -1,0 +1,170 @@
+/* ============================================================
+ * Transitions 过渡 —— 默认皮肤样式
+ *
+ * 对齐 Vuetify 3.6.13（lib/styles/main.css 的过渡类）：
+ *   fade / slide-x-reverse / scale 入场与 fade / slide-x-reverse 离场 0.3s
+ *   scale 离场 0.1s（Vuetify 对 scale-transition-leave-active 的覆盖）
+ *   expand 只过渡 height；move 类 0.5s（TransitionGroup 子项移动）
+ *   easing 均为 cubic-bezier(0.4, 0, 0.2, 1)
+ *
+ * 规则：不写具体时长 / 色值，时长与缓动只引用 --vt-duration-* / --vt-ease-* 令牌；
+ * 类名前缀改成 vt-，其余类名与 Vuetify 一一对应。
+ * ============================================================ */
+
+/* ---------- Fade ---------- */
+.vt-fade-transition-enter-active,
+.vt-fade-transition-leave-active {
+  transition-property: opacity !important;
+  transition-duration: var(--vt-duration-slower) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-fade-transition-move {
+  transition-property: transform !important;
+  transition-duration: var(--vt-duration-slowest) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-fade-transition-enter-from,
+.vt-fade-transition-leave-to {
+  opacity: 0 !important;
+}
+
+/* ---------- Slide X Reverse ---------- */
+.vt-slide-x-reverse-transition-enter-active,
+.vt-slide-x-reverse-transition-leave-active {
+  transition-property: transform, opacity !important;
+  transition-duration: var(--vt-duration-slower) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-slide-x-reverse-transition-move {
+  transition-property: transform !important;
+  transition-duration: var(--vt-duration-slowest) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-slide-x-reverse-transition-enter-from,
+.vt-slide-x-reverse-transition-leave-to {
+  opacity: 0;
+  transform: translateX(15px);
+}
+
+/* ---------- Scale ---------- */
+.vt-scale-transition-enter-active {
+  transition-property: transform, opacity !important;
+  transition-duration: var(--vt-duration-slower) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-scale-transition-leave-active {
+  transition-property: transform, opacity !important;
+  transition-duration: var(--vt-duration-fastest) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-scale-transition-move {
+  transition-property: transform !important;
+  transition-duration: var(--vt-duration-slowest) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-scale-transition-enter-from {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.vt-scale-transition-leave-to {
+  opacity: 0;
+}
+
+/* ---------- Scroll X / Scroll Y（Vuetify scroll-x-transition / scroll-y-transition，VtTooltip 使用） ---------- */
+.vt-scroll-x-transition-enter-active,
+.vt-scroll-x-transition-leave-active {
+  transition-property: transform, opacity !important;
+  transition-duration: var(--vt-duration-slower) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-scroll-x-transition-move {
+  transition-property: transform !important;
+  transition-duration: var(--vt-duration-slowest) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-scroll-x-transition-enter-from,
+.vt-scroll-x-transition-leave-to {
+  opacity: 0;
+}
+
+.vt-scroll-x-transition-enter-from {
+  transform: translateX(-15px);
+}
+
+.vt-scroll-x-transition-leave-to {
+  transform: translateX(15px);
+}
+
+.vt-scroll-y-transition-enter-active,
+.vt-scroll-y-transition-leave-active {
+  transition-property: transform, opacity !important;
+  transition-duration: var(--vt-duration-slower) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-scroll-y-transition-move {
+  transition-property: transform !important;
+  transition-duration: var(--vt-duration-slowest) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-scroll-y-transition-enter-from,
+.vt-scroll-y-transition-leave-to {
+  opacity: 0;
+}
+
+.vt-scroll-y-transition-enter-from {
+  transform: translateY(-15px);
+}
+
+.vt-scroll-y-transition-leave-to {
+  transform: translateY(15px);
+}
+
+/* ---------- Expand（高度由 JS 钩子写入，这里只提供过渡属性） ---------- */
+.vt-expand-transition-enter-active,
+.vt-expand-transition-leave-active {
+  transition-property: height !important;
+  transition-duration: var(--vt-duration-slower) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+.vt-expand-transition-move {
+  transition-property: transform !important;
+  transition-duration: var(--vt-duration-slowest) !important;
+  transition-timing-function: var(--vt-ease-in-out) !important;
+}
+
+/* ---------- 无障碍：系统要求减少动效时跳过动画（ADR-0003） ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vt-expand-transition-enter-active,
+  .vt-expand-transition-leave-active,
+  .vt-expand-transition-move,
+  .vt-fade-transition-enter-active,
+  .vt-fade-transition-leave-active,
+  .vt-fade-transition-move,
+  .vt-slide-x-reverse-transition-enter-active,
+  .vt-slide-x-reverse-transition-leave-active,
+  .vt-slide-x-reverse-transition-move,
+  .vt-scroll-x-transition-enter-active,
+  .vt-scroll-x-transition-leave-active,
+  .vt-scroll-x-transition-move,
+  .vt-scroll-y-transition-enter-active,
+  .vt-scroll-y-transition-leave-active,
+  .vt-scroll-y-transition-move,
+  .vt-scale-transition-enter-active,
+  .vt-scale-transition-leave-active,
+  .vt-scale-transition-move {
+    transition-duration: 0.01ms !important;
+  }
+}

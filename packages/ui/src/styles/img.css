@@ -1,0 +1,71 @@
+/* ============================================================
+ * Responsive / Img —— 响应式内容容器与图片
+ *
+ * 数值与结构对齐 Vuetify 3.6.13 的 VResponsive.css / VImg.css：
+ *   .vt-responsive           flex 容器、按宽高比 sizer 占位、内容层负边距重叠
+ *   .vt-responsive[data-inline]  行内弹性容器
+ *   .vt-img                  固定层叠上下文；图片绝对定位铺满
+ *   .vt-img__img--contain / cover  object-fit 裁切方式
+ *
+ * 规则：不写具体色值；状态与变体只认 data-* 属性。
+ * ============================================================ */
+
+/* ========== VtResponsive ========== */
+.vt-responsive {
+  display: flex;
+  flex: 1 0 auto;
+  max-height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.vt-responsive[data-inline] {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.vt-responsive__content {
+  flex: 1 0 0px;
+  max-width: 100%;
+}
+
+.vt-responsive__sizer ~ .vt-responsive__content {
+  margin-inline-start: -100%;
+}
+
+.vt-responsive__sizer {
+  flex: 1 0 0px;
+  transition: padding-bottom 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* ========== VtImg ========== */
+.vt-img {
+  z-index: 0;
+}
+
+/* 尚未拿到宽高比时不做占位过渡（对齐 Vuetify .v-img--booting） */
+.vt-img[data-state='idle'] .vt-responsive__sizer,
+.vt-img[data-state='loading'] .vt-responsive__sizer {
+  transition: none;
+}
+
+.vt-img__img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vt-img[data-cover] .vt-img__img {
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-responsive__sizer {
+    transition: none;
+  }
+}

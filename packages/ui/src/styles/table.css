@@ -1,0 +1,198 @@
+/* ============================================================
+ * Table —— 默认皮肤样式（VtTable）
+ *
+ * 选择器与数值对齐 Vuetify 3.6.13 VTable 与 Vuetique 默认主题 的覆盖
+ * （template/libs/vuetify/_variables.scss 与 components/_table.scss）：
+ *   $table-row-height: 50px、$table-font-size: 0.9375rem、
+ *   $table-color: on-surface 70%；表头 0.8125rem / 500 / 0.2px 字距 / 大写 / on-surface 90%；
+ *   首尾单元格 24px、其余 16px；行间与表头下边框走 --vt-color-border。
+ * density：Vuetify 以 4px 为步长，comfortable -8px、compact -16px；
+ *   表头 56 / 48 / 40，行高 50 / 42 / 34（默认主题行高基准 50px）。
+ * hover 叠层：管理后台模板 hover-opacity 0.06；striped：奇数行 surface-muted（Vuetify VTable 无此 prop，本题补充）。
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态与变体只认 data-* 钩子（density / fixed-header / fixed-footer / hover / striped / fixed-height）。
+ * ============================================================ */
+
+.vt-table {
+  --vt-table-header-height: 56px;
+  --vt-table-row-height: 50px;
+
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  border-radius: inherit;
+  background-color: var(--vt-color-surface);
+  color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+  font-size: var(--vt-font-size-md);
+  line-height: 1.5;
+  transition-duration: 0.28s;
+  transition-property: box-shadow, opacity, background-color, height;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vt-table[data-density='comfortable'] {
+  --vt-table-header-height: 48px;
+  --vt-table-row-height: 42px;
+}
+
+.vt-table[data-density='compact'] {
+  --vt-table-header-height: 40px;
+  --vt-table-row-height: 34px;
+}
+
+/* ---------- 包裹层与表格 ---------- */
+.vt-table__wrapper {
+  flex: 1 1 auto;
+  border-radius: inherit;
+  overflow: auto;
+}
+
+.vt-table[data-fixed-height] > .vt-table__wrapper {
+  overflow-y: auto;
+}
+
+.vt-table > .vt-table__wrapper > table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+/* ---------- 单元格 ---------- */
+.vt-table > .vt-table__wrapper > table th,
+.vt-table > .vt-table__wrapper > table td {
+  padding: 0 16px;
+  transition-duration: 0.28s;
+  transition-property: box-shadow, opacity, background-color, height;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vt-table > .vt-table__wrapper > table > thead > tr > :first-child,
+.vt-table > .vt-table__wrapper > table > tbody > tr > :first-child {
+  padding-inline-start: 24px;
+}
+
+.vt-table > .vt-table__wrapper > table > thead > tr > :last-child,
+.vt-table > .vt-table__wrapper > table > tbody > tr > :last-child {
+  padding-inline-end: 24px;
+}
+
+.vt-table > .vt-table__wrapper > table td {
+  height: var(--vt-table-row-height);
+}
+
+.vt-table > .vt-table__wrapper > table th {
+  height: var(--vt-table-header-height);
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  font-size: var(--vt-font-size-sm);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  text-align: start;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* ---------- 分隔线 ---------- */
+.vt-table > .vt-table__wrapper > table > thead > tr > th {
+  border-bottom: thin solid var(--vt-color-border);
+}
+
+.vt-table > .vt-table__wrapper > table > tbody > tr:not(:last-child) > td,
+.vt-table > .vt-table__wrapper > table > tbody > tr:not(:last-child) > th {
+  border-bottom: thin solid var(--vt-color-border);
+}
+
+.vt-table > .vt-table__wrapper > table > tfoot > tr > td,
+.vt-table > .vt-table__wrapper > table > tfoot > tr > th {
+  border-top: thin solid var(--vt-color-border);
+}
+
+/* ---------- fixed-header / fixed-footer ---------- */
+.vt-table[data-fixed-header] > .vt-table__wrapper > table > thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.vt-table[data-fixed-header] > .vt-table__wrapper > table > thead > tr > th {
+  z-index: 1;
+  border-bottom: 0;
+  background-color: var(--vt-color-surface);
+  box-shadow: inset 0 -1px 0 var(--vt-color-border);
+}
+
+.vt-table[data-fixed-footer] > .vt-table__wrapper > table > tfoot > tr {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+.vt-table[data-fixed-footer] > .vt-table__wrapper > table > tfoot > tr > td,
+.vt-table[data-fixed-footer] > .vt-table__wrapper > table > tfoot > tr > th {
+  border-top: 0;
+  background-color: var(--vt-color-surface);
+  box-shadow: inset 0 1px 0 var(--vt-color-border);
+}
+
+/* ---------- has-top / has-bottom（对齐 Vuetify：首末行 hover 时取消边角圆角） ---------- */
+.vt-table[data-has-top]
+  > .vt-table__wrapper
+  > table
+  > tbody
+  > tr:first-child:hover
+  > td:first-child {
+  border-top-left-radius: 0;
+}
+
+.vt-table[data-has-top]
+  > .vt-table__wrapper
+  > table
+  > tbody
+  > tr:first-child:hover
+  > td:last-child {
+  border-top-right-radius: 0;
+}
+
+.vt-table[data-has-bottom]
+  > .vt-table__wrapper
+  > table
+  > tbody
+  > tr:last-child:hover
+  > td:first-child {
+  border-bottom-left-radius: 0;
+}
+
+.vt-table[data-has-bottom]
+  > .vt-table__wrapper
+  > table
+  > tbody
+  > tr:last-child:hover
+  > td:last-child {
+  border-bottom-right-radius: 0;
+}
+
+/* ---------- hover / striped ---------- */
+.vt-table[data-hover] > .vt-table__wrapper > table > tbody > tr > td {
+  position: relative;
+}
+
+.vt-table[data-hover] > .vt-table__wrapper > table > tbody > tr:hover > td::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--vt-color-on-surface) 6%, transparent);
+  pointer-events: none;
+}
+
+.vt-table[data-striped] > .vt-table__wrapper > table > tbody > tr:nth-child(odd) > td,
+.vt-table[data-striped] > .vt-table__wrapper > table > tbody > tr:nth-child(odd) > th {
+  background-color: var(--vt-color-surface-muted);
+}
+
+/* ---------- 动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vt-table,
+  .vt-table > .vt-table__wrapper > table th,
+  .vt-table > .vt-table__wrapper > table td {
+    transition: none;
+  }
+}

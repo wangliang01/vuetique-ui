@@ -1,0 +1,158 @@
+/* ============================================================
+ * RadioGroup —— 默认皮肤样式
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 主题样式认 data-density / data-color / data-direction / data-inline。
+ * 状态样式只认内核输出的 data-state / data-disabled。
+ * ============================================================ */
+
+.vt-radio-group {
+  /* 颜色（primary 默认值） */
+  --vt-radio-accent: var(--vt-color-primary);
+  --vt-radio-accent-hover: var(--vt-color-primary-hover);
+
+  /* 密度（default 默认值） */
+  --vt-radio-size: 18px;
+  --vt-radio-font-size: var(--vt-font-size-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--vt-font-family);
+  color: var(--vt-color-text);
+}
+
+.vt-radio-group[data-color='secondary'] {
+  --vt-radio-accent: var(--vt-color-secondary);
+  --vt-radio-accent-hover: var(--vt-color-secondary-hover);
+}
+
+.vt-radio-group[data-color='success'] {
+  --vt-radio-accent: var(--vt-color-success);
+  --vt-radio-accent-hover: var(--vt-color-success-hover);
+}
+
+.vt-radio-group[data-color='info'] {
+  --vt-radio-accent: var(--vt-color-info);
+  --vt-radio-accent-hover: var(--vt-color-info-hover);
+}
+
+.vt-radio-group[data-color='warning'] {
+  --vt-radio-accent: var(--vt-color-warning);
+  --vt-radio-accent-hover: var(--vt-color-warning-hover);
+}
+
+.vt-radio-group[data-color='danger'],
+.vt-radio-group[data-color='error'] {
+  --vt-radio-accent: var(--vt-color-danger);
+  --vt-radio-accent-hover: var(--vt-color-danger-hover);
+}
+
+.vt-radio-group[data-inline] .vt-radio-group__control {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.vt-radio-group[data-density='comfortable'] {
+  --vt-radio-size: 16px;
+  --vt-radio-font-size: var(--vt-font-size-md);
+}
+
+.vt-radio-group[data-density='compact'] {
+  --vt-radio-size: 14px;
+  --vt-radio-font-size: var(--vt-font-size-sm);
+}
+
+.vt-radio-group__control {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vt-radio-group[data-invalid] .vt-radio__path-checked {
+  stroke: var(--vt-color-danger);
+}
+
+.vt-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: var(--vt-radio-font-size);
+  line-height: 1.4;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vt-radio:focus-visible {
+  outline: none;
+}
+
+.vt-radio:focus-visible .vt-radio__indicator {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.vt-radio[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.vt-radio__indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--vt-radio-size);
+  height: var(--vt-radio-size);
+}
+
+.vt-radio__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vt-radio__path-checked {
+  display: none;
+  stroke: var(--vt-radio-accent, var(--vt-color-primary));
+}
+
+.vt-radio__indicator[data-state='checked'] .vt-radio__path-unchecked {
+  display: none;
+}
+
+.vt-radio__indicator[data-state='checked'] .vt-radio__path-checked {
+  display: block;
+}
+
+.vt-radio__indicator[data-state='checked'] .vt-radio__svg {
+  filter: drop-shadow(
+    0 2px 6px color-mix(in srgb, var(--vt-radio-accent, var(--vt-color-primary)) 30%, transparent)
+  );
+}
+
+.vt-radio__label {
+  display: inline-block;
+}
+
+.vt-radio-group__message {
+  color: var(--vt-color-danger);
+  font-size: var(--vt-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-radio__indicator,
+  .vt-radio__indicator::after {
+    transition: none;
+  }
+}

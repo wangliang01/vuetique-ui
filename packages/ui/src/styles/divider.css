@@ -1,0 +1,74 @@
+/* ============================================================
+ * Divider 分割线 —— 默认皮肤样式（VtDivider）
+ *
+ * 对齐 Vuetify 3.6.13 VDivider 与 Vuetique 默认主题 变量：
+ *   $divider-flex: 1 1 100%、$divider-opacity: var(--v-border-opacity)（默认主题0.12）、
+ *   $divider-border-width: thin 0 0 0、$divider-vertical-border-width: 0 thin 0 0、
+ *   $divider-inset-margin: 72px、$divider-margin: 8px、$divider-vertical-margin-left: -1px。
+ *
+ * 规则：不写具体色值；默认边框跟随 on-surface 文字色再乘整条 opacity（管理后台模板 _overrides.scss
+ * `.v-divider { color: rgb(var(--v-border-color)) }`），语义色只把 color 映射到 --vt-color-* 令牌。
+ * 组件库不带全局 reset，<hr> 的 UA 外边距在组件内清零。
+ * ============================================================ */
+
+.vt-divider {
+  display: block;
+  flex: 1 1 100%;
+  height: 0;
+  max-height: 0;
+  margin: 0;
+  /* 默认主题色板 'border-opacity': 0.12 —— 与 Vuetify 一样作用在整条线上 */
+  opacity: 0.12;
+  border-style: solid;
+  border-width: thin 0 0 0;
+  color: var(--vt-color-on-surface);
+  border-color: currentColor;
+  transition: inherit;
+}
+
+.vt-divider[data-vertical] {
+  display: inline-flex;
+  align-self: stretch;
+  width: 0;
+  height: auto;
+  max-width: 0;
+  max-height: 100%;
+  margin-left: -1px;
+  border-width: 0 thin 0 0;
+  vertical-align: text-bottom;
+}
+
+.vt-divider[data-inset]:not([data-vertical]) {
+  max-width: calc(100% - 72px);
+  margin-inline-start: 72px;
+}
+
+.vt-divider[data-inset][data-vertical] {
+  margin-block: 8px;
+  max-height: calc(100% - 16px);
+}
+
+/* ---------- 语义色（Vuetify 的 color 通过文字色 + currentColor 边框生效） ---------- */
+.vt-divider[data-color='primary'] {
+  color: var(--vt-color-primary);
+}
+
+.vt-divider[data-color='secondary'] {
+  color: var(--vt-color-secondary);
+}
+
+.vt-divider[data-color='success'] {
+  color: var(--vt-color-success);
+}
+
+.vt-divider[data-color='info'] {
+  color: var(--vt-color-info);
+}
+
+.vt-divider[data-color='warning'] {
+  color: var(--vt-color-warning);
+}
+
+.vt-divider[data-color='danger'] {
+  color: var(--vt-color-danger);
+}

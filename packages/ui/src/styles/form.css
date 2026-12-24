@@ -1,0 +1,4 @@
+/* VtForm —— 原生 form 容器（对齐 Vuetify VForm：无自身 display 规则，布局交给外部 class） */
+.vt-form {
+  display: block;
+}

@@ -1,0 +1,759 @@
+/* ============================================================
+ * Timeline —— 默认皮肤样式（VtTimeline + VtTimelineItem）
+ *
+ * 对齐 Vuetify 3.6.13 VTimeline（components/VTimeline/VTimeline.css、
+ * _variables.scss、_mixins.sass）：
+ *   - 根节点 display: grid + grid-auto-flow: dense；条目 display: contents，
+ *     让 body / divider / opposite 直接成为网格项；
+ *   - 纵向三列 / 横向三行由 justify（auto / center）与 density（comfortable / compact）
+ *     决定模板；side 与奇偶交替由 data-direction / data-side / :nth-child 控制；
+ *   - 连线由 divider 内的 before / dot / after 三个真实元素组成（不用伪元素），
+ *     这样 fill-dot、hideDot 与圆点内图标都能直接复用同一结构；
+ *   - align=start 时连线从条目顶部贯穿，align=center 时在圆点中心断开；
+ *   - 圆点档位尺寸（默认主题覆盖 $timeline-dot-size: 34px）：x-small 18px / small 26px / default 34px / large 42px / x-large 50px，
+ *     内圈间距 6 / 8 / 8 / 8 / 10px。
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 方向 / 对齐 / 密度 / side / 截断 / 填充 / 圆点与连线颜色只认 data-* 钩子
+ *（data-direction、data-align、data-justify、data-density、data-side、
+ * data-truncate-line、data-reverse、data-fill-dot、data-line-color、data-color）。
+ * ============================================================ */
+
+.vt-timeline {
+  --vt-timeline-line-thickness: 1.5px;
+  --vt-timeline-line-size-base: 50%;
+  --vt-timeline-line-size-offset: 0px;
+
+  position: relative;
+  display: grid;
+  grid-auto-flow: dense;
+  box-sizing: border-box;
+  color: color-mix(in srgb, var(--vt-color-text) 70%, transparent);
+  font-family: var(--vt-font-family);
+}
+
+.vt-timeline *,
+.vt-timeline *::before,
+.vt-timeline *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 方向 ---------- */
+.vt-timeline[data-direction='horizontal'] {
+  grid-column-gap: 16px;
+  width: 100%;
+}
+
+.vt-timeline[data-direction='vertical'] {
+  row-gap: 16px;
+  height: 100%;
+}
+
+/* ---------- 默认奇偶交替（无显式 side 时） ---------- */
+.vt-timeline[data-direction='horizontal'] .vt-timeline-item:nth-child(2n) .vt-timeline-item__body {
+  grid-row: 3;
+  padding-block-start: 16px;
+}
+
+.vt-timeline[data-direction='horizontal']
+  .vt-timeline-item:nth-child(2n)
+  .vt-timeline-item__opposite {
+  grid-row: 1;
+  padding-block-end: 16px;
+  align-self: flex-end;
+}
+
+.vt-timeline[data-direction='horizontal']
+  .vt-timeline-item:nth-child(2n + 1)
+  .vt-timeline-item__body {
+  grid-row: 1;
+  padding-block-end: 16px;
+  align-self: flex-end;
+}
+
+.vt-timeline[data-direction='horizontal']
+  .vt-timeline-item:nth-child(2n + 1)
+  .vt-timeline-item__opposite {
+  grid-row: 3;
+  padding-block-start: 16px;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:first-child .vt-timeline-divider,
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:first-child .vt-timeline-item__body,
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:first-child .vt-timeline-item__opposite {
+  padding-block-start: 16px;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:last-child .vt-timeline-divider,
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:last-child .vt-timeline-item__body,
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:last-child .vt-timeline-item__opposite {
+  padding-block-end: 16px;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:nth-child(2n) .vt-timeline-item__body {
+  grid-column: 1;
+  padding-inline-end: 16px;
+}
+
+.vt-timeline[data-direction='vertical']
+  .vt-timeline-item:nth-child(2n)
+  .vt-timeline-item__opposite {
+  grid-column: 3;
+  padding-inline-start: 16px;
+}
+
+.vt-timeline[data-direction='vertical']
+  .vt-timeline-item:nth-child(2n + 1)
+  .vt-timeline-item__body {
+  grid-column: 3;
+  padding-inline-start: 16px;
+}
+
+.vt-timeline[data-direction='vertical']
+  .vt-timeline-item:nth-child(2n + 1)
+  .vt-timeline-item__opposite {
+  grid-column: 1;
+  justify-self: flex-end;
+  padding-inline-end: 16px;
+}
+
+/* ---------- reverse 本库扩展：镜像奇偶交替（有 side 时由 data-side 接管） ---------- */
+.vt-timeline[data-direction='horizontal'][data-reverse='true']:not([data-side])
+  .vt-timeline-item:nth-child(2n)
+  .vt-timeline-item__body {
+  grid-row: 1;
+  align-self: flex-end;
+  padding-block-end: 16px;
+  padding-block-start: initial;
+}
+
+.vt-timeline[data-direction='horizontal'][data-reverse='true']:not([data-side])
+  .vt-timeline-item:nth-child(2n)
+  .vt-timeline-item__opposite {
+  grid-row: 3;
+  align-self: initial;
+  padding-block-start: 16px;
+  padding-block-end: initial;
+}
+
+.vt-timeline[data-direction='horizontal'][data-reverse='true']:not([data-side])
+  .vt-timeline-item:nth-child(2n + 1)
+  .vt-timeline-item__body {
+  grid-row: 3;
+  align-self: initial;
+  padding-block-start: 16px;
+  padding-block-end: initial;
+}
+
+.vt-timeline[data-direction='horizontal'][data-reverse='true']:not([data-side])
+  .vt-timeline-item:nth-child(2n + 1)
+  .vt-timeline-item__opposite {
+  grid-row: 1;
+  align-self: flex-end;
+  padding-block-end: 16px;
+  padding-block-start: initial;
+}
+
+.vt-timeline[data-direction='vertical'][data-reverse='true']:not([data-side])
+  .vt-timeline-item:nth-child(2n)
+  .vt-timeline-item__body {
+  grid-column: 3;
+  padding-inline-start: 16px;
+  padding-inline-end: initial;
+}
+
+.vt-timeline[data-direction='vertical'][data-reverse='true']:not([data-side])
+  .vt-timeline-item:nth-child(2n)
+  .vt-timeline-item__opposite {
+  grid-column: 1;
+  justify-self: flex-end;
+  padding-inline-end: 16px;
+  padding-inline-start: initial;
+}
+
+.vt-timeline[data-direction='vertical'][data-reverse='true']:not([data-side])
+  .vt-timeline-item:nth-child(2n + 1)
+  .vt-timeline-item__body {
+  grid-column: 1;
+  padding-inline-end: 16px;
+  padding-inline-start: initial;
+}
+
+.vt-timeline[data-direction='vertical'][data-reverse='true']:not([data-side])
+  .vt-timeline-item:nth-child(2n + 1)
+  .vt-timeline-item__opposite {
+  grid-column: 3;
+  justify-self: initial;
+  padding-inline-start: 16px;
+  padding-inline-end: initial;
+}
+
+/* ---------- 条目与分隔线 ---------- */
+.vt-timeline-item {
+  display: contents;
+}
+
+.vt-timeline-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vt-timeline[data-direction='horizontal'] .vt-timeline-divider {
+  grid-row: 2;
+  flex-direction: row;
+  width: 100%;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-divider {
+  grid-column: 2;
+  flex-direction: column;
+  height: 100%;
+}
+
+.vt-timeline-divider__before,
+.vt-timeline-divider__after {
+  position: absolute;
+  background-color: var(--vt-timeline-line-color, var(--vt-color-border));
+}
+
+.vt-timeline[data-direction='horizontal'] .vt-timeline-divider__before {
+  height: var(--vt-timeline-line-thickness);
+  width: calc(var(--vt-timeline-line-size-base) + 8px - var(--vt-timeline-line-inset));
+  inset-inline-start: -8px;
+  inset-inline-end: initial;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-divider__before {
+  height: calc(var(--vt-timeline-line-size-base) + 8px - var(--vt-timeline-line-inset));
+  width: var(--vt-timeline-line-thickness);
+  top: -8px;
+}
+
+.vt-timeline[data-direction='horizontal'] .vt-timeline-divider__after {
+  height: var(--vt-timeline-line-thickness);
+  width: calc(var(--vt-timeline-line-size-base) + 8px - var(--vt-timeline-line-inset));
+  inset-inline-end: -8px;
+  inset-inline-start: initial;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-divider__after {
+  height: calc(var(--vt-timeline-line-size-base) + 8px - var(--vt-timeline-line-inset));
+  width: var(--vt-timeline-line-thickness);
+  bottom: -8px;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:first-child .vt-timeline-divider__before {
+  height: calc(var(--vt-timeline-line-size-base) + 8px - var(--vt-timeline-line-inset));
+  top: 0;
+}
+
+.vt-timeline[data-direction='horizontal']
+  .vt-timeline-item:first-child
+  .vt-timeline-divider__before {
+  width: calc(var(--vt-timeline-line-size-base) + 8px - var(--vt-timeline-line-inset));
+  inset-inline-start: 0;
+  inset-inline-end: initial;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:first-child .vt-timeline-divider__after {
+  height: calc(
+    var(--vt-timeline-line-size-base) - var(--vt-timeline-line-inset) +
+      var(--vt-timeline-line-size-offset)
+  );
+}
+
+.vt-timeline[data-direction='horizontal']
+  .vt-timeline-item:first-child
+  .vt-timeline-divider__after {
+  width: calc(
+    var(--vt-timeline-line-size-base) - var(--vt-timeline-line-inset) +
+      var(--vt-timeline-line-size-offset)
+  );
+  inset-inline-end: -8px;
+  inset-inline-start: initial;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:last-child .vt-timeline-divider__before {
+  height: calc(
+    var(--vt-timeline-line-size-base) - var(--vt-timeline-line-inset) +
+      var(--vt-timeline-line-size-offset)
+  );
+}
+
+.vt-timeline[data-direction='horizontal']
+  .vt-timeline-item:last-child
+  .vt-timeline-divider__before {
+  width: calc(
+    var(--vt-timeline-line-size-base) - var(--vt-timeline-line-inset) +
+      var(--vt-timeline-line-size-offset)
+  );
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:last-child .vt-timeline-divider__after {
+  height: calc(var(--vt-timeline-line-size-base) + 8px - var(--vt-timeline-line-inset));
+  bottom: 0;
+}
+
+.vt-timeline[data-direction='horizontal'] .vt-timeline-item:last-child .vt-timeline-divider__after {
+  width: calc(var(--vt-timeline-line-size-base) + 8px - var(--vt-timeline-line-inset));
+  inset-inline-end: 0;
+  inset-inline-start: initial;
+}
+
+.vt-timeline[data-direction='vertical'] .vt-timeline-item:only-child .vt-timeline-divider__after {
+  height: calc(var(--vt-timeline-line-size-base) - var(--vt-timeline-line-inset));
+}
+
+/* ---------- 圆点 ---------- */
+.vt-timeline-divider__dot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background-color: transparent;
+  border-radius: 50%;
+  box-shadow: var(--vt-timeline-dot-elevation, none);
+}
+
+.vt-timeline-divider__dot[data-size='x-small'] {
+  --vt-timeline-dot-border: 6px;
+  width: 18px;
+  height: 18px;
+}
+
+.vt-timeline-divider__dot[data-size='small'] {
+  --vt-timeline-dot-border: 8px;
+  width: 26px;
+  height: 26px;
+}
+
+.vt-timeline-divider__dot[data-size='default'] {
+  --vt-timeline-dot-border: 8px;
+  width: 34px;
+  height: 34px;
+}
+
+.vt-timeline-divider__dot[data-size='large'] {
+  --vt-timeline-dot-border: 8px;
+  width: 42px;
+  height: 42px;
+}
+
+.vt-timeline-divider__dot[data-size='x-large'] {
+  --vt-timeline-dot-border: 10px;
+  width: 50px;
+  height: 50px;
+}
+
+.vt-timeline-divider__inner-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - var(--vt-timeline-dot-border, 8px));
+  height: calc(100% - var(--vt-timeline-dot-border, 8px));
+  background-color: var(--vt-timeline-dot-color, var(--vt-color-on-surface));
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--vt-timeline-dot-color, var(--vt-color-on-surface)) 12%, transparent);
+}
+
+.vt-timeline-divider[data-fill-dot='true'] .vt-timeline-divider__inner-dot {
+  width: inherit;
+  height: inherit;
+}
+
+/* ---------- 颜色钩子（语义色映射令牌；自定义颜色由组件写入局部变量） ---------- */
+.vt-timeline[data-line-color='primary'] {
+  --vt-timeline-line-color: var(--vt-color-primary);
+}
+
+.vt-timeline[data-line-color='secondary'] {
+  --vt-timeline-line-color: var(--vt-color-secondary);
+}
+
+.vt-timeline[data-line-color='success'] {
+  --vt-timeline-line-color: var(--vt-color-success);
+}
+
+.vt-timeline[data-line-color='info'] {
+  --vt-timeline-line-color: var(--vt-color-info);
+}
+
+.vt-timeline[data-line-color='warning'] {
+  --vt-timeline-line-color: var(--vt-color-warning);
+}
+
+.vt-timeline[data-line-color='danger'],
+.vt-timeline[data-line-color='error'] {
+  --vt-timeline-line-color: var(--vt-color-danger);
+}
+
+.vt-timeline-divider__inner-dot[data-color='primary'] {
+  --vt-timeline-dot-color: var(--vt-color-primary);
+}
+
+.vt-timeline-divider__inner-dot[data-color='secondary'] {
+  --vt-timeline-dot-color: var(--vt-color-secondary);
+}
+
+.vt-timeline-divider__inner-dot[data-color='success'] {
+  --vt-timeline-dot-color: var(--vt-color-success);
+}
+
+.vt-timeline-divider__inner-dot[data-color='info'] {
+  --vt-timeline-dot-color: var(--vt-color-info);
+}
+
+.vt-timeline-divider__inner-dot[data-color='warning'] {
+  --vt-timeline-dot-color: var(--vt-color-warning);
+}
+
+.vt-timeline-divider__inner-dot[data-color='danger'],
+.vt-timeline-divider__inner-dot[data-color='error'] {
+  --vt-timeline-dot-color: var(--vt-color-danger);
+}
+
+/* ---------- justify ---------- */
+.vt-timeline[data-direction='horizontal'][data-justify='center'] {
+  grid-template-rows: minmax(auto, 50%) min-content minmax(auto, 50%);
+}
+
+.vt-timeline[data-direction='vertical'][data-justify='center'] {
+  grid-template-columns: minmax(auto, 50%) min-content minmax(auto, 50%);
+}
+
+.vt-timeline[data-direction='horizontal'][data-justify='auto'] {
+  grid-template-rows: auto min-content auto;
+}
+
+.vt-timeline[data-direction='vertical'][data-justify='auto'] {
+  grid-template-columns: auto min-content auto;
+}
+
+/* ---------- density：comfortable ---------- */
+.vt-timeline[data-direction='horizontal'][data-density='comfortable'] {
+  height: 100%;
+}
+
+.vt-timeline[data-direction='horizontal'][data-density='comfortable'][data-side='end'] {
+  grid-template-rows: min-content min-content auto;
+}
+
+.vt-timeline[data-direction='horizontal'][data-density='comfortable'][data-side='start'] {
+  grid-template-rows: auto min-content min-content;
+}
+
+.vt-timeline[data-direction='vertical'][data-density='comfortable'] {
+  width: 100%;
+}
+
+.vt-timeline[data-direction='vertical'][data-density='comfortable'][data-side='end'] {
+  grid-template-columns: min-content min-content auto;
+}
+
+.vt-timeline[data-direction='vertical'][data-density='comfortable'][data-side='start'] {
+  grid-template-columns: auto min-content min-content;
+}
+
+/* ---------- density：compact ---------- */
+.vt-timeline[data-direction='horizontal'][data-density='compact'][data-side='end'] {
+  grid-template-rows: 0 min-content auto;
+}
+
+.vt-timeline[data-direction='horizontal'][data-density='compact'][data-side='start'] {
+  grid-template-rows: auto min-content 0;
+}
+
+.vt-timeline[data-direction='horizontal'][data-density='compact'] .vt-timeline-item__body {
+  grid-row: 1;
+}
+
+.vt-timeline[data-direction='vertical'][data-density='compact'][data-side='end'] {
+  grid-template-columns: 0 min-content auto;
+}
+
+.vt-timeline[data-direction='vertical'][data-density='compact'][data-side='start'] {
+  grid-template-columns: auto min-content 0;
+}
+
+.vt-timeline[data-direction='vertical'][data-density='compact'] .vt-timeline-item__body {
+  grid-column: 3;
+}
+
+/* ---------- side（显式或 density 非 default 时；放在奇偶交替之后覆盖） ---------- */
+.vt-timeline[data-direction='horizontal'][data-side='end']
+  .vt-timeline-item
+  .vt-timeline-item__body {
+  grid-row: 3;
+  padding-block-end: initial;
+  padding-block-start: 16px;
+}
+
+.vt-timeline[data-direction='horizontal'][data-side='end']
+  .vt-timeline-item
+  .vt-timeline-item__opposite {
+  grid-row: 1;
+  padding-block-end: 16px;
+  padding-block-start: initial;
+}
+
+.vt-timeline[data-direction='vertical'][data-side='end'] .vt-timeline-item .vt-timeline-item__body {
+  grid-column: 3;
+  justify-self: flex-start;
+  padding-inline-start: 16px;
+  padding-inline-end: initial;
+}
+
+.vt-timeline[data-direction='vertical'][data-side='end']
+  .vt-timeline-item
+  .vt-timeline-item__opposite {
+  grid-column: 1;
+  justify-self: flex-end;
+  padding-inline-end: 16px;
+  padding-inline-start: initial;
+}
+
+.vt-timeline[data-direction='horizontal'][data-side='start']
+  .vt-timeline-item
+  .vt-timeline-item__body {
+  grid-row: 1;
+  padding-block-end: 16px;
+  padding-block-start: initial;
+}
+
+.vt-timeline[data-direction='horizontal'][data-side='start']
+  .vt-timeline-item
+  .vt-timeline-item__opposite {
+  grid-row: 3;
+  padding-block-end: initial;
+  padding-block-start: 16px;
+}
+
+.vt-timeline[data-direction='vertical'][data-side='start']
+  .vt-timeline-item
+  .vt-timeline-item__body {
+  grid-column: 1;
+  justify-self: flex-end;
+  padding-inline-end: 16px;
+  padding-inline-start: initial;
+}
+
+.vt-timeline[data-direction='vertical'][data-side='start']
+  .vt-timeline-item
+  .vt-timeline-item__opposite {
+  grid-column: 3;
+  justify-self: flex-start;
+  padding-inline-start: 16px;
+  padding-inline-end: initial;
+}
+
+/* ---------- align ---------- */
+.vt-timeline[data-align='center'] {
+  --vt-timeline-line-size-base: 50%;
+  --vt-timeline-line-size-offset: 0px;
+}
+
+.vt-timeline[data-direction='horizontal'][data-align='center'] {
+  justify-items: center;
+}
+
+.vt-timeline[data-direction='horizontal'][data-align='center'] .vt-timeline-item__body,
+.vt-timeline[data-direction='horizontal'][data-align='center'] .vt-timeline-item__opposite {
+  padding-inline: 8px;
+}
+
+.vt-timeline[data-direction='horizontal'][data-align='center'] .vt-timeline-divider {
+  justify-content: center;
+}
+
+.vt-timeline[data-direction='vertical'][data-align='center'] {
+  align-items: center;
+}
+
+.vt-timeline[data-direction='vertical'][data-align='center'] .vt-timeline-divider {
+  justify-content: center;
+}
+
+.vt-timeline[data-align='start'] {
+  --vt-timeline-line-size-base: 100%;
+  --vt-timeline-line-size-offset: 8px;
+}
+
+.vt-timeline[data-align='start'] .vt-timeline-item:first-child .vt-timeline-divider__before {
+  --vt-timeline-line-size-offset: 16px;
+}
+
+.vt-timeline[data-align='start'] .vt-timeline-item:first-child .vt-timeline-divider__after {
+  --vt-timeline-line-size-offset: -8px;
+}
+
+.vt-timeline[data-align='start'] .vt-timeline-item:last-child .vt-timeline-divider__after {
+  --vt-timeline-line-size-offset: 0px;
+}
+
+.vt-timeline[data-direction='horizontal'][data-align='start'] {
+  justify-items: flex-start;
+}
+
+.vt-timeline[data-direction='horizontal'][data-align='start'] .vt-timeline-divider {
+  justify-content: flex-start;
+}
+
+.vt-timeline[data-direction='horizontal'][data-align='start']
+  .vt-timeline-divider
+  .vt-timeline-divider__before {
+  width: calc(
+    var(--vt-timeline-line-size-offset) + var(--vt-timeline-dot-size) / 2 -
+      var(--vt-timeline-line-inset)
+  );
+}
+
+.vt-timeline[data-direction='horizontal'][data-align='start']
+  .vt-timeline-divider
+  .vt-timeline-divider__after {
+  width: calc(
+    var(--vt-timeline-line-size-base) - var(--vt-timeline-dot-size) / 2 +
+      var(--vt-timeline-line-size-offset) - var(--vt-timeline-line-inset)
+  );
+}
+
+.vt-timeline[data-direction='vertical'][data-align='start'] {
+  align-items: flex-start;
+}
+
+.vt-timeline[data-direction='vertical'][data-align='start'] .vt-timeline-divider {
+  justify-content: flex-start;
+}
+
+.vt-timeline[data-direction='vertical'][data-align='start']
+  .vt-timeline-divider
+  .vt-timeline-divider__before {
+  height: calc(
+    var(--vt-timeline-line-size-offset) + var(--vt-timeline-dot-size) / 2 -
+      var(--vt-timeline-line-inset)
+  );
+}
+
+.vt-timeline[data-direction='vertical'][data-align='start']
+  .vt-timeline-divider
+  .vt-timeline-divider__after {
+  height: calc(
+    var(--vt-timeline-line-size-base) - var(--vt-timeline-dot-size) / 2 +
+      var(--vt-timeline-line-size-offset) - var(--vt-timeline-line-inset)
+  );
+}
+
+/* ---------- truncateLine ---------- */
+.vt-timeline[data-truncate-line='start'] .vt-timeline-item:first-child .vt-timeline-divider__before,
+.vt-timeline[data-truncate-line='both'] .vt-timeline-item:first-child .vt-timeline-divider__before {
+  display: none;
+}
+
+.vt-timeline[data-truncate-line='start'] .vt-timeline-item:first-child .vt-timeline-divider__after,
+.vt-timeline[data-truncate-line='both'] .vt-timeline-item:first-child .vt-timeline-divider__after {
+  --vt-timeline-line-size-offset: 8px;
+}
+
+.vt-timeline[data-direction='vertical'][data-truncate-line='start']
+  .vt-timeline-item:first-child
+  .vt-timeline-divider,
+.vt-timeline[data-direction='vertical'][data-truncate-line='start']
+  .vt-timeline-item:first-child
+  .vt-timeline-item__body,
+.vt-timeline[data-direction='vertical'][data-truncate-line='start']
+  .vt-timeline-item:first-child
+  .vt-timeline-item__opposite,
+.vt-timeline[data-direction='vertical'][data-truncate-line='both']
+  .vt-timeline-item:first-child
+  .vt-timeline-divider,
+.vt-timeline[data-direction='vertical'][data-truncate-line='both']
+  .vt-timeline-item:first-child
+  .vt-timeline-item__body,
+.vt-timeline[data-direction='vertical'][data-truncate-line='both']
+  .vt-timeline-item:first-child
+  .vt-timeline-item__opposite {
+  padding-block-start: 0;
+}
+
+.vt-timeline[data-direction='horizontal'][data-truncate-line='start']
+  .vt-timeline-item:first-child
+  .vt-timeline-divider,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='start']
+  .vt-timeline-item:first-child
+  .vt-timeline-item__body,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='start']
+  .vt-timeline-item:first-child
+  .vt-timeline-item__opposite,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='both']
+  .vt-timeline-item:first-child
+  .vt-timeline-divider,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='both']
+  .vt-timeline-item:first-child
+  .vt-timeline-item__body,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='both']
+  .vt-timeline-item:first-child
+  .vt-timeline-item__opposite {
+  padding-inline-start: 0;
+}
+
+.vt-timeline[data-truncate-line='end'] .vt-timeline-item:last-child .vt-timeline-divider__after,
+.vt-timeline[data-truncate-line='both'] .vt-timeline-item:last-child .vt-timeline-divider__after {
+  display: none;
+}
+
+.vt-timeline[data-truncate-line='end'] .vt-timeline-item:last-child .vt-timeline-divider__before,
+.vt-timeline[data-truncate-line='both'] .vt-timeline-item:last-child .vt-timeline-divider__before {
+  --vt-timeline-line-size-offset: 8px;
+}
+
+.vt-timeline[data-direction='vertical'][data-truncate-line='end']
+  .vt-timeline-item:last-child
+  .vt-timeline-divider,
+.vt-timeline[data-direction='vertical'][data-truncate-line='end']
+  .vt-timeline-item:last-child
+  .vt-timeline-item__body,
+.vt-timeline[data-direction='vertical'][data-truncate-line='end']
+  .vt-timeline-item:last-child
+  .vt-timeline-item__opposite,
+.vt-timeline[data-direction='vertical'][data-truncate-line='both']
+  .vt-timeline-item:last-child
+  .vt-timeline-divider,
+.vt-timeline[data-direction='vertical'][data-truncate-line='both']
+  .vt-timeline-item:last-child
+  .vt-timeline-item__body,
+.vt-timeline[data-direction='vertical'][data-truncate-line='both']
+  .vt-timeline-item:last-child
+  .vt-timeline-item__opposite {
+  padding-block-end: 0;
+}
+
+.vt-timeline[data-direction='horizontal'][data-truncate-line='end']
+  .vt-timeline-item:last-child
+  .vt-timeline-divider,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='end']
+  .vt-timeline-item:last-child
+  .vt-timeline-item__body,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='end']
+  .vt-timeline-item:last-child
+  .vt-timeline-item__opposite,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='both']
+  .vt-timeline-item:last-child
+  .vt-timeline-divider,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='both']
+  .vt-timeline-item:last-child
+  .vt-timeline-item__body,
+.vt-timeline[data-direction='horizontal'][data-truncate-line='both']
+  .vt-timeline-item:last-child
+  .vt-timeline-item__opposite {
+  padding-inline-end: 0;
+}
+
+/* ---------- 默认主题文本钩子（原 template/libs/vuetify/components/_timeline.scss） ---------- */
+.vt-timeline-item:not(:last-child) .vt-timeline-item__body {
+  margin-block-end: 0.5rem;
+}

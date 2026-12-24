@@ -1,0 +1,22 @@
+{
+  "name": "@vuetique/docs",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Vuetique UI 文档站（VitePress）",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "dependencies": {
+    "@vuetique/core": "0.1.0",
+    "@vuetique/ui": "0.1.0"
+  },
+  "devDependencies": {
+    "@iconify-json/tabler": "1.1.118",
+    "@vueuse/core": "10.11.0",
+    "sass-embedded": "^1.76.0",
+    "shiki": "1.12.0"
+  }
+}

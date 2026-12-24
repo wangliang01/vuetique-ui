@@ -1,0 +1,177 @@
+/* ============================================================
+ * Switch —— 默认皮肤样式
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 主题样式认 data-density / data-color / data-inset；
+ * 状态样式只认内核输出的 data-state / data-disabled。
+ * ============================================================ */
+
+.vt-switch-group {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: stretch;
+}
+
+.vt-switch__label {
+  display: inline-flex;
+  align-items: center;
+  padding-inline-start: 10px;
+  cursor: pointer;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  font-size: var(--vt-font-size-md);
+  line-height: 22px;
+  letter-spacing: 0.009375em;
+}
+
+.vt-switch[data-disabled] + .vt-switch__label {
+  cursor: not-allowed;
+  opacity: var(--vt-disabled-opacity);
+}
+
+.vt-switch {
+  --vt-switch-width: 36px;
+  --vt-switch-height: 14px;
+  --vt-switch-thumb-size: 20px;
+  --vt-switch-control-height: 40px;
+  --vt-switch-track: color-mix(in srgb, var(--vt-color-on-surface) 10%, transparent);
+
+  /* 颜色（primary 默认值） */
+  --vt-switch-color: var(--vt-color-primary);
+  --vt-switch-color-hover: var(--vt-color-primary-hover);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--vt-switch-width);
+  height: var(--vt-switch-control-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--vt-duration-fast);
+}
+
+.vt-switch::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: var(--vt-switch-width);
+  height: var(--vt-switch-height);
+  border-radius: var(--vt-radius-full);
+  background-color: var(--vt-switch-track);
+  transform: translateY(-50%);
+  transition: background-color var(--vt-duration-normal) var(--vt-ease-in-out);
+}
+
+.vt-switch[data-density='compact'] {
+  --vt-switch-control-height: 28px;
+}
+
+.vt-switch[data-density='comfortable'] {
+  --vt-switch-control-height: 48px;
+}
+
+.vt-switch[data-inset] {
+  --vt-switch-width: 30px;
+  --vt-switch-height: 18px;
+  --vt-switch-thumb-size: 14px;
+}
+.vt-switch[data-inset]:not([data-state='checked'])::before {
+  box-shadow: inset 0 0 4px 0 color-mix(in srgb, black 16%, transparent);
+}
+.vt-switch[data-inset][data-state='checked']::before {
+  box-shadow: 0 2px 6px 0 color-mix(in srgb, var(--vt-switch-color) 30%, transparent);
+}
+
+.vt-switch[data-color='secondary'] {
+  --vt-switch-color: var(--vt-color-secondary);
+  --vt-switch-color-hover: var(--vt-color-secondary-hover);
+}
+
+.vt-switch[data-color='success'] {
+  --vt-switch-color: var(--vt-color-success);
+  --vt-switch-color-hover: var(--vt-color-success-hover);
+}
+
+.vt-switch[data-color='info'] {
+  --vt-switch-color: var(--vt-color-info);
+  --vt-switch-color-hover: var(--vt-color-info-hover);
+}
+
+.vt-switch[data-color='warning'] {
+  --vt-switch-color: var(--vt-color-warning);
+  --vt-switch-color-hover: var(--vt-color-warning-hover);
+}
+
+.vt-switch[data-color='danger'],
+.vt-switch[data-color='error'] {
+  --vt-switch-color: var(--vt-color-danger);
+  --vt-switch-color-hover: var(--vt-color-danger-hover);
+}
+
+.vt-switch:hover:not([data-disabled]):not([data-state='checked'])::before {
+  background-color: color-mix(in srgb, var(--vt-color-on-surface) 14%, transparent);
+}
+
+.vt-switch[data-state='checked']::before {
+  background-color: var(--vt-switch-color);
+}
+
+.vt-switch[data-state='checked']:hover:not([data-disabled])::before {
+  background-color: var(--vt-switch-color-hover);
+}
+
+.vt-switch:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.vt-switch[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* ---------- 滑块 ---------- */
+.vt-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vt-switch-thumb-size);
+  height: var(--vt-switch-thumb-size);
+  border-radius: var(--vt-radius-full);
+  background-color: var(--vt-color-knob);
+  box-shadow: var(--vt-shadow-xs);
+  color: var(--vt-palette-light-on-surface);
+  transform: translate(calc(-50% - 10px), -50%);
+  transition: transform var(--vt-duration-normal) var(--vt-ease-out);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* 滑块自带状态（SwitchThumb 复印了 data-state），不依赖 DOM 层级 */
+.vt-switch__thumb[data-state='checked'] {
+  transform: translate(calc(-50% + 10px), -50%);
+}
+
+.vt-switch[data-inset] .vt-switch__thumb {
+  left: 2px;
+  transform: translate(0, -50%);
+}
+
+.vt-switch[data-inset] .vt-switch__thumb[data-state='checked'] {
+  transform: translate(calc(var(--vt-switch-width) - var(--vt-switch-thumb-size) - 4px), -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-switch::before,
+  .vt-switch__thumb {
+    transition: none;
+  }
+}

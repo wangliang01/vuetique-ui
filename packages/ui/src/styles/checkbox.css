@@ -1,0 +1,163 @@
+/* ============================================================
+ * Checkbox —— 默认皮肤样式
+ * 状态只读取 data-density / data-state / data-disabled / data-invalid。
+ * ============================================================ */
+
+.vt-checkbox {
+  --vt-checkbox-size: 18px;
+  --vt-checkbox-control-size: 40px;
+  --vt-checkbox-accent: var(--vt-color-primary);
+  --vt-checkbox-accent-hover: var(--vt-color-primary-hover);
+  --vt-checkbox-radius: var(--vt-radius-xs);
+
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-md);
+  line-height: 1.5;
+  color: var(--vt-color-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.vt-checkbox[data-color='secondary'] {
+  --vt-checkbox-accent: var(--vt-color-secondary);
+  --vt-checkbox-accent-hover: var(--vt-color-secondary-hover);
+}
+
+.vt-checkbox[data-color='success'] {
+  --vt-checkbox-accent: var(--vt-color-success);
+  --vt-checkbox-accent-hover: var(--vt-color-success-hover);
+}
+
+.vt-checkbox[data-color='info'] {
+  --vt-checkbox-accent: var(--vt-color-info);
+  --vt-checkbox-accent-hover: var(--vt-color-info-hover);
+}
+
+.vt-checkbox[data-color='warning'] {
+  --vt-checkbox-accent: var(--vt-color-warning);
+  --vt-checkbox-accent-hover: var(--vt-color-warning-hover);
+}
+
+.vt-checkbox[data-color='danger'],
+.vt-checkbox[data-color='error'] {
+  --vt-checkbox-accent: var(--vt-color-danger);
+  --vt-checkbox-accent-hover: var(--vt-color-danger-hover);
+}
+
+.vt-checkbox[data-density='comfortable'] {
+  --vt-checkbox-control-size: 36px;
+}
+
+.vt-checkbox[data-density='compact'] {
+  --vt-checkbox-control-size: 28px;
+  font-size: var(--vt-font-size-sm);
+}
+
+.vt-checkbox[data-disabled] {
+  cursor: not-allowed;
+}
+
+.vt-checkbox__root {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--vt-checkbox-control-size);
+  height: var(--vt-checkbox-control-size);
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vt-checkbox__root:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.vt-checkbox__root[data-disabled] {
+  cursor: not-allowed;
+}
+
+.vt-checkbox__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--vt-checkbox-size);
+  height: var(--vt-checkbox-size);
+  color: var(--vt-color-on-primary);
+  background-color: var(--vt-color-surface);
+  border: 2px solid color-mix(in srgb, var(--vt-color-on-surface) 28%, transparent);
+  border-radius: var(--vt-checkbox-radius);
+  transition:
+    background-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    border-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    filter var(--vt-duration-fast) var(--vt-ease-in-out),
+    opacity var(--vt-duration-fast);
+}
+
+.vt-checkbox__root:hover:not([data-disabled])
+  .vt-checkbox__indicator:not([data-state='checked']):not([data-state='indeterminate']) {
+  border-color: var(--vt-color-border-hover);
+}
+
+.vt-checkbox__indicator[data-state='checked'],
+.vt-checkbox__indicator[data-state='indeterminate'] {
+  background-color: var(--vt-checkbox-accent);
+  border-color: var(--vt-checkbox-accent);
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--vt-checkbox-accent) 30%, transparent));
+}
+
+.vt-checkbox__root:hover:not([data-disabled]) .vt-checkbox__indicator[data-state='checked'],
+.vt-checkbox__root:hover:not([data-disabled]) .vt-checkbox__indicator[data-state='indeterminate'] {
+  background-color: var(--vt-checkbox-accent-hover);
+  border-color: var(--vt-checkbox-accent-hover);
+}
+
+.vt-checkbox__root[data-disabled] .vt-checkbox__indicator {
+  opacity: var(--vt-disabled-opacity);
+}
+
+.vt-checkbox[data-invalid] .vt-checkbox__indicator {
+  border-color: var(--vt-color-danger);
+}
+
+.vt-checkbox__label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  font-size: var(--vt-font-size-md);
+  letter-spacing: 0.009375em;
+  line-height: 1.375rem;
+  white-space: normal;
+  word-break: break-word;
+  cursor: inherit;
+}
+
+.vt-checkbox__indicator svg {
+  display: block;
+  width: 72%;
+  height: 72%;
+}
+
+.vt-checkbox__message {
+  color: var(--vt-color-danger);
+  font-size: var(--vt-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-checkbox__root {
+    transition: none;
+  }
+}

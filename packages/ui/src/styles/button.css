@@ -1,0 +1,557 @@
+/* ============================================================
+ * Btn —— 默认皮肤样式（Vuetify VBtn API + Vuetique 默认主题 外观）
+ *
+ * 规则：
+ *   1. 不写具体色值，全部走 --vt-* 语义令牌；自定义颜色由组件以内联 CSS 变量传入。
+ *   2. 只认组件输出的 data-variant / data-color / data-size / data-density /
+ *      data-icon / data-block / data-loading / data-disabled 钩子。
+ *   3. 尺寸、变体、状态、禁用与加载行为逐项对齐 Vuetique 默认主题 对 Vuetify 3.6 的覆写：
+ *      - 尺寸：38px 基准、五档、宽高比 16/9、padding-ratio 1.9（small/large 有覆写）
+ *      - density：非图标 comfortable -8px / compact -12px；图标 comfortable 0 / compact -8px
+ *      - 状态：elevated / flat 彩色 hover / active / focus 用 darken-1；
+ *        tonal 16% 底、hover 36%、active 24%；outlined / text / flat / plain 叠 8%
+ *      - 禁用：opacity 0.65；elevated / flat 改表面色 + 45% 文本、无阴影
+ *      - 加载：内容隐藏、绝对定位loader、1.5em 转圈
+ * ============================================================ */
+
+.vt-btn {
+  /* 尺寸（default 档，其余 data-size 覆盖） */
+  --vt-btn-base-height: 38px;
+  --vt-btn-icon-box: 38px;
+  --vt-btn-min-width: 68px;
+  --vt-btn-padding-inline: 20px;
+  --vt-btn-radius: var(--vt-radius-md);
+  --vt-btn-font-size: var(--vt-typography-button-size);
+  --vt-btn-line-height: 1.375rem;
+  --vt-btn-icon-size: 16px;
+  --vt-btn-icon-only-size: 22.5px;
+  --vt-btn-margin-start: calc(var(--vt-btn-base-height) / -9);
+  --vt-btn-margin-end: calc(var(--vt-btn-base-height) / 4.5);
+  --vt-btn-height: var(--vt-btn-base-height);
+
+  /* 语义色（default = primary，其余 data-color 覆盖；自定义色由内联变量覆盖） */
+  --vt-btn-color: var(--vt-color-primary);
+  --vt-btn-color-hover: var(--vt-color-primary-hover);
+  --vt-btn-color-active: var(--vt-color-primary-active);
+  --vt-btn-on-color: var(--vt-color-on-primary);
+  --vt-btn-soft: var(--vt-color-primary-soft);
+
+  /* 变体 / 状态（各 data-variant 覆盖） */
+  --vt-btn-bg: var(--vt-btn-color);
+  --vt-btn-fg: var(--vt-btn-on-color);
+  --vt-btn-border: transparent;
+  --vt-btn-shadow: var(--vt-elevation-2);
+  --vt-btn-shadow-hover: var(--vt-elevation-4);
+  --vt-btn-shadow-active: var(--vt-elevation-8);
+  --vt-btn-hover-bg: var(--vt-btn-color-hover);
+  --vt-btn-active-bg: var(--vt-btn-color-active);
+
+  position: relative;
+  display: inline-grid;
+  grid-template-areas: 'prepend content append';
+  grid-template-columns: max-content auto max-content;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  max-width: 100%;
+  min-width: var(--vt-btn-min-width);
+  height: var(--vt-btn-height);
+  padding: 0 var(--vt-btn-padding-inline);
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-btn-font-size);
+  font-weight: var(--vt-typography-button-weight);
+  line-height: var(--vt-btn-line-height);
+  letter-spacing: var(--vt-typography-button-letter-spacing);
+  text-indent: var(--vt-typography-button-letter-spacing);
+  text-transform: var(--vt-typography-button-text-transform);
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: middle;
+  color: var(--vt-btn-fg);
+  background-color: var(--vt-btn-bg);
+  border: 0 solid var(--vt-btn-border);
+  border-radius: var(--vt-btn-radius);
+  box-shadow: var(--vt-btn-shadow);
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.135s ease;
+}
+
+/* Vuetify 全局 reset 的 button/[role="button"] { color: inherit }（0,1,0）同权重且后加载，会盖掉按钮文字色 */
+button.vt-btn {
+  color: var(--vt-btn-fg);
+}
+
+/* ---------- 尺寸：管理后台模板 $button-height: 38px + $size-scale 8px ---------- */
+.vt-btn[data-size='x-small'] {
+  --vt-btn-base-height: 22px;
+  --vt-btn-icon-box: 22px;
+  --vt-btn-min-width: 40px;
+  --vt-btn-padding-inline: 12px;
+  --vt-btn-radius: 2px;
+  --vt-btn-font-size: 0.6875rem;
+  --vt-btn-line-height: 1.375rem;
+  --vt-btn-icon-size: 14px;
+  --vt-btn-icon-only-size: 17px;
+}
+
+.vt-btn[data-size='small'] {
+  --vt-btn-base-height: 30px;
+  --vt-btn-icon-box: 34px;
+  --vt-btn-min-width: 54px;
+  /* 默认主题覆写：padding-inline 0.875rem */
+  --vt-btn-padding-inline: 14px;
+  --vt-btn-radius: 4px;
+  --vt-btn-font-size: 0.8125rem;
+  --vt-btn-line-height: 1.125rem;
+  --vt-btn-icon-size: 17px;
+  --vt-btn-icon-only-size: 20px;
+}
+
+.vt-btn[data-size='default'] {
+  --vt-btn-base-height: 38px;
+  --vt-btn-icon-box: 38px;
+  --vt-btn-min-width: 68px;
+  --vt-btn-padding-inline: 20px;
+  --vt-btn-radius: var(--vt-radius-md);
+  --vt-btn-font-size: var(--vt-typography-button-size);
+  --vt-btn-line-height: 1.375rem;
+  --vt-btn-icon-size: 16px;
+  --vt-btn-icon-only-size: 22.5px;
+  --vt-btn-margin-start: calc(var(--vt-btn-base-height) / -9);
+  --vt-btn-margin-end: calc(var(--vt-btn-base-height) / 4.5);
+}
+
+.vt-btn[data-size='large'] {
+  /* 默认主题覆写 --v-btn-height: 3rem */
+  --vt-btn-base-height: 48px;
+  --vt-btn-icon-box: 42px;
+  --vt-btn-min-width: 82px;
+  /* 默认主题覆写 padding-inline 1.625rem */
+  --vt-btn-padding-inline: 26px;
+  --vt-btn-radius: 8px;
+  --vt-btn-font-size: 1.0625rem;
+  --vt-btn-line-height: 1.625rem;
+  --vt-btn-icon-size: 22px;
+  --vt-btn-icon-only-size: 28px;
+}
+
+.vt-btn[data-size='x-large'] {
+  --vt-btn-base-height: 54px;
+  --vt-btn-icon-box: 54px;
+  --vt-btn-min-width: 96px;
+  --vt-btn-padding-inline: 28px;
+  --vt-btn-radius: 10px;
+  --vt-btn-font-size: 1.1875rem;
+  --vt-btn-line-height: 1.375rem;
+  --vt-btn-icon-size: 24px;
+  --vt-btn-icon-only-size: 29px;
+}
+
+/* ---------- density ---------- */
+.vt-btn[data-density='comfortable']:not([data-icon]) {
+  --vt-btn-height: calc(var(--vt-btn-base-height) - 8px);
+}
+
+.vt-btn[data-density='compact']:not([data-icon]) {
+  --vt-btn-height: calc(var(--vt-btn-base-height) - 12px);
+}
+
+/* 图标按钮：density-default 用 默认主题图标尺寸，comfortable 同基础高度，compact 降 8px */
+.vt-btn[data-density='comfortable'][data-icon] {
+  --vt-btn-height: var(--vt-btn-base-height);
+}
+
+.vt-btn[data-icon][data-density='default'][data-size='default'] {
+  --vt-btn-icon-only-size: 22px;
+}
+
+.vt-btn[data-density='compact'][data-icon] {
+  --vt-btn-height: calc(var(--vt-btn-base-height) - 8px);
+}
+
+/* ---------- 语义色 ---------- */
+.vt-btn[data-color='primary'] {
+  --vt-btn-color: var(--vt-color-primary);
+  --vt-btn-color-hover: var(--vt-color-primary-hover);
+  --vt-btn-color-active: var(--vt-color-primary-active);
+  --vt-btn-on-color: var(--vt-color-on-primary);
+  --vt-btn-soft: var(--vt-color-primary-soft);
+}
+
+.vt-btn[data-color='secondary'] {
+  --vt-btn-color: var(--vt-color-secondary);
+  --vt-btn-color-hover: var(--vt-color-secondary-hover);
+  --vt-btn-color-active: var(--vt-color-secondary-active);
+  --vt-btn-on-color: var(--vt-color-on-secondary);
+  --vt-btn-soft: var(--vt-color-secondary-soft);
+}
+
+.vt-btn[data-color='success'] {
+  --vt-btn-color: var(--vt-color-success);
+  --vt-btn-color-hover: var(--vt-color-success-hover);
+  --vt-btn-color-active: var(--vt-color-success-active);
+  --vt-btn-on-color: var(--vt-color-on-success);
+  --vt-btn-soft: var(--vt-color-success-soft);
+}
+
+.vt-btn[data-color='info'] {
+  --vt-btn-color: var(--vt-color-info);
+  --vt-btn-color-hover: var(--vt-color-info-hover);
+  --vt-btn-color-active: var(--vt-color-info-active);
+  --vt-btn-on-color: var(--vt-color-on-info);
+  --vt-btn-soft: var(--vt-color-info-soft);
+}
+
+.vt-btn[data-color='warning'] {
+  --vt-btn-color: var(--vt-color-warning);
+  --vt-btn-color-hover: var(--vt-color-warning-hover);
+  --vt-btn-color-active: var(--vt-color-warning-active);
+  --vt-btn-on-color: var(--vt-color-on-warning);
+  --vt-btn-soft: var(--vt-color-warning-soft);
+}
+
+/* 默认主题/ Vuetify 用 error；danger 是 Vuetique 的别名，两者指向同一组令牌 */
+.vt-btn[data-color='danger'],
+.vt-btn[data-color='error'] {
+  --vt-btn-color: var(--vt-color-danger);
+  --vt-btn-color-hover: var(--vt-color-danger-hover);
+  --vt-btn-color-active: var(--vt-color-danger-active);
+  --vt-btn-on-color: var(--vt-color-on-danger);
+  --vt-btn-soft: var(--vt-color-danger-soft);
+}
+
+/* default：Vuetify 中不是主题色（bg-default / text-default 无定义）；
+   elevated / flat 落在基础表面色，其余变体沿用继承的文字色（.text-default = currentColor） */
+.vt-btn[data-color='default'] {
+  --vt-btn-color: currentColor;
+  --vt-btn-color-hover: currentColor;
+  --vt-btn-color-active: currentColor;
+  --vt-btn-on-color: currentColor;
+  --vt-btn-soft: color-mix(in srgb, currentColor 16%, transparent);
+  --vt-btn-shadow: var(--vt-elevation-2);
+  --vt-btn-shadow-hover: var(--vt-elevation-4);
+  --vt-btn-shadow-active: var(--vt-elevation-8);
+}
+
+/* medium-emphasis：Vuetify .text-medium-emphasis 使用 on-background 70% */
+.vt-btn[data-color='medium-emphasis'] {
+  --vt-btn-color: color-mix(in srgb, var(--vt-color-on-background) 70%, transparent);
+  --vt-btn-color-hover: color-mix(in srgb, var(--vt-color-on-background) 70%, transparent);
+  --vt-btn-color-active: color-mix(in srgb, var(--vt-color-on-background) 70%, transparent);
+  --vt-btn-on-color: var(--vt-color-on-background);
+  --vt-btn-soft: color-mix(in srgb, var(--vt-color-on-background) 11.2%, transparent);
+  --vt-btn-shadow: var(--vt-elevation-2);
+  --vt-btn-shadow-hover: var(--vt-elevation-4);
+  --vt-btn-shadow-active: var(--vt-elevation-8);
+}
+
+.vt-btn[data-color='surface'] {
+  --vt-btn-color: var(--vt-color-surface);
+  --vt-btn-color-hover: var(--vt-color-highlight);
+  --vt-btn-color-active: var(--vt-color-highlight);
+  --vt-btn-on-color: var(--vt-color-on-surface);
+  --vt-btn-soft: var(--vt-color-surface-muted);
+  --vt-btn-shadow: var(--vt-elevation-2);
+  --vt-btn-shadow-hover: var(--vt-elevation-4);
+  --vt-btn-shadow-active: var(--vt-elevation-8);
+}
+
+/* default / medium-emphasis 在 elevated / flat 下是表面按钮（Vuetify 基础样式） */
+.vt-btn[data-color='default'][data-variant='elevated'],
+.vt-btn[data-color='default'][data-variant='flat'],
+.vt-btn[data-color='medium-emphasis'][data-variant='elevated'],
+.vt-btn[data-color='medium-emphasis'][data-variant='flat'] {
+  --vt-btn-color: var(--vt-color-surface);
+  --vt-btn-color-hover: var(--vt-color-highlight);
+  --vt-btn-color-active: var(--vt-color-highlight);
+  --vt-btn-on-color: var(--vt-color-on-surface);
+  --vt-btn-soft: var(--vt-color-surface-muted);
+}
+
+/* Vuetify VBtn flat：去掉阴影（VtBtnToggle 内的按钮默认启用） */
+.vt-btn[data-flat] {
+  --vt-btn-shadow: none;
+  --vt-btn-shadow-hover: none;
+  --vt-btn-shadow-active: none;
+}
+
+/* ---------- 变体 ---------- */
+.vt-btn[data-variant='elevated'] {
+  --vt-btn-hover-bg: var(--vt-btn-color-hover);
+  --vt-btn-active-bg: var(--vt-btn-color-active);
+}
+
+/* 默认主题彩色 elevated 阴影：$shadow-key-umbra 的 sm 档，带主题色 */
+.vt-btn[data-variant='elevated']:not([data-color='default']):not(
+    [data-color='medium-emphasis']
+  ):not([data-color='surface']):not([data-flat]) {
+  --vt-btn-shadow: 0 2px 6px 0 color-mix(in srgb, var(--vt-btn-color) 30%, transparent);
+  --vt-btn-shadow-hover: 0 4px 8px 0 color-mix(in srgb, var(--vt-btn-color) 38%, transparent);
+  --vt-btn-shadow-active: 0 5px 10px 0 color-mix(in srgb, var(--vt-btn-color) 42%, transparent);
+}
+
+.vt-btn[data-variant='elevated']:hover:not([data-disabled]),
+.vt-btn[data-variant='elevated']:focus-visible:not([data-disabled]) {
+  box-shadow: var(--vt-btn-shadow-hover);
+}
+
+.vt-btn[data-variant='elevated']:active:not([data-disabled]) {
+  box-shadow: var(--vt-btn-shadow-active);
+}
+
+.vt-btn[data-variant='flat'] {
+  --vt-btn-hover-bg: var(--vt-btn-color-hover);
+  --vt-btn-active-bg: var(--vt-btn-color-active);
+  --vt-btn-shadow: none;
+  --vt-btn-shadow-hover: none;
+  --vt-btn-shadow-active: none;
+}
+
+.vt-btn[data-variant='tonal'] {
+  --vt-btn-bg: var(--vt-btn-soft);
+  --vt-btn-fg: var(--vt-btn-color);
+  --vt-btn-shadow: none;
+  --vt-btn-shadow-hover: none;
+  --vt-btn-shadow-active: none;
+  /* 默认主题：16% 底 + hover 24% 覆盖 ≈ 36%；active 只留 24% */
+  --vt-btn-hover-bg: color-mix(in srgb, var(--vt-btn-color) 36%, transparent);
+  --vt-btn-active-bg: color-mix(in srgb, var(--vt-btn-color) 24%, transparent);
+}
+
+.vt-btn[data-variant='outlined'] {
+  --vt-btn-bg: transparent;
+  --vt-btn-fg: var(--vt-btn-color);
+  --vt-btn-border: currentColor;
+  --vt-btn-shadow: none;
+  --vt-btn-shadow-hover: none;
+  --vt-btn-shadow-active: none;
+  --vt-btn-hover-bg: color-mix(in srgb, var(--vt-btn-color) 8%, transparent);
+  --vt-btn-active-bg: color-mix(in srgb, var(--vt-btn-color) 8%, transparent);
+  border-width: 1px;
+}
+
+.vt-btn[data-variant='text'] {
+  --vt-btn-bg: transparent;
+  --vt-btn-fg: var(--vt-btn-color);
+  --vt-btn-shadow: none;
+  --vt-btn-shadow-hover: none;
+  --vt-btn-shadow-active: none;
+  --vt-btn-hover-bg: color-mix(in srgb, var(--vt-btn-color) 8%, transparent);
+  --vt-btn-active-bg: color-mix(in srgb, var(--vt-btn-color) 8%, transparent);
+}
+
+/* 默认主题只改 text 的 default / small / large 内边距，x-small / x-large 沿用尺寸值 */
+.vt-btn[data-variant='text']:not([data-icon])[data-size='default'] {
+  --vt-btn-padding-inline: 12px;
+}
+
+.vt-btn[data-variant='text']:not([data-icon])[data-size='small'] {
+  --vt-btn-padding-inline: 9px;
+}
+
+.vt-btn[data-variant='text']:not([data-icon])[data-size='large'] {
+  --vt-btn-padding-inline: 16px;
+}
+
+.vt-btn[data-variant='plain'] {
+  --vt-btn-bg: transparent;
+  --vt-btn-fg: var(--vt-btn-color);
+  --vt-btn-shadow: none;
+  --vt-btn-shadow-hover: none;
+  --vt-btn-shadow-active: none;
+  --vt-btn-hover-bg: transparent;
+  --vt-btn-active-bg: transparent;
+  opacity: 0.62;
+}
+
+.vt-btn[data-variant='plain']:hover:not([data-disabled]),
+.vt-btn[data-variant='plain']:focus-visible:not([data-disabled]) {
+  opacity: 1;
+}
+
+/* ---------- 交互状态 ---------- */
+.vt-btn:hover:not([data-disabled]),
+.vt-btn:focus-visible:not([data-disabled]) {
+  color: var(--vt-btn-fg);
+  background-color: var(--vt-btn-hover-bg);
+}
+
+.vt-btn:active:not([data-disabled]) {
+  background-color: var(--vt-btn-active-bg);
+  transform: scale(0.98);
+}
+
+.vt-btn:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 宿主页面（如 VitePress .vp-doc a）的链接样式不得改写按钮配色 */
+.vt-btn[data-variant] {
+  color: var(--vt-btn-fg);
+  text-decoration: none;
+}
+
+/* ---------- 图标按钮 ---------- */
+.vt-btn[data-icon] {
+  --vt-btn-height: var(--vt-btn-icon-box);
+  --vt-btn-icon-size: var(--vt-btn-icon-only-size);
+  width: var(--vt-btn-height);
+  min-width: 0;
+  padding-inline: 0;
+  border-radius: var(--vt-radius-full);
+}
+
+/* Vuetify + 默认主题覆写：rounded 布尔 true → 36px；图标按钮 rounded → 6px */
+.vt-btn[data-rounded='true'] {
+  --vt-btn-radius: 36px;
+}
+
+.vt-btn[data-icon][data-rounded='true'] {
+  --vt-btn-radius: var(--vt-radius-md);
+}
+
+.vt-btn[data-icon] .vt-btn__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- block ---------- */
+.vt-btn[data-block] {
+  display: flex;
+  width: 100%;
+  min-width: 100%;
+  flex: 1 0 auto;
+}
+
+/* ---------- 内部结构 ---------- */
+.vt-btn__content,
+.vt-btn__prepend,
+.vt-btn__append {
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.vt-btn__content {
+  grid-area: content;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.vt-btn__prepend {
+  grid-area: prepend;
+  margin-inline: var(--vt-btn-margin-start) var(--vt-btn-margin-end);
+}
+
+.vt-btn__append {
+  grid-area: append;
+  margin-inline: var(--vt-btn-margin-end) var(--vt-btn-margin-start);
+}
+
+/* 图标尺寸：Vuetify `--v-btn-size` 的等价物。
+ * 选择器要压过 icon.css 的 `.vt-icon[data-size='…']`（同特异度且后加载），
+ * 因此统一提升到 3 个类/属性；只设 font-size，宽高继续走 icon.css 的 1em，
+ * 显式 size 的插槽图标（内联 font-size）仍以自身为准。 */
+.vt-btn .vt-btn__icon,
+.vt-btn .vt-btn__content .vt-icon,
+.vt-btn .vt-btn__prepend .vt-icon,
+.vt-btn .vt-btn__append .vt-icon {
+  flex-shrink: 0;
+  font-size: var(--vt-btn-icon-size);
+}
+
+.vt-btn[data-size='default']:not([data-icon]) .vt-btn__content .vt-icon[data-start],
+.vt-btn[data-size='default']:not([data-icon]) .vt-btn__prepend .vt-icon[data-start] {
+  margin-inline: -2px 6px;
+}
+
+.vt-btn[data-size='default']:not([data-icon]) .vt-btn__content .vt-icon[data-end],
+.vt-btn[data-size='default']:not([data-icon]) .vt-btn__append .vt-icon[data-end] {
+  margin-inline: 6px -2px;
+}
+
+/* ---------- 禁用 ---------- */
+.vt-btn[data-disabled] {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 加载中也会输出 data-disabled（ButtonRoot 语义），但不能套用禁用外观，否则转圈会一起变灰 */
+.vt-btn[data-disabled]:not([data-loading]) {
+  opacity: 0.65;
+}
+
+.vt-btn[data-variant='elevated'][data-disabled]:not([data-loading]),
+.vt-btn[data-variant='flat'][data-disabled]:not([data-loading]) {
+  opacity: 1;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 26%, transparent);
+  background-color: var(--vt-color-surface);
+  box-shadow: none;
+}
+
+/* Vuetify：带语义色的禁用实心按钮保留色底（叠白色 46.15% 遮罩）与白色文字 */
+.vt-btn[data-variant='elevated'][data-disabled][data-color]:not([data-color='default']):not(
+    [data-loading]
+  ),
+.vt-btn[data-variant='flat'][data-disabled][data-color]:not([data-color='default']):not(
+    [data-loading]
+  ) {
+  color: var(--vt-btn-on-color);
+  background-color: color-mix(in srgb, var(--vt-btn-color) 55%, var(--vt-btn-on-color));
+}
+
+/* ---------- 加载 ---------- */
+.vt-btn[data-loading] {
+  cursor: progress;
+}
+
+.vt-btn[data-loading] .vt-btn__content,
+.vt-btn[data-loading] .vt-btn__prepend,
+.vt-btn[data-loading] .vt-btn__append {
+  opacity: 0;
+}
+
+.vt-btn__loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vt-btn__spinner {
+  box-sizing: border-box;
+  width: 1.5em;
+  height: 1.5em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: vt-btn-spin 0.7s linear infinite;
+}
+
+@keyframes vt-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-btn {
+    transition: none;
+  }
+
+  .vt-btn:active:not([data-disabled]) {
+    transform: none;
+  }
+
+  .vt-btn__spinner {
+    animation-duration: 1.8s;
+  }
+}

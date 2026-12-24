@@ -1,0 +1,886 @@
+/* ============================================================
+ * Grid 栅格与布局 —— 默认皮肤样式
+ * 规则：不写具体色值；间距 / 容器宽度取自 --vt-* 栅格令牌。
+ * 布局语义来自无头组件输出的 data-vt-part 与 data-* 属性：
+ *   断点：sm 600 / md 960 / lg 1280 / xl 1920（与 Vuetify 默认阈值一致）
+ *   12 列：data-cols / data-sm / data-md / data-lg / data-xl
+ *   偏移：data-offset*；排序：data-order*；自身对齐：data-align-self
+ * ============================================================ */
+
+/* ========== 容器 ========== */
+.vt-container {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--vt-container-padding-x);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 960px) {
+  .vt-container {
+    max-width: var(--vt-container-max-width-md);
+  }
+}
+
+@media (min-width: 1280px) {
+  .vt-container {
+    max-width: var(--vt-container-max-width-lg);
+  }
+}
+
+@media (min-width: 1920px) {
+  .vt-container {
+    max-width: var(--vt-container-max-width-xl);
+  }
+}
+
+@media (min-width: 2560px) {
+  .vt-container {
+    max-width: var(--vt-container-max-width-xxl);
+  }
+}
+
+.vt-container[data-fluid] {
+  max-width: 100%;
+}
+
+/* ========== 行 ========== */
+.vt-row {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  margin: calc(var(--vt-grid-gutter) / -2);
+}
+
+.vt-row + .vt-row {
+  margin-top: calc(var(--vt-grid-gutter) / 2);
+}
+
+.vt-row + .vt-row[data-dense]:not([data-no-gutters]) {
+  margin-top: calc(var(--vt-grid-gutter-dense) / 2);
+}
+
+.vt-row[data-dense] {
+  margin: calc(var(--vt-grid-gutter-dense) / -2);
+}
+
+.vt-row[data-dense] > .vt-col {
+  padding: calc(var(--vt-grid-gutter-dense) / 2);
+}
+
+/* no-gutters 放在 dense 之后，同时设置时取消所有间距 */
+.vt-row[data-no-gutters] {
+  margin: 0;
+}
+
+.vt-row[data-no-gutters] > .vt-col {
+  padding: 0;
+}
+
+.vt-row[data-justify='start'] {
+  justify-content: flex-start;
+}
+.vt-row[data-justify='end'] {
+  justify-content: flex-end;
+}
+.vt-row[data-justify='center'] {
+  justify-content: center;
+}
+.vt-row[data-justify='space-between'] {
+  justify-content: space-between;
+}
+.vt-row[data-justify='space-around'] {
+  justify-content: space-around;
+}
+.vt-row[data-justify='space-evenly'] {
+  justify-content: space-evenly;
+}
+.vt-row[data-align='start'] {
+  align-items: flex-start;
+}
+.vt-row[data-align='end'] {
+  align-items: flex-end;
+}
+.vt-row[data-align='center'] {
+  align-items: center;
+}
+.vt-row[data-align='baseline'] {
+  align-items: baseline;
+}
+.vt-row[data-align='stretch'] {
+  align-items: stretch;
+}
+.vt-row[data-align-content='start'] {
+  align-content: flex-start;
+}
+.vt-row[data-align-content='end'] {
+  align-content: flex-end;
+}
+.vt-row[data-align-content='center'] {
+  align-content: center;
+}
+.vt-row[data-align-content='space-between'] {
+  align-content: space-between;
+}
+.vt-row[data-align-content='space-around'] {
+  align-content: space-around;
+}
+.vt-row[data-align-content='space-evenly'] {
+  align-content: space-evenly;
+}
+.vt-row[data-align-content='stretch'] {
+  align-content: stretch;
+}
+
+/* ========== 列 ========== */
+.vt-col {
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--vt-grid-gutter) / 2);
+  flex-basis: 0;
+  flex-grow: 1;
+  max-width: 100%;
+}
+
+.vt-col[data-cols='true'] {
+  flex-basis: 0;
+  flex-grow: 1;
+  max-width: 100%;
+}
+.vt-col[data-cols='auto'] {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+}
+.vt-col[data-cols='1'] {
+  flex: 0 0 8.3333333333%;
+  max-width: 8.3333333333%;
+}
+.vt-col[data-cols='2'] {
+  flex: 0 0 16.6666666667%;
+  max-width: 16.6666666667%;
+}
+.vt-col[data-cols='3'] {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+.vt-col[data-cols='4'] {
+  flex: 0 0 33.3333333333%;
+  max-width: 33.3333333333%;
+}
+.vt-col[data-cols='5'] {
+  flex: 0 0 41.6666666667%;
+  max-width: 41.6666666667%;
+}
+.vt-col[data-cols='6'] {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+.vt-col[data-cols='7'] {
+  flex: 0 0 58.3333333333%;
+  max-width: 58.3333333333%;
+}
+.vt-col[data-cols='8'] {
+  flex: 0 0 66.6666666667%;
+  max-width: 66.6666666667%;
+}
+.vt-col[data-cols='9'] {
+  flex: 0 0 75%;
+  max-width: 75%;
+}
+.vt-col[data-cols='10'] {
+  flex: 0 0 83.3333333333%;
+  max-width: 83.3333333333%;
+}
+.vt-col[data-cols='11'] {
+  flex: 0 0 91.6666666667%;
+  max-width: 91.6666666667%;
+}
+.vt-col[data-cols='12'] {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+/* 基础偏移：0–11（margin-inline-start 适配 RTL） */
+.vt-col[data-offset='0'] {
+  margin-inline-start: 0;
+}
+.vt-col[data-offset='1'] {
+  margin-inline-start: 8.3333333333%;
+}
+.vt-col[data-offset='2'] {
+  margin-inline-start: 16.6666666667%;
+}
+.vt-col[data-offset='3'] {
+  margin-inline-start: 25%;
+}
+.vt-col[data-offset='4'] {
+  margin-inline-start: 33.3333333333%;
+}
+.vt-col[data-offset='5'] {
+  margin-inline-start: 41.6666666667%;
+}
+.vt-col[data-offset='6'] {
+  margin-inline-start: 50%;
+}
+.vt-col[data-offset='7'] {
+  margin-inline-start: 58.3333333333%;
+}
+.vt-col[data-offset='8'] {
+  margin-inline-start: 66.6666666667%;
+}
+.vt-col[data-offset='9'] {
+  margin-inline-start: 75%;
+}
+.vt-col[data-offset='10'] {
+  margin-inline-start: 83.3333333333%;
+}
+.vt-col[data-offset='11'] {
+  margin-inline-start: 91.6666666667%;
+}
+
+/* 基础排序：first / 0–12 / last */
+.vt-col[data-order='first'] {
+  order: -1;
+}
+.vt-col[data-order='0'] {
+  order: 0;
+}
+.vt-col[data-order='1'] {
+  order: 1;
+}
+.vt-col[data-order='2'] {
+  order: 2;
+}
+.vt-col[data-order='3'] {
+  order: 3;
+}
+.vt-col[data-order='4'] {
+  order: 4;
+}
+.vt-col[data-order='5'] {
+  order: 5;
+}
+.vt-col[data-order='6'] {
+  order: 6;
+}
+.vt-col[data-order='7'] {
+  order: 7;
+}
+.vt-col[data-order='8'] {
+  order: 8;
+}
+.vt-col[data-order='9'] {
+  order: 9;
+}
+.vt-col[data-order='10'] {
+  order: 10;
+}
+.vt-col[data-order='11'] {
+  order: 11;
+}
+.vt-col[data-order='12'] {
+  order: 12;
+}
+.vt-col[data-order='last'] {
+  order: 13;
+}
+
+/* 交叉轴自身对齐 */
+.vt-col[data-align-self='auto'] {
+  align-self: auto;
+}
+.vt-col[data-align-self='start'] {
+  align-self: flex-start;
+}
+.vt-col[data-align-self='end'] {
+  align-self: flex-end;
+}
+.vt-col[data-align-self='center'] {
+  align-self: center;
+}
+.vt-col[data-align-self='baseline'] {
+  align-self: baseline;
+}
+.vt-col[data-align-self='stretch'] {
+  align-self: stretch;
+}
+
+/* ========== 断点：移动优先，后写的更大断点覆盖先前规则 ========== */
+@media (min-width: 600px) {
+  /* sm：≥600px 生效 */
+  .vt-col[data-sm='true'] {
+    flex-basis: 0;
+    flex-grow: 1;
+    max-width: 100%;
+  }
+  .vt-col[data-sm='auto'] {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+  .vt-col[data-sm='1'] {
+    flex: 0 0 8.3333333333%;
+    max-width: 8.3333333333%;
+  }
+  .vt-col[data-sm='2'] {
+    flex: 0 0 16.6666666667%;
+    max-width: 16.6666666667%;
+  }
+  .vt-col[data-sm='3'] {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+  .vt-col[data-sm='4'] {
+    flex: 0 0 33.3333333333%;
+    max-width: 33.3333333333%;
+  }
+  .vt-col[data-sm='5'] {
+    flex: 0 0 41.6666666667%;
+    max-width: 41.6666666667%;
+  }
+  .vt-col[data-sm='6'] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .vt-col[data-sm='7'] {
+    flex: 0 0 58.3333333333%;
+    max-width: 58.3333333333%;
+  }
+  .vt-col[data-sm='8'] {
+    flex: 0 0 66.6666666667%;
+    max-width: 66.6666666667%;
+  }
+  .vt-col[data-sm='9'] {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+  .vt-col[data-sm='10'] {
+    flex: 0 0 83.3333333333%;
+    max-width: 83.3333333333%;
+  }
+  .vt-col[data-sm='11'] {
+    flex: 0 0 91.6666666667%;
+    max-width: 91.6666666667%;
+  }
+  .vt-col[data-sm='12'] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .vt-col[data-offset-sm='0'] {
+    margin-inline-start: 0;
+  }
+  .vt-col[data-offset-sm='1'] {
+    margin-inline-start: 8.3333333333%;
+  }
+  .vt-col[data-offset-sm='2'] {
+    margin-inline-start: 16.6666666667%;
+  }
+  .vt-col[data-offset-sm='3'] {
+    margin-inline-start: 25%;
+  }
+  .vt-col[data-offset-sm='4'] {
+    margin-inline-start: 33.3333333333%;
+  }
+  .vt-col[data-offset-sm='5'] {
+    margin-inline-start: 41.6666666667%;
+  }
+  .vt-col[data-offset-sm='6'] {
+    margin-inline-start: 50%;
+  }
+  .vt-col[data-offset-sm='7'] {
+    margin-inline-start: 58.3333333333%;
+  }
+  .vt-col[data-offset-sm='8'] {
+    margin-inline-start: 66.6666666667%;
+  }
+  .vt-col[data-offset-sm='9'] {
+    margin-inline-start: 75%;
+  }
+  .vt-col[data-offset-sm='10'] {
+    margin-inline-start: 83.3333333333%;
+  }
+  .vt-col[data-offset-sm='11'] {
+    margin-inline-start: 91.6666666667%;
+  }
+  .vt-col[data-order-sm='first'] {
+    order: -1;
+  }
+  .vt-col[data-order-sm='0'] {
+    order: 0;
+  }
+  .vt-col[data-order-sm='1'] {
+    order: 1;
+  }
+  .vt-col[data-order-sm='2'] {
+    order: 2;
+  }
+  .vt-col[data-order-sm='3'] {
+    order: 3;
+  }
+  .vt-col[data-order-sm='4'] {
+    order: 4;
+  }
+  .vt-col[data-order-sm='5'] {
+    order: 5;
+  }
+  .vt-col[data-order-sm='6'] {
+    order: 6;
+  }
+  .vt-col[data-order-sm='7'] {
+    order: 7;
+  }
+  .vt-col[data-order-sm='8'] {
+    order: 8;
+  }
+  .vt-col[data-order-sm='9'] {
+    order: 9;
+  }
+  .vt-col[data-order-sm='10'] {
+    order: 10;
+  }
+  .vt-col[data-order-sm='11'] {
+    order: 11;
+  }
+  .vt-col[data-order-sm='12'] {
+    order: 12;
+  }
+  .vt-col[data-order-sm='last'] {
+    order: 13;
+  }
+}
+
+@media (min-width: 960px) {
+  /* md：≥960px 生效 */
+  .vt-col[data-md='true'] {
+    flex-basis: 0;
+    flex-grow: 1;
+    max-width: 100%;
+  }
+  .vt-col[data-md='auto'] {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+  .vt-col[data-md='1'] {
+    flex: 0 0 8.3333333333%;
+    max-width: 8.3333333333%;
+  }
+  .vt-col[data-md='2'] {
+    flex: 0 0 16.6666666667%;
+    max-width: 16.6666666667%;
+  }
+  .vt-col[data-md='3'] {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+  .vt-col[data-md='4'] {
+    flex: 0 0 33.3333333333%;
+    max-width: 33.3333333333%;
+  }
+  .vt-col[data-md='5'] {
+    flex: 0 0 41.6666666667%;
+    max-width: 41.6666666667%;
+  }
+  .vt-col[data-md='6'] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .vt-col[data-md='7'] {
+    flex: 0 0 58.3333333333%;
+    max-width: 58.3333333333%;
+  }
+  .vt-col[data-md='8'] {
+    flex: 0 0 66.6666666667%;
+    max-width: 66.6666666667%;
+  }
+  .vt-col[data-md='9'] {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+  .vt-col[data-md='10'] {
+    flex: 0 0 83.3333333333%;
+    max-width: 83.3333333333%;
+  }
+  .vt-col[data-md='11'] {
+    flex: 0 0 91.6666666667%;
+    max-width: 91.6666666667%;
+  }
+  .vt-col[data-md='12'] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .vt-col[data-offset-md='0'] {
+    margin-inline-start: 0;
+  }
+  .vt-col[data-offset-md='1'] {
+    margin-inline-start: 8.3333333333%;
+  }
+  .vt-col[data-offset-md='2'] {
+    margin-inline-start: 16.6666666667%;
+  }
+  .vt-col[data-offset-md='3'] {
+    margin-inline-start: 25%;
+  }
+  .vt-col[data-offset-md='4'] {
+    margin-inline-start: 33.3333333333%;
+  }
+  .vt-col[data-offset-md='5'] {
+    margin-inline-start: 41.6666666667%;
+  }
+  .vt-col[data-offset-md='6'] {
+    margin-inline-start: 50%;
+  }
+  .vt-col[data-offset-md='7'] {
+    margin-inline-start: 58.3333333333%;
+  }
+  .vt-col[data-offset-md='8'] {
+    margin-inline-start: 66.6666666667%;
+  }
+  .vt-col[data-offset-md='9'] {
+    margin-inline-start: 75%;
+  }
+  .vt-col[data-offset-md='10'] {
+    margin-inline-start: 83.3333333333%;
+  }
+  .vt-col[data-offset-md='11'] {
+    margin-inline-start: 91.6666666667%;
+  }
+  .vt-col[data-order-md='first'] {
+    order: -1;
+  }
+  .vt-col[data-order-md='0'] {
+    order: 0;
+  }
+  .vt-col[data-order-md='1'] {
+    order: 1;
+  }
+  .vt-col[data-order-md='2'] {
+    order: 2;
+  }
+  .vt-col[data-order-md='3'] {
+    order: 3;
+  }
+  .vt-col[data-order-md='4'] {
+    order: 4;
+  }
+  .vt-col[data-order-md='5'] {
+    order: 5;
+  }
+  .vt-col[data-order-md='6'] {
+    order: 6;
+  }
+  .vt-col[data-order-md='7'] {
+    order: 7;
+  }
+  .vt-col[data-order-md='8'] {
+    order: 8;
+  }
+  .vt-col[data-order-md='9'] {
+    order: 9;
+  }
+  .vt-col[data-order-md='10'] {
+    order: 10;
+  }
+  .vt-col[data-order-md='11'] {
+    order: 11;
+  }
+  .vt-col[data-order-md='12'] {
+    order: 12;
+  }
+  .vt-col[data-order-md='last'] {
+    order: 13;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* lg：≥1280px 生效 */
+  .vt-col[data-lg='true'] {
+    flex-basis: 0;
+    flex-grow: 1;
+    max-width: 100%;
+  }
+  .vt-col[data-lg='auto'] {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+  .vt-col[data-lg='1'] {
+    flex: 0 0 8.3333333333%;
+    max-width: 8.3333333333%;
+  }
+  .vt-col[data-lg='2'] {
+    flex: 0 0 16.6666666667%;
+    max-width: 16.6666666667%;
+  }
+  .vt-col[data-lg='3'] {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+  .vt-col[data-lg='4'] {
+    flex: 0 0 33.3333333333%;
+    max-width: 33.3333333333%;
+  }
+  .vt-col[data-lg='5'] {
+    flex: 0 0 41.6666666667%;
+    max-width: 41.6666666667%;
+  }
+  .vt-col[data-lg='6'] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .vt-col[data-lg='7'] {
+    flex: 0 0 58.3333333333%;
+    max-width: 58.3333333333%;
+  }
+  .vt-col[data-lg='8'] {
+    flex: 0 0 66.6666666667%;
+    max-width: 66.6666666667%;
+  }
+  .vt-col[data-lg='9'] {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+  .vt-col[data-lg='10'] {
+    flex: 0 0 83.3333333333%;
+    max-width: 83.3333333333%;
+  }
+  .vt-col[data-lg='11'] {
+    flex: 0 0 91.6666666667%;
+    max-width: 91.6666666667%;
+  }
+  .vt-col[data-lg='12'] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .vt-col[data-offset-lg='0'] {
+    margin-inline-start: 0;
+  }
+  .vt-col[data-offset-lg='1'] {
+    margin-inline-start: 8.3333333333%;
+  }
+  .vt-col[data-offset-lg='2'] {
+    margin-inline-start: 16.6666666667%;
+  }
+  .vt-col[data-offset-lg='3'] {
+    margin-inline-start: 25%;
+  }
+  .vt-col[data-offset-lg='4'] {
+    margin-inline-start: 33.3333333333%;
+  }
+  .vt-col[data-offset-lg='5'] {
+    margin-inline-start: 41.6666666667%;
+  }
+  .vt-col[data-offset-lg='6'] {
+    margin-inline-start: 50%;
+  }
+  .vt-col[data-offset-lg='7'] {
+    margin-inline-start: 58.3333333333%;
+  }
+  .vt-col[data-offset-lg='8'] {
+    margin-inline-start: 66.6666666667%;
+  }
+  .vt-col[data-offset-lg='9'] {
+    margin-inline-start: 75%;
+  }
+  .vt-col[data-offset-lg='10'] {
+    margin-inline-start: 83.3333333333%;
+  }
+  .vt-col[data-offset-lg='11'] {
+    margin-inline-start: 91.6666666667%;
+  }
+  .vt-col[data-order-lg='first'] {
+    order: -1;
+  }
+  .vt-col[data-order-lg='0'] {
+    order: 0;
+  }
+  .vt-col[data-order-lg='1'] {
+    order: 1;
+  }
+  .vt-col[data-order-lg='2'] {
+    order: 2;
+  }
+  .vt-col[data-order-lg='3'] {
+    order: 3;
+  }
+  .vt-col[data-order-lg='4'] {
+    order: 4;
+  }
+  .vt-col[data-order-lg='5'] {
+    order: 5;
+  }
+  .vt-col[data-order-lg='6'] {
+    order: 6;
+  }
+  .vt-col[data-order-lg='7'] {
+    order: 7;
+  }
+  .vt-col[data-order-lg='8'] {
+    order: 8;
+  }
+  .vt-col[data-order-lg='9'] {
+    order: 9;
+  }
+  .vt-col[data-order-lg='10'] {
+    order: 10;
+  }
+  .vt-col[data-order-lg='11'] {
+    order: 11;
+  }
+  .vt-col[data-order-lg='12'] {
+    order: 12;
+  }
+  .vt-col[data-order-lg='last'] {
+    order: 13;
+  }
+}
+
+@media (min-width: 1920px) {
+  /* xl：≥1920px 生效 */
+  .vt-col[data-xl='true'] {
+    flex-basis: 0;
+    flex-grow: 1;
+    max-width: 100%;
+  }
+  .vt-col[data-xl='auto'] {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+  .vt-col[data-xl='1'] {
+    flex: 0 0 8.3333333333%;
+    max-width: 8.3333333333%;
+  }
+  .vt-col[data-xl='2'] {
+    flex: 0 0 16.6666666667%;
+    max-width: 16.6666666667%;
+  }
+  .vt-col[data-xl='3'] {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+  .vt-col[data-xl='4'] {
+    flex: 0 0 33.3333333333%;
+    max-width: 33.3333333333%;
+  }
+  .vt-col[data-xl='5'] {
+    flex: 0 0 41.6666666667%;
+    max-width: 41.6666666667%;
+  }
+  .vt-col[data-xl='6'] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .vt-col[data-xl='7'] {
+    flex: 0 0 58.3333333333%;
+    max-width: 58.3333333333%;
+  }
+  .vt-col[data-xl='8'] {
+    flex: 0 0 66.6666666667%;
+    max-width: 66.6666666667%;
+  }
+  .vt-col[data-xl='9'] {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+  .vt-col[data-xl='10'] {
+    flex: 0 0 83.3333333333%;
+    max-width: 83.3333333333%;
+  }
+  .vt-col[data-xl='11'] {
+    flex: 0 0 91.6666666667%;
+    max-width: 91.6666666667%;
+  }
+  .vt-col[data-xl='12'] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .vt-col[data-offset-xl='0'] {
+    margin-inline-start: 0;
+  }
+  .vt-col[data-offset-xl='1'] {
+    margin-inline-start: 8.3333333333%;
+  }
+  .vt-col[data-offset-xl='2'] {
+    margin-inline-start: 16.6666666667%;
+  }
+  .vt-col[data-offset-xl='3'] {
+    margin-inline-start: 25%;
+  }
+  .vt-col[data-offset-xl='4'] {
+    margin-inline-start: 33.3333333333%;
+  }
+  .vt-col[data-offset-xl='5'] {
+    margin-inline-start: 41.6666666667%;
+  }
+  .vt-col[data-offset-xl='6'] {
+    margin-inline-start: 50%;
+  }
+  .vt-col[data-offset-xl='7'] {
+    margin-inline-start: 58.3333333333%;
+  }
+  .vt-col[data-offset-xl='8'] {
+    margin-inline-start: 66.6666666667%;
+  }
+  .vt-col[data-offset-xl='9'] {
+    margin-inline-start: 75%;
+  }
+  .vt-col[data-offset-xl='10'] {
+    margin-inline-start: 83.3333333333%;
+  }
+  .vt-col[data-offset-xl='11'] {
+    margin-inline-start: 91.6666666667%;
+  }
+  .vt-col[data-order-xl='first'] {
+    order: -1;
+  }
+  .vt-col[data-order-xl='0'] {
+    order: 0;
+  }
+  .vt-col[data-order-xl='1'] {
+    order: 1;
+  }
+  .vt-col[data-order-xl='2'] {
+    order: 2;
+  }
+  .vt-col[data-order-xl='3'] {
+    order: 3;
+  }
+  .vt-col[data-order-xl='4'] {
+    order: 4;
+  }
+  .vt-col[data-order-xl='5'] {
+    order: 5;
+  }
+  .vt-col[data-order-xl='6'] {
+    order: 6;
+  }
+  .vt-col[data-order-xl='7'] {
+    order: 7;
+  }
+  .vt-col[data-order-xl='8'] {
+    order: 8;
+  }
+  .vt-col[data-order-xl='9'] {
+    order: 9;
+  }
+  .vt-col[data-order-xl='10'] {
+    order: 10;
+  }
+  .vt-col[data-order-xl='11'] {
+    order: 11;
+  }
+  .vt-col[data-order-xl='12'] {
+    order: 12;
+  }
+  .vt-col[data-order-xl='last'] {
+    order: 13;
+  }
+}
+
+/* ========== 弹性占位 ========== */
+.vt-spacer {
+  flex-grow: 1;
+}

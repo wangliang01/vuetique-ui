@@ -1,0 +1,480 @@
+/* ============================================================
+ * Select —— 默认皮肤样式
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态样式只认内核输出的 data-state / data-highlighted / data-disabled /
+ * data-placeholder / data-size / data-side / data-align。
+ * ============================================================ */
+
+/* ---------- 触发器 ---------- */
+.vt-select-trigger {
+  --vt-select-height: var(--vt-control-height-md);
+  --vt-select-padding-x: 12px;
+  --vt-select-font-size: var(--vt-font-size-md);
+  --vt-select-line-height: var(--vt-line-height-tight);
+  --vt-select-radius: var(--vt-radius-md);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: var(--vt-select-height);
+  padding: 0 calc(var(--vt-select-padding-x) - 1px);
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-select-font-size);
+  line-height: var(--vt-select-line-height);
+  text-align: left;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  background-color: var(--vt-color-surface);
+  border: 1px solid color-mix(in srgb, var(--vt-color-on-surface) 15.4%, transparent);
+  border-radius: var(--vt-select-radius);
+  letter-spacing: 0.009375em;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  transition:
+    border-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    box-shadow var(--vt-duration-fast) var(--vt-ease-in-out),
+    background-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    opacity var(--vt-duration-fast);
+}
+
+/* Vuetify 全局 reset 的 button/[role="button"] { color: inherit }（0,1,0）同权重且后加载，会盖掉触发器文字色 */
+button.vt-select-trigger {
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+}
+
+.vt-select[data-variant='outlined'] .vt-select-trigger {
+  background-color: transparent;
+}
+
+.vt-select-trigger[data-size='sm'] {
+  --vt-select-height: var(--vt-control-height-sm);
+  --vt-select-padding-x: 8px;
+  --vt-select-font-size: var(--vt-font-size-xs);
+  --vt-select-radius: var(--vt-radius-sm);
+}
+
+.vt-select-trigger[data-size='lg'] {
+  --vt-select-height: var(--vt-control-height-lg);
+  --vt-select-padding-x: 14px;
+  --vt-select-font-size: var(--vt-font-size-lg);
+}
+
+.vt-select-trigger:hover:not([data-disabled]) {
+  border-color: color-mix(in srgb, var(--vt-color-on-surface) 42%, transparent);
+}
+
+.vt-select-trigger[data-invalid] {
+  border-color: var(--vt-color-danger);
+}
+
+.vt-select-trigger:focus-visible,
+.vt-select-trigger[data-state='open'] {
+  outline: none;
+  border-color: var(--vt-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vt-color-focus-ring) 22%, transparent);
+}
+
+.vt-select-trigger[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.vt-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vt-select__selection {
+  opacity: 0.9;
+}
+
+.vt-select-trigger[data-placeholder] .vt-select-value {
+  color: color-mix(in srgb, var(--vt-color-on-surface) 40%, transparent);
+}
+
+.vt-select-chevron {
+  flex-shrink: 0;
+  color: var(--vt-color-text-muted);
+  transition: transform var(--vt-duration-normal) var(--vt-ease-out);
+}
+
+.vt-select-trigger[data-state='open'] .vt-select-chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- 浮层 ---------- */
+.vt-select-content {
+  box-sizing: border-box;
+  min-width: 160px;
+  max-height: 320px;
+  padding: 4px;
+  overflow-y: auto;
+  font-family: var(--vt-font-family);
+  color: var(--vt-color-text);
+  background-color: var(--vt-color-surface-raised);
+  border: 1px solid var(--vt-color-border);
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(--vt-shadow-popover);
+  outline: none;
+  z-index: 1000;
+  /* 只动 opacity + translate（独立的 CSS 属性）：不碰 Floating UI 写在内联 style 上的 transform 定位 */
+  animation: vt-select-content-in var(--vt-duration-normal) var(--vt-ease-out);
+  transform-origin: top center;
+}
+
+.vt-select-content[data-side='top'] {
+  transform-origin: bottom center;
+  animation-name: vt-select-content-in-top;
+}
+
+@keyframes vt-select-content-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes vt-select-content-in-top {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- 选项 ---------- */
+.vt-select-item {
+  --vt-select-item-height: 32px;
+  --vt-select-item-padding-x: 10px;
+  --vt-select-font-size: var(--vt-font-size-md);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: var(--vt-select-item-height);
+  padding: 0 var(--vt-select-item-padding-x);
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-select-font-size);
+  line-height: var(--vt-line-height-tight);
+  color: var(--vt-color-text);
+  border-radius: var(--vt-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  scroll-margin: 4px;
+  transition:
+    background-color var(--vt-duration-fast) var(--vt-ease-in-out),
+    color var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+.vt-select-item[data-size='sm'] {
+  --vt-select-item-height: 28px;
+  --vt-select-item-padding-x: 8px;
+  --vt-select-font-size: var(--vt-font-size-xs);
+}
+
+.vt-select-item[data-size='lg'] {
+  --vt-select-item-height: 40px;
+  --vt-select-item-padding-x: 12px;
+  --vt-select-font-size: var(--vt-font-size-lg);
+}
+
+.vt-select-item[data-highlighted]:not([data-disabled]) {
+  background-color: var(--vt-color-highlight);
+}
+
+.vt-select-item[data-state='checked'] {
+  color: var(--vt-color-primary);
+  font-weight: var(--vt-font-weight-medium);
+}
+
+.vt-select-item[data-disabled] {
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.vt-select-item-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--vt-color-primary);
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity var(--vt-duration-fast) var(--vt-ease-in-out),
+    transform var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-select-item[data-state='checked'] .vt-select-item-indicator {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- VtSelect 便利层 ---------- */
+.vt-select {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 触发器撑满便利层：宽度由根节点（含内联 max/min-inline-size）决定，与 Vuetify 一致 */
+.vt-select__control > .vt-select-trigger {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.vt-select__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vt-select__control[data-clearable] .vt-select-trigger {
+  padding-right: 42px;
+}
+
+.vt-select__selection {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.vt-select__selection .vt-chip {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.vt-select__clear {
+  position: absolute;
+  right: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--vt-color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--vt-radius-sm);
+  cursor: pointer;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.vt-select__clear:hover,
+.vt-select__clear:focus-visible {
+  color: var(--vt-color-text);
+  background: var(--vt-color-highlight);
+}
+
+.vt-select__clear:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 1px;
+}
+
+/* ---------- Vuetify 风格外壳：label / messages / no-data ---------- */
+.vt-select__label {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 12px;
+  padding-inline: 4px;
+  font-size: var(--vt-font-size-xs);
+  line-height: 1;
+  color: var(--vt-color-text-muted);
+  background-color: var(--vt-color-surface);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.vt-select__label .vt-select__required {
+  margin-inline-start: 2px;
+  color: var(--vt-color-danger);
+}
+
+.vt-select-trigger:has(.vt-select__label) {
+  padding-top: 6px;
+}
+
+.vt-select[data-density='comfortable'] .vt-select-trigger {
+  --vt-select-height: 38px;
+  --vt-select-padding-x: 16px;
+  --vt-select-line-height: 1.5rem;
+}
+
+.vt-select[data-density='compact'] .vt-select-trigger {
+  --vt-select-height: 30px;
+  --vt-select-padding-x: 12px;
+  --vt-select-line-height: 1.375rem;
+}
+.vt-select__prepend-inner,
+.vt-select__append-inner {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--vt-color-text-muted);
+}
+
+.vt-select__prepend-inner {
+  margin-inline-end: 8px;
+}
+
+.vt-select__append-inner {
+  margin-inline-start: 8px;
+}
+
+.vt-select__selection[data-chips] {
+  flex-wrap: wrap;
+  padding-block: 4px;
+}
+
+.vt-select__details {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 22px;
+  padding-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.0333333333em;
+  line-height: normal;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+}
+
+.vt-select__messages {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 14px;
+}
+
+.vt-select__messages > div {
+  font-size: 13px;
+  line-height: 13px;
+}
+
+.vt-select__messages[data-invalid] {
+  color: var(--vt-color-danger);
+}
+
+.vt-select__no-data {
+  padding: 8px 10px;
+  font-size: var(--vt-font-size-sm);
+  color: var(--vt-color-text-subtle);
+}
+
+.vt-select__prepend,
+.vt-select__append {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--vt-color-text-muted);
+}
+
+.vt-select__prepend {
+  margin-inline-end: 8px;
+}
+
+.vt-select__append {
+  margin-inline-start: 8px;
+}
+
+.vt-select__error {
+  margin: 4px 0 0;
+  color: var(--vt-color-danger);
+  font-size: var(--vt-font-size-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-select-content {
+    animation: none;
+  }
+  .vt-select-chevron,
+  .vt-select-item,
+  .vt-select-item-indicator,
+  .vt-select__clear {
+    transition: none;
+  }
+}
+
+/* ---------- 变体：underlined（Vuetify v-field--variant-underlined） ---------- */
+.vt-select[data-variant='underlined'] {
+  min-width: 0;
+}
+
+.vt-select[data-variant='underlined'] .vt-select-trigger {
+  --vt-select-height: 37.5px;
+  --vt-select-padding-x: 0px;
+  --vt-select-radius: 0px;
+
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 7px;
+  padding-bottom: 6.5px;
+  border-width: 0 0 1px;
+  border-color: color-mix(in srgb, var(--vt-color-on-surface) 15.4%, transparent);
+  background-color: transparent;
+}
+
+.vt-select[data-variant='underlined'] .vt-select-trigger:has(.vt-select__label) {
+  padding-top: 7px;
+}
+
+.vt-select[data-variant='underlined'] .vt-select-trigger:hover:not([data-disabled]) {
+  border-bottom-color: color-mix(in srgb, var(--vt-color-on-surface) 55%, transparent);
+}
+
+.vt-select[data-variant='underlined'] .vt-select-trigger:focus-visible,
+.vt-select[data-variant='underlined'] .vt-select-trigger[data-state='open'] {
+  border-bottom-color: var(--vt-color-primary);
+  box-shadow: none;
+}
+
+.vt-select[data-variant='underlined'] .vt-select-trigger[data-invalid] {
+  border-bottom-color: var(--vt-color-danger);
+}
+
+/* Vuetify v-field--variant-underlined 的标签浮动在控件上方 */
+.vt-select[data-variant='underlined'] .vt-select__label {
+  position: absolute;
+  top: -9px;
+  inset-inline-start: 0;
+  padding-inline: 0;
+  font-size: 0.75em;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+  background-color: transparent;
+  transform: none;
+}
+
+.vt-select[data-variant='underlined'] .vt-select-value {
+  font-size: var(--vt-font-size-md);
+  line-height: 24px;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+}
+
+.vt-select[data-variant='underlined'] .vt-select-chevron {
+  width: 16px;
+  height: 16px;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+}

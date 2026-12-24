@@ -1,0 +1,113 @@
+/* ============================================================
+ * Rating —— 默认皮肤样式
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 主题样式认 data-density（档位间距）；配色交给图标（VtIcon 的 color）；
+ * 状态样式只认内核输出的 data-state / data-disabled / data-readonly。
+ * ============================================================ */
+
+.vt-rating {
+  /* Vuetify 的 rating 没有档位间距（density 只改按钮高度），默认贴紧 */
+  --vt-rating-gap: 0px;
+  /* 管理后台模板 rating scss：default/compact/comfortable 的按钮宽高 */
+  --vt-rating-item-size: 26px;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* 与 Vuetify 根节点首个无内容 label 一致：提供无基线的零宽 flex 项，
+ * 让 inline-flex 的基线落在底边，避免字体回退时行盒高度偏移 */
+.vt-rating::before {
+  content: '';
+  display: block;
+  inline-size: 0;
+  align-self: stretch;
+}
+
+.vt-rating[data-density='comfortable'] {
+  --vt-rating-gap: 0px;
+  --vt-rating-item-size: 32px;
+}
+
+.vt-rating[data-density='compact'] {
+  --vt-rating-gap: 0px;
+  --vt-rating-item-size: 22px;
+}
+
+.vt-rating[data-size='small'] {
+  --vt-rating-item-size: 34px;
+}
+
+.vt-rating[data-size='large'] {
+  --vt-rating-item-size: 42px;
+}
+
+/* 只读：不可点击（键盘仍可聚焦查看） */
+.vt-rating[data-readonly] {
+  pointer-events: none;
+}
+
+.vt-rating[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+}
+
+.vt-rating [data-vt-part='rating-wrapper'] {
+  display: block;
+}
+
+.vt-rating [data-vt-part='rating-wrapper'] + [data-vt-part='rating-wrapper'] {
+  margin-inline-start: var(--vt-rating-gap);
+}
+
+.vt-rating [data-vt-part='rating-label'] {
+  color: var(--vt-color-text-muted);
+  font-size: var(--vt-font-size-sm);
+}
+
+.vt-rating [data-vt-part='rating-item'] {
+  position: relative;
+  display: block;
+}
+
+.vt-rating [data-vt-part='rating-button'] {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--vt-rating-item-size);
+  block-size: var(--vt-rating-item-size);
+  vertical-align: middle;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--vt-duration-fast) var(--vt-ease-in-out);
+}
+
+/* 半星档：左半档覆盖在整星之上并裁掉右半 */
+.vt-rating [data-vt-part='rating-button'][data-half] {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  z-index: 1;
+  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+}
+
+.vt-rating [data-vt-part='rating-button']:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* hover 预览：悬停时整颗星放大（左半档不缩放，避免和右半错位） */
+.vt-rating[data-hover]
+  [data-vt-part='rating-item']:hover
+  [data-vt-part='rating-button']:not([data-half]) {
+  transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-rating [data-vt-part='rating-button'] {
+    transition: none;
+  }
+}

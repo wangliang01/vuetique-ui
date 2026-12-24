@@ -1,0 +1,219 @@
+/* ============================================================
+ * Expansion panels —— 默认皮肤样式（VtExpansionPanels / VtExpansionPanel /
+ * VtExpansionPanelTitle / VtExpansionPanelText）
+ *
+ * 对齐 Vuetify 3.6.13 VExpansionPanel 系列与 Vuetique 默认主题 覆盖：
+ *   - 结构：.vt-expansion-panels 组容器 + .vt-expansion-panel 面板 + 标题按钮 + 内容区
+ *   - variant：default / accordion / popout（收起 -32px、展开 +16px）/
+ *              inset（展开 -32px）/ flat（无阴影）
+ *   - 默认主题：非 accordion 面板间 8px 间距、圆角 6px；标题 46px 高、padding 12px 20px
+ *     12px 24px、字重 500、图标 1.25rem；激活图标旋转 90deg（no-icon-rotate 关闭）；
+ *     内容 wrapper padding 0 20px 20px 24px；展开阴影 elevation 6、收起 elevation 2
+ *   - disabled：标题取 text-disabled 且不可点击；readonly：可聚焦但不切换
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；状态与变体只认 data-variant /
+ * data-state / data-disabled / data-readonly / data-disable-icon-rotate 钩子。
+ * ============================================================ */
+
+.vt-expansion-panels {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--vt-font-family);
+}
+
+.vt-expansion-panel {
+  position: relative;
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 70%, transparent);
+  background-color: var(--vt-color-surface);
+  border-radius: var(--vt-radius-md);
+  box-shadow: var(
+    --vt-expansion-panel-elevation,
+    var(--vt-expansion-panel-rest-elevation, var(--vt-elevation-2))
+  );
+  transition:
+    margin-block-start var(--vt-duration-slower) var(--vt-ease-in-out),
+    max-width var(--vt-duration-slower) var(--vt-ease-in-out),
+    border-radius var(--vt-duration-slower) var(--vt-ease-in-out),
+    box-shadow var(--vt-duration-normal) var(--vt-ease-in-out);
+}
+
+/* 非 accordion：面板间 8px 间距（默认主题默认） */
+.vt-expansion-panels:not([data-variant='accordion']) .vt-expansion-panel + .vt-expansion-panel {
+  margin-block-start: 8px;
+}
+
+/* 非 accordion 非 flat：激活面板使用 默认主题的 elevation 6 阴影 */
+.vt-expansion-panels:not([data-variant='accordion']):not([data-variant='flat'])
+  .vt-expansion-panel[data-state='open'] {
+  --vt-expansion-panel-rest-elevation: var(--vt-elevation-6);
+}
+
+/* ---------- variant: accordion（无间距、中间项直角、项间分隔线） ---------- */
+.vt-expansion-panels[data-variant='accordion'] .vt-expansion-panel {
+  border-radius: 0;
+}
+
+.vt-expansion-panels[data-variant='accordion'] .vt-expansion-panel:not(:first-child)::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  border-block-start: thin solid var(--vt-color-border);
+  content: '';
+  opacity: 1;
+  pointer-events: none;
+}
+
+.vt-expansion-panels[data-variant='accordion'] .vt-expansion-panel:first-child {
+  border-start-start-radius: var(--vt-radius-md);
+  border-start-end-radius: var(--vt-radius-md);
+}
+
+.vt-expansion-panels[data-variant='accordion'] .vt-expansion-panel:last-child {
+  border-end-start-radius: var(--vt-radius-md);
+  border-end-end-radius: var(--vt-radius-md);
+}
+
+/* ---------- variant: popout（收起收窄、展开外扩） ---------- */
+.vt-expansion-panels[data-variant='popout'] .vt-expansion-panel {
+  max-width: calc(100% - 32px);
+}
+
+.vt-expansion-panels[data-variant='popout'] .vt-expansion-panel[data-state='open'] {
+  max-width: calc(100% + 16px);
+}
+
+/* ---------- variant: inset（展开收窄） ---------- */
+.vt-expansion-panels[data-variant='inset'] .vt-expansion-panel {
+  max-width: 100%;
+}
+
+.vt-expansion-panels[data-variant='inset'] .vt-expansion-panel[data-state='open'] {
+  max-width: calc(100% - 32px);
+}
+
+/* ---------- variant: flat（无阴影） ---------- */
+.vt-expansion-panels[data-variant='flat'] .vt-expansion-panel {
+  --vt-expansion-panel-rest-elevation: var(--vt-elevation-0);
+}
+
+/* ---------- 标题按钮 ---------- */
+.vt-expansion-panel-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 12px 20px 12px 24px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--vt-font-weight-medium);
+  line-height: 1;
+  /* 默认主题：标题走 high-emphasis，而不是继承面板的 70% 正文色 */
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+  text-align: start;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+}
+
+.vt-expansion-panel-title:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.vt-expansion-panel-title:disabled {
+  cursor: not-allowed;
+}
+
+.vt-expansion-panel[data-disabled] .vt-expansion-panel-title {
+  color: var(--vt-color-text-disabled);
+}
+
+.vt-expansion-panel[data-readonly] .vt-expansion-panel-title {
+  cursor: default;
+}
+
+/* 标题 hover/active 叠层（Vuetify VExpansionPanelTitle overlay） */
+.vt-expansion-panel-title__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 默认主题：标题叠层在 hover / focus / 展开态都保持透明 */
+.vt-expansion-panel-title:hover .vt-expansion-panel-title__overlay,
+.vt-expansion-panel-title:focus .vt-expansion-panel-title__overlay,
+.vt-expansion-panel-title[data-state='open'] .vt-expansion-panel-title__overlay {
+  opacity: 0;
+}
+
+/* 标题图标：靠右、激活旋转 90deg、可禁用旋转 */
+.vt-expansion-panel-title__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-block: -4px;
+  margin-inline-start: auto;
+  transition: transform var(--vt-duration-normal) var(--vt-ease-in-out);
+}
+
+/* 默认主题：展开箭头图标 1.25rem */
+.vt-expansion-panel-title__icon .vt-icon {
+  font-size: 1.25rem;
+}
+
+.vt-expansion-panel-title[data-state='open']:not([data-disable-icon-rotate])
+  .vt-expansion-panel-title__icon {
+  transform: rotate(90deg);
+}
+
+[dir='rtl'] .vt-expansion-panel-title__icon {
+  transform: scaleX(-1);
+}
+
+[dir='rtl']
+  .vt-expansion-panel-title[data-state='open']:not([data-disable-icon-rotate])
+  .vt-expansion-panel-title__icon {
+  transform: scaleX(-1) rotate(90deg);
+}
+
+/* ---------- 展开内容区 ---------- */
+.vt-expansion-panel-text {
+  color: inherit;
+  background-color: var(--vt-color-surface);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.vt-expansion-panel-text__wrapper {
+  padding: 0 20px 20px 24px;
+  font-size: var(--vt-font-size-md);
+  line-height: 1.5;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-expansion-panel,
+  .vt-expansion-panel-title__icon {
+    transition: none;
+  }
+}

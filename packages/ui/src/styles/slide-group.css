@@ -1,0 +1,89 @@
+/* ============================================================
+ * SlideGroup —— 默认皮肤样式（Vuetify VSlideGroup.css）
+ *
+ * 规则：不写具体色值，只引用 --vt-* 语义令牌；
+ * 选择器只认 data-vt-part / data-direction / data-disabled 钩子。
+ * ============================================================ */
+
+.vt-slide-group {
+  display: flex;
+  overflow: hidden;
+}
+
+.vt-slide-group [data-vt-part='slide-group-prev'],
+.vt-slide-group [data-vt-part='slide-group-next'] {
+  display: flex;
+  flex: 0 1 52px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 52px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vt-slide-group [data-vt-part='slide-group-prev']:focus-visible,
+.vt-slide-group [data-vt-part='slide-group-next']:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.vt-slide-group [data-vt-part='slide-group-prev'][data-disabled],
+.vt-slide-group [data-vt-part='slide-group-next'][data-disabled] {
+  pointer-events: none;
+  opacity: var(--vt-disabled-opacity);
+}
+
+.vt-slide-group [data-vt-part='slide-group-container'] {
+  display: flex;
+  flex: 1 1 auto;
+  contain: content;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
+}
+
+.vt-slide-group [data-vt-part='slide-group-container']::-webkit-scrollbar {
+  display: none;
+}
+
+.vt-slide-group [data-vt-part='slide-group-content'] {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  white-space: nowrap;
+  transition: 0.2s all cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vt-slide-group [data-vt-part='slide-group-content'] > * {
+  white-space: initial;
+}
+
+.vt-slide-group[data-direction='vertical'] {
+  max-height: inherit;
+}
+
+.vt-slide-group[data-direction='vertical'],
+.vt-slide-group[data-direction='vertical'] [data-vt-part='slide-group-container'],
+.vt-slide-group[data-direction='vertical'] [data-vt-part='slide-group-content'] {
+  flex-direction: column;
+}
+
+.vt-slide-group[data-direction='vertical'] [data-vt-part='slide-group-container'] {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-slide-group [data-vt-part='slide-group-content'] {
+    transition: none;
+  }
+}

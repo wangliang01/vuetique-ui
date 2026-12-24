@@ -1,0 +1,30 @@
+{
+  "name": "@vuetique/core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Vuetique UI 内核：无头 primitives + 共享底座 + 配置 / 皮肤运行时（0 行视觉 CSS）",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@floating-ui/vue": "^2.0.2"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,134 @@
+/* ============================================================
+ * Badge —— 默认皮肤样式（VtBadge）
+ *
+ * 对齐 Vuetify 3.6.13 VBadge 与 Vuetique 默认主题 的覆盖
+ * （template/libs/vuetify/_variables.scss、components/_badge.scss、
+ * base/libs/vuetify/_overrides.scss）：
+ *   $badge-height: 1.5rem、$badge-min-width: 24px、$badge-font-size: 0.8125rem、
+ *   $badge-border-radius: 12px、$badge-dot-height / width: 8px（圆角 4.5px）、
+ *   $badge-border-color: surface、$badge-border-transform: scale(1.5)（非 dot 为 scale(1.05)）、
+ *   $badge-dot-border-width: 2px、徽标内图标字号 0.9375rem。
+ *
+ * 规则：不写具体色值，全部走 --vt-* 语义令牌；
+ * 状态与变体只认 data-color / data-dot / data-inline / data-bordered 钩子，
+ * 位置（location / offset）由组件按 Vuetify useLocation 计算后内联。
+ * ============================================================ */
+
+.vt-badge {
+  /* 无语义色 / 未知颜色名时的中性兜底（Vuetify 默认 surface-variant 的令牌近似） */
+  --vt-badge-bg: var(--vt-color-surface-muted);
+  --vt-badge-fg: var(--vt-color-text);
+
+  display: inline-block;
+  line-height: 1;
+}
+
+.vt-badge__wrapper {
+  position: relative;
+  display: flex;
+}
+
+.vt-badge__badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 1.5rem;
+  min-width: 24px;
+  padding: 4px 6px;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-font-size-sm);
+  font-weight: var(--vt-font-weight-medium);
+  line-height: 1;
+  color: var(--vt-badge-fg);
+  text-align: center;
+  text-indent: 0;
+  white-space: nowrap;
+  pointer-events: auto;
+  background-color: var(--vt-badge-bg);
+  border-radius: 12px;
+  transition: 0.225s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- color（语义色） ---------- */
+.vt-badge[data-color='primary'] {
+  --vt-badge-bg: var(--vt-color-primary);
+  --vt-badge-fg: var(--vt-color-on-primary);
+}
+
+.vt-badge[data-color='secondary'] {
+  --vt-badge-bg: var(--vt-color-secondary);
+  --vt-badge-fg: var(--vt-color-on-secondary);
+}
+
+.vt-badge[data-color='success'] {
+  --vt-badge-bg: var(--vt-color-success);
+  --vt-badge-fg: var(--vt-color-on-success);
+}
+
+.vt-badge[data-color='info'] {
+  --vt-badge-bg: var(--vt-color-info);
+  --vt-badge-fg: var(--vt-color-on-info);
+}
+
+.vt-badge[data-color='warning'] {
+  --vt-badge-bg: var(--vt-color-warning);
+  --vt-badge-fg: var(--vt-color-on-warning);
+}
+
+/* 默认主题/ Vuetify 用 error；danger 是 Vuetique 的别名，两者指向同一组令牌 */
+.vt-badge[data-color='danger'],
+.vt-badge[data-color='error'] {
+  --vt-badge-bg: var(--vt-color-danger);
+  --vt-badge-fg: var(--vt-color-on-danger);
+}
+
+/* ---------- dot ---------- */
+.vt-badge[data-dot] .vt-badge__badge {
+  width: 8px;
+  height: 8px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 4.5px;
+}
+
+/* ---------- bordered ---------- */
+.vt-badge[data-bordered] .vt-badge__badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--vt-color-surface);
+  border-radius: inherit;
+  transform: scale(1.5);
+}
+
+.vt-badge[data-bordered]:not([data-dot]) .vt-badge__badge::after {
+  transform: scale(1.05);
+}
+
+/* ---------- inline ---------- */
+.vt-badge[data-inline] .vt-badge__badge {
+  position: relative;
+  vertical-align: middle;
+}
+
+.vt-badge[data-inline] .vt-badge__wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 4px;
+}
+
+/* ---------- 徽标内图标 ---------- */
+.vt-badge__badge .vt-icon {
+  margin: 0 -2px;
+  font-size: var(--vt-font-size-md);
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-badge__badge {
+    transition: none;
+  }
+}

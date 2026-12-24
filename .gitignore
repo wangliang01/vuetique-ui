@@ -1,0 +1,9 @@
+node_modules/
+dist/
+**/.vitepress/cache/
+**/.vitepress/dist/
+*.local
+.DS_Store
+
+# 本地临时探针脚本 / 日志
+.scratch/tmp/
