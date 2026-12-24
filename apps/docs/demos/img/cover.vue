@@ -1,15 +1,27 @@
 <script setup lang="ts">
+import { withBase } from 'vitepress'
 import { VtImg } from '@vuetique/ui'
 </script>
 
 <template>
   <div class="compare">
     <figure>
-      <VtImg src="/logo.png" alt="Vuetique 标识（cover）" cover :aspect-ratio="2" class="frame" />
+      <VtImg
+        :src="withBase('/logo.png')"
+        alt="Vuetique 标识（cover）"
+        cover
+        :aspect-ratio="2"
+        class="frame"
+      />
       <figcaption>cover · 铺满并裁切两侧</figcaption>
     </figure>
     <figure>
-      <VtImg src="/logo.png" alt="Vuetique 标识（contain）" :aspect-ratio="2" class="frame" />
+      <VtImg
+        :src="withBase('/logo.png')"
+        alt="Vuetique 标识（contain）"
+        :aspect-ratio="2"
+        class="frame"
+      />
       <figcaption>默认 contain · 完整显示</figcaption>
     </figure>
   </div>

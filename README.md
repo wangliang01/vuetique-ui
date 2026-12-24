@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://wangliang01.github.io/vuetique-ui/"><img src="https://img.shields.io/badge/docs-online-7367f0?style=flat-square" alt="在线文档"></a>
   <img src="https://img.shields.io/badge/Vue-3.5-42b883?style=flat-square&logo=vue.js&logoColor=white" alt="Vue 3.5">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/components-45%2B-7367f0?style=flat-square" alt="45+ 组件">
@@ -19,6 +20,7 @@
 </p>
 
 <p align="center">
+  <a href="https://wangliang01.github.io/vuetique-ui/"><strong>在线文档</strong></a> ·
   <a href="#快速体验">快速体验</a> ·
   <a href="#为什么是-vuetique">特性</a> ·
   <a href="#一键换肤">一键换肤</a> ·

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { withBase } from 'vitepress'
 import { VtImg } from '@vuetique/ui'
 
 const loaded = ref(false)
@@ -9,7 +10,7 @@ const loaded = ref(false)
   <div class="stack">
     <figure class="shot">
       <VtImg
-        src="/logo.png"
+        :src="withBase('/logo.png')"
         alt="Vuetique 标识"
         :aspect-ratio="1"
         class="frame"
@@ -20,7 +21,7 @@ const loaded = ref(false)
 
     <figure class="shot">
       <VtImg
-        src="/icons/palette.svg"
+        :src="withBase('/icons/palette.svg')"
         alt="设计令牌图标"
         width="120"
         :max-height="160"

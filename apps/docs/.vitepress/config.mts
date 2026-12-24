@@ -1,7 +1,10 @@
 import { defineConfig } from 'vitepress'
 import { fileURLToPath } from 'node:url'
 
+const BASE = '/vuetique-ui/'
+
 export default defineConfig({
+  base: BASE,
   vite: {
     resolve: {
       alias: {
@@ -14,7 +17,7 @@ export default defineConfig({
   lang: 'zh-CN',
   cleanUrls: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+    ['link', { rel: 'icon', type: 'image/png', href: `${BASE}favicon.png` }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     [
@@ -36,6 +39,7 @@ export default defineConfig({
       { text: '组件', link: '/components/', activeMatch: '/components/' },
       { text: '皮肤', link: '/skins/default', activeMatch: '/skins/' }
     ],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/wangliang01/vuetique-ui' }],
     sidebar: {
       '/guide/': [
         {

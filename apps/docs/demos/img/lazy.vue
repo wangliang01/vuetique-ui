@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { withBase } from 'vitepress'
 import { VtImg } from '@vuetique/ui'
 
 const events = ref<string[]>([])
@@ -15,7 +16,7 @@ function log(name: string, src: string) {
     <div class="grid">
       <figure>
         <VtImg
-          src="/icons/layers.svg"
+          :src="withBase('/icons/layers.svg')"
           alt="默认懒加载"
           :aspect-ratio="1"
           class="tile"
@@ -26,7 +27,7 @@ function log(name: string, src: string) {
       </figure>
       <figure>
         <VtImg
-          src="/icons/bolt.svg"
+          :src="withBase('/icons/bolt.svg')"
           alt="eager 立即加载"
           eager
           :aspect-ratio="1"
