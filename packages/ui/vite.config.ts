@@ -8,7 +8,10 @@ import dts from 'vite-plugin-dts'
  * external：vue、@vuetique/* 由消费方的依赖树提供
  */
 export default defineConfig({
-  plugins: [vue(), dts({ entryRoot: 'src' })],
+  plugins: [
+    vue(),
+    dts({ entryRoot: 'src', include: ['src/**/*.ts', 'src/**/*.d.ts', 'src/**/*.vue'] })
+  ],
   build: {
     lib: {
       entry: 'src/index.ts',

@@ -3,8 +3,32 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Vuetique UI 内核：无头 primitives + 共享底座 + 配置 / 皮肤运行时（0 行视觉 CSS）",
+  "author": "wangliang01",
+  "homepage": "https://wangliang01.github.io/vuetique-ui/",
+  "bugs": {
+    "url": "https://github.com/wangliang01/vuetique-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangliang01/vuetique-ui.git",
+    "directory": "packages/core"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "headless",
+    "ui",
+    "primitives",
+    "accessibility",
+    "vuetique"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "main": "./dist/index.js",

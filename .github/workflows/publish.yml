@@ -1,0 +1,47 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify version matches git tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG_VERSION: ${{ github.ref_name }}
+        run: |
+          node -e '
+            const fs = require("node:fs")
+            const tag = process.env.TAG_VERSION.replace(/^v/, "")
+            const core = JSON.parse(fs.readFileSync("packages/core/package.json", "utf8"))
+            const ui = JSON.parse(fs.readFileSync("packages/ui/package.json", "utf8"))
+            if (core.version !== tag || ui.version !== tag) {
+              console.error(`Version mismatch: tag=${tag}, core=${core.version}, ui=${ui.version}`)
+              process.exit(1)
+            }
+            if (ui.dependencies["@vuetique/core"] !== core.version) {
+              console.error(`Dependency mismatch: ui expects @vuetique/core@${ui.dependencies["@vuetique/core"]}, core is ${core.version}`)
+              process.exit(1)
+            }
+          '
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm publish -w @vuetique/core --access public
+      - run: npm publish -w @vuetique/ui --access public

@@ -3,8 +3,33 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Vuetique UI 组件库：Vt* 组件 + 两层设计令牌 + 深色主题（CSS 发货）",
+  "author": "wangliang01",
+  "homepage": "https://wangliang01.github.io/vuetique-ui/",
+  "bugs": {
+    "url": "https://github.com/wangliang01/vuetique-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangliang01/vuetique-ui.git",
+    "directory": "packages/ui"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "ui",
+    "component-library",
+    "components",
+    "theme",
+    "vuetify",
+    "vuetique"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "**/*.css"

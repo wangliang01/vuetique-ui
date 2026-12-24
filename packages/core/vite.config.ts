@@ -9,7 +9,10 @@ import dts from 'vite-plugin-dts'
  * external：vue（宿主提供）与 @floating-ui/vue（普通依赖，不重复打包）
  */
 export default defineConfig({
-  plugins: [vue(), dts({ entryRoot: 'src' })],
+  plugins: [
+    vue(),
+    dts({ entryRoot: 'src', include: ['src/**/*.ts', 'src/**/*.d.ts', 'src/**/*.vue'] })
+  ],
   build: {
     lib: {
       entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
