@@ -1,0 +1,323 @@
+/* ============================================================
+ * TimePicker —— 默认皮肤样式（VtTimePicker）
+ * 对齐 Vuetify 3.6 labs VTimePicker / VTimePickerClock / VTimePickerControls：
+ *   宽 328px、内边距 24px、标题 12px 大写（下边距 20px）、时间按钮 96×80（56px 字，
+ *   秒模式 64×80 / 40px 字）、分隔符宽 24px、时段按钮 52×40（18px 字）上下叠放、
+ *   表盘 256px、内圈 inset 27px、刻度项 40px（16px 字）、指针宽 2px、内圈半径 0.62。
+ * 规则：结构用 .vt-time-picker* 与 data-vt-part；状态只认 data-format / data-selecting /
+ * data-selected / data-active / data-inner / data-disabled / data-readonly。
+ * 颜色全部走 --vt-* 语义令牌；强调色由根内联变量（--vt-time-picker-accent*）覆盖。
+ * ============================================================ */
+
+.vt-time-picker {
+  --vt-time-picker-accent: var(--vt-color-primary);
+  --vt-time-picker-accent-hover: var(--vt-color-primary-hover);
+  --vt-time-picker-accent-soft: var(--vt-color-primary-soft);
+  --vt-time-picker-on-accent: var(--vt-color-on-primary);
+  --vt-time-picker-elevation: var(--vt-elevation-2);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 328px;
+  max-width: 100%;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: var(--vt-radius-xs);
+  background: var(--vt-color-surface);
+  box-shadow: var(--vt-time-picker-elevation);
+  color: var(--vt-color-text);
+  font-size: var(--vt-font-size-sm);
+  user-select: none;
+}
+
+.vt-time-picker *,
+.vt-time-picker *::before,
+.vt-time-picker *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- 标题 ---------- */
+.vt-time-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.vt-time-picker__title {
+  color: var(--vt-color-text-muted);
+  font-size: var(--vt-font-size-xs);
+  letter-spacing: 0.1667em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* ---------- 时间按钮 ---------- */
+.vt-time-picker__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36px;
+  padding: 4px 0;
+  font-size: var(--vt-font-size-sm);
+}
+
+.vt-time-picker__time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.vt-time-picker__time-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--vt-radius-xs);
+  background: var(--vt-color-surface-muted);
+  color: var(--vt-color-text);
+  font: inherit;
+  font-size: 56px;
+  font-weight: var(--vt-font-weight-normal);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--vt-duration-fast) var(--vt-ease-out),
+    color var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-time-picker__time[data-with-seconds] .vt-time-picker__time-btn {
+  width: 64px;
+  font-size: 40px;
+}
+
+.vt-time-picker__time-btn:hover:not(:disabled):not([data-selected]) {
+  background: var(--vt-color-fill);
+}
+
+.vt-time-picker__time-btn:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.vt-time-picker__time-btn[data-selected] {
+  background: var(--vt-time-picker-accent);
+  color: var(--vt-time-picker-on-accent);
+}
+
+.vt-time-picker__time-btn:disabled {
+  background: transparent;
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.vt-time-picker__separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 80px;
+  font-size: 56px;
+  line-height: 1;
+  text-align: center;
+}
+
+/* ---------- 时段（AM / PM） ---------- */
+.vt-time-picker__ampm {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
+  margin-left: 12px;
+}
+
+.vt-time-picker__header .vt-time-picker__ampm {
+  align-self: center;
+}
+
+.vt-time-picker__ampm-btn {
+  min-width: 52px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--vt-color-border);
+  background: transparent;
+  color: var(--vt-color-text);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--vt-duration-fast) var(--vt-ease-out),
+    color var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-time-picker__ampm-btn--am {
+  border-radius: var(--vt-radius-xs) var(--vt-radius-xs) 0 0;
+}
+
+.vt-time-picker__ampm-btn--pm {
+  border-top: none;
+  border-radius: 0 0 var(--vt-radius-xs) var(--vt-radius-xs);
+}
+
+.vt-time-picker__ampm-btn:hover:not(:disabled):not([data-selected]) {
+  background: var(--vt-color-highlight);
+}
+
+.vt-time-picker__ampm-btn:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.vt-time-picker__ampm-btn[data-selected] {
+  border-color: var(--vt-time-picker-accent);
+  background: var(--vt-time-picker-accent);
+  color: var(--vt-time-picker-on-accent);
+}
+
+.vt-time-picker__ampm-btn:disabled {
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------- 表盘 ---------- */
+.vt-time-picker__clock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.vt-time-picker__clock {
+  position: relative;
+  flex: 1 0 auto;
+  width: 256px;
+  height: 256px;
+  border-radius: 50%;
+  outline: none;
+  background: var(--vt-color-surface-muted);
+  color: var(--vt-color-text);
+  touch-action: none;
+  cursor: default;
+}
+
+.vt-time-picker__clock:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.vt-time-picker[data-disabled] .vt-time-picker__clock,
+.vt-time-picker[data-readonly] .vt-time-picker__clock {
+  cursor: not-allowed;
+}
+
+.vt-time-picker__clock-inner {
+  position: absolute;
+  inset: 27px;
+}
+
+.vt-time-picker__hand {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 1px);
+  z-index: 1;
+  width: 2px;
+  height: calc(50% - 4px);
+  background-color: currentColor;
+  color: var(--vt-time-picker-accent);
+  transform-origin: center bottom;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.vt-time-picker__hand::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 100%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+
+.vt-time-picker__hand::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background-color: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.vt-time-picker__hand[data-inner]::after {
+  height: 14px;
+}
+
+.vt-time-picker__clock-item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--vt-color-text);
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition:
+    background-color var(--vt-duration-fast) var(--vt-ease-out),
+    color var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-time-picker__clock-item:hover:not([data-active]):not([data-disabled]) {
+  background: var(--vt-color-highlight);
+}
+
+.vt-time-picker__clock-item[data-active] {
+  z-index: 2;
+  background: var(--vt-time-picker-accent);
+  color: var(--vt-time-picker-on-accent);
+  cursor: default;
+}
+
+.vt-time-picker__clock-item[data-disabled] {
+  opacity: var(--vt-disabled-opacity);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.vt-time-picker[data-disabled] .vt-time-picker__clock-item,
+.vt-time-picker[data-readonly] .vt-time-picker__clock-item {
+  pointer-events: none;
+}
+
+/* ---------- 底部操作区 ---------- */
+.vt-time-picker__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.vt-time-picker__actions > * {
+  min-width: 48px;
+}
+
+.vt-time-picker__actions > *:not(:last-child) {
+  margin-inline-end: 8px;
+}

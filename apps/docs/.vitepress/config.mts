@@ -86,7 +86,10 @@ export default defineConfig({
             { text: 'Select 选择器', link: '/components/select' },
             { text: 'Autocomplete 自动补全', link: '/components/autocomplete' },
             { text: 'Combobox 组合框', link: '/components/combobox' },
-            { text: 'ColorPicker 颜色选择', link: '/components/color-picker' }
+            { text: 'ColorPicker 颜色选择', link: '/components/color-picker' },
+            { text: 'DatePicker 日期选择器', link: '/components/date-picker' },
+            { text: 'TimePicker 时间选择器', link: '/components/time-picker' },
+            { text: 'DateInput 日期输入', link: '/components/date-input' }
           ]
         },
         {

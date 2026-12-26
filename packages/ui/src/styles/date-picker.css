@@ -1,0 +1,379 @@
+/* ============================================================
+ * DatePicker —— 默认皮肤样式（VtDatePicker）
+ * 对齐 Vuetify 3.6 VDatePicker / VDatePickerHeader / VDatePickerControls /
+ * VDatePickerMonth / VDatePickerMonths / VDatePickerYears + VPicker：
+ *   宽 328px（show-week 368px）、标题 12px 大写、头部高 70px / 文字 32px、
+ *   日期格 40×40（按钮 36px 圆）、列间距 4px、月份 / 年份区高 288px、
+ *   月份 2 列、年份 3 列（gap 8×24）、actions 右对齐。
+ * 规则：结构用 .vt-date-picker* 与 data-vt-part；状态只认 data-view-mode / data-selected /
+ * data-today / data-adjacent / data-disabled / data-show-week。
+ * 颜色全部走 --vt-* 语义令牌；强调色由根内联变量（--vt-date-picker-accent*）覆盖。
+ * ============================================================ */
+
+.vt-date-picker {
+  --vt-date-picker-accent: var(--vt-color-primary);
+  --vt-date-picker-accent-hover: var(--vt-color-primary-hover);
+  --vt-date-picker-accent-soft: var(--vt-color-primary-soft);
+  --vt-date-picker-on-accent: var(--vt-color-on-primary);
+  --vt-date-picker-elevation: var(--vt-elevation-2);
+  --vt-date-picker-columns: 7;
+  --vt-date-picker-cell: 40px;
+  --vt-date-picker-gap: 4px;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 328px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--vt-radius-xs);
+  background: var(--vt-color-surface);
+  box-shadow: var(--vt-date-picker-elevation);
+  color: var(--vt-color-text);
+  font-size: var(--vt-font-size-sm);
+  user-select: none;
+}
+
+.vt-date-picker *,
+.vt-date-picker *::before,
+.vt-date-picker *::after {
+  box-sizing: border-box;
+}
+
+.vt-date-picker[data-show-week] {
+  width: 368px;
+}
+
+/* ---------- 标题 / 头部 ---------- */
+.vt-date-picker__title {
+  padding: 16px 12px 16px 24px;
+  color: var(--vt-color-text-muted);
+  font-size: var(--vt-font-size-xs);
+  letter-spacing: 0.1667em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.vt-date-picker__header {
+  display: flex;
+  align-items: flex-end;
+  height: 70px;
+  padding: 0 12px 12px 24px;
+  overflow: hidden;
+}
+
+.vt-date-picker__header-content {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 32px;
+  line-height: 40px;
+  text-align: start;
+}
+
+button.vt-date-picker__header-content[data-clickable] {
+  border-radius: var(--vt-radius-xs);
+  cursor: pointer;
+}
+
+button.vt-date-picker__header-content[data-clickable]:hover {
+  opacity: 1;
+}
+
+button.vt-date-picker__header-content[data-clickable]:not(:hover) {
+  opacity: 0.7;
+}
+
+button.vt-date-picker__header-content:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 2px;
+}
+
+button.vt-date-picker__header-content:disabled {
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------- 控件行 ---------- */
+.vt-date-picker__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px 4px 6px;
+  font-size: var(--vt-font-size-sm);
+}
+
+.vt-date-picker__month-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--vt-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--vt-font-weight-normal);
+  cursor: pointer;
+  transition: background-color var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-date-picker__month-btn:hover:not(:disabled) {
+  background: var(--vt-color-highlight);
+}
+
+.vt-date-picker__mode-btn,
+.vt-date-picker__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-date-picker__mode-btn:hover:not(:disabled),
+.vt-date-picker__nav-btn:hover:not(:disabled) {
+  background: var(--vt-color-highlight);
+}
+
+.vt-date-picker__mode-btn {
+  transition:
+    background-color var(--vt-duration-fast) var(--vt-ease-out),
+    transform var(--vt-duration-normal) var(--vt-ease-out);
+}
+
+.vt-date-picker[data-view-mode='year'] .vt-date-picker__mode-btn {
+  transform: rotate(180deg);
+}
+
+.vt-date-picker__mode-btn:focus-visible,
+.vt-date-picker__nav-btn:focus-visible,
+.vt-date-picker__month-btn:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.vt-date-picker__mode-btn:disabled,
+.vt-date-picker__nav-btn:disabled,
+.vt-date-picker__month-btn:disabled {
+  background: transparent;
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.vt-date-picker__spacer {
+  flex: 1 1 auto;
+}
+
+.vt-date-picker__nav {
+  display: flex;
+}
+
+.vt-date-picker__nav-btn:last-child {
+  margin-inline-start: 4px;
+}
+
+/* ---------- 月历 ---------- */
+.vt-date-picker__month {
+  display: flex;
+  justify-content: center;
+  padding: 0 12px 8px;
+}
+
+.vt-date-picker__weeks {
+  display: grid;
+  grid-auto-rows: var(--vt-date-picker-cell);
+}
+
+.vt-date-picker__week-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vt-date-picker-cell);
+  color: var(--vt-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.vt-date-picker__days {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-around;
+  min-width: 0;
+}
+
+.vt-date-picker__row {
+  display: grid;
+  grid-template-columns: repeat(var(--vt-date-picker-columns), var(--vt-date-picker-cell));
+  column-gap: var(--vt-date-picker-gap);
+  justify-content: space-around;
+}
+
+.vt-date-picker__day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--vt-date-picker-cell);
+  height: var(--vt-date-picker-cell);
+}
+
+.vt-date-picker__weekday {
+  color: var(--vt-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.vt-date-picker__day[data-adjacent] {
+  opacity: 0.5;
+}
+
+.vt-date-picker__day-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--vt-color-text);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--vt-duration-fast) var(--vt-ease-out),
+    color var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-date-picker__day-btn:hover {
+  background: var(--vt-color-highlight);
+}
+
+.vt-date-picker__day-btn:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.vt-date-picker__day-btn[data-today]:not([data-selected]) {
+  border-color: var(--vt-date-picker-accent);
+  color: var(--vt-date-picker-accent);
+}
+
+.vt-date-picker__day-btn[data-selected] {
+  background: var(--vt-date-picker-accent);
+  color: var(--vt-date-picker-on-accent);
+  font-weight: var(--vt-font-weight-medium);
+}
+
+.vt-date-picker__day-btn[data-selected]:hover {
+  background: var(--vt-date-picker-accent-hover);
+}
+
+.vt-date-picker__day-btn[data-disabled] {
+  background: transparent;
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.vt-date-picker__day-btn[data-disabled][data-today] {
+  border-color: var(--vt-color-border-strong);
+}
+
+/* ---------- 月份 / 年份选择 ---------- */
+.vt-date-picker__months,
+.vt-date-picker__years {
+  display: flex;
+  height: 288px;
+}
+
+.vt-date-picker__months-content,
+.vt-date-picker__years-content {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: center;
+  justify-content: space-around;
+}
+
+.vt-date-picker__months-content {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 24px;
+  padding-inline: 36px;
+}
+
+.vt-date-picker__years {
+  overflow-y: auto;
+}
+
+.vt-date-picker__years-content {
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: 8px 24px;
+  padding-inline: 32px;
+}
+
+.vt-date-picker__option {
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--vt-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--vt-duration-fast) var(--vt-ease-out);
+}
+
+.vt-date-picker__option:hover:not(:disabled) {
+  background: var(--vt-color-highlight);
+}
+
+.vt-date-picker__option:focus-visible {
+  outline: 2px solid var(--vt-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.vt-date-picker__option[data-selected] {
+  background: var(--vt-date-picker-accent);
+  color: var(--vt-date-picker-on-accent);
+  font-weight: var(--vt-font-weight-medium);
+}
+
+.vt-date-picker__option[data-selected]:hover:not(:disabled) {
+  background: var(--vt-date-picker-accent-hover);
+}
+
+.vt-date-picker__option:disabled {
+  background: transparent;
+  color: var(--vt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------- 底部操作区 ---------- */
+.vt-date-picker__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 12px 12px;
+}
+
+.vt-date-picker__actions > * {
+  min-width: 48px;
+}
+
+.vt-date-picker__actions > *:not(:last-child) {
+  margin-inline-end: 8px;
+}

@@ -24,6 +24,9 @@
 - [Autocomplete 自动补全](/components/autocomplete)：边输入边筛选选项。
 - [Combobox 组合框](/components/combobox)：可以输入并创建新选项的下拉框。
 - [ColorPicker 颜色选择器](/components/color-picker)：可视化选色并得到 HEX 值。
+- [DatePicker 日期选择器](/components/date-picker)：在日历面板上选日期，支持多选与区间。
+- [TimePicker 时间选择器](/components/time-picker)：在圆形表盘上选小时、分钟、秒。
+- [DateInput 日期输入](/components/date-input)：输入框 + 日历弹层，可点选也可手输日期。
 
 ## 表单校验与配置
 
