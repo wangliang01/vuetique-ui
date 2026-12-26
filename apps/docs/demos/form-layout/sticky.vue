@@ -86,7 +86,7 @@ const formData = ref({
 <template>
   <VtCard class="overflow-visible">
     <div class="w-100 sticky-header overflow-hidden rounded-t">
-      <div class="d-flex align-center gap-4 flex-wrap bg-custom-background pa-6">
+      <div class="d-flex align-center gap-4 flex-wrap bg-surface-muted pa-6">
         <VtCardTitle>Sticky Action Bar</VtCardTitle>
         <VtSpacer />
         <div>

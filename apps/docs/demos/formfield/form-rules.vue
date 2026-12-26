@@ -23,7 +23,12 @@ function reset() {
 </script>
 
 <template>
-  <VtForm class="form" validate-on="input" @submit.prevent="submit">
+  <VtForm
+    class="d-flex flex-column gap-3 w-100"
+    style="max-width: 360px"
+    validate-on="input"
+    @submit.prevent="submit"
+  >
     <VtFormField label="邮箱" hint="用于接收账单与通知，不会对外公开">
       <VtTextField
         v-model="email"
@@ -32,10 +37,10 @@ function reset() {
         :rules="emailRules"
       />
     </VtFormField>
-    <div class="row">
+    <div class="d-flex flex-wrap align-center gap-3">
       <VtBtn type="submit">提交</VtBtn>
       <VtBtn variant="outlined" type="button" @click="reset">重置</VtBtn>
-      <output v-if="result" class="out">{{ result }}</output>
+      <output v-if="result" class="text-mono text-caption text-disabled">{{ result }}</output>
     </div>
   </VtForm>
 </template>

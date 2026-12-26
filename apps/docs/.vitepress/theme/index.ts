@@ -7,6 +7,7 @@ import { installDemoCompat } from './demo-compat'
 import Demo from './components/Demo.vue'
 import HomeShowcase from './components/HomeShowcase.vue'
 import './styles/custom.css'
+import './styles/utilities.css'
 
 export default {
   extends: DefaultTheme,

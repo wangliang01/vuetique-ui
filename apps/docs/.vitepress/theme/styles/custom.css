@@ -1275,43 +1275,9 @@ html {
   border-radius: 9999px !important;
 }
 
-/* ---------- 10. 文档示例工具类 ---------- */
-.text-center {
-  text-align: center;
-}
-.mb-2 {
-  margin-bottom: 8px;
-}
-.border-s {
-  border-inline-start: 1px solid currentColor;
-}
-.border-e {
-  border-inline-end: 1px solid currentColor;
-}
-.border-t {
-  border-top: 1px solid currentColor;
-}
-.border-b {
-  border-bottom: 1px solid currentColor;
-}
-.border-primary {
-  border-color: var(--vt-color-primary);
-}
-.border-secondary {
-  border-color: var(--vt-color-secondary);
-}
-.border-success {
-  border-color: var(--vt-color-success);
-}
-.border-info {
-  border-color: var(--vt-color-info);
-}
-.border-warning {
-  border-color: var(--vt-color-warning);
-}
-.border-error {
-  border-color: var(--vt-color-error);
-}
+/* ---------- 10. 工具类 ----------
+ * Vuetify / Vuexy 工具类（d-flex、me-4、text-h6…）不在本文件手写：
+ * 见同目录 utilities.css，由模板的 UnoCSS Vuetify 兼容 preset 生成。 */
 
 /* ---------- 11. 兼容 AppStepper ---------- */
 .app-stepper {
