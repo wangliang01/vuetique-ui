@@ -1,6 +1,6 @@
 {
   "name": "@vuetique/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Vuetique UI 内核：无头 primitives + 共享底座 + 配置 / 皮肤运行时（0 行视觉 CSS）",
   "author": "wangliang01",

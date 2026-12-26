@@ -26,7 +26,7 @@ pnpm add @vuetique/core @vuetique/ui
 :::
 
 ::: tip 当前版本
-`@vuetique/core` 与 `@vuetique/ui` 目前是仓库内的 monorepo 包，版本均为 `0.1.0`。在仓库内通过工作区依赖直接引用；在独立项目中使用时，需先执行 `npm run build:libs` 构建产物，再通过本地路径或私有源安装。
+`@vuetique/core` 与 `@vuetique/ui` 目前是仓库内的 monorepo 包，版本均为 `0.2.0`。在仓库内通过工作区依赖直接引用；在独立项目中使用时，需先执行 `npm run build:libs` 构建产物，再通过本地路径或私有源安装。
 :::
 
 ## 注册插件与样式
