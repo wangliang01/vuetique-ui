@@ -6,6 +6,9 @@
 import DefaultTheme from 'vitepress/theme'
 import DocHeader from './components/DocHeader.vue'
 import SidebarSwitcher from './components/SidebarSwitcher.vue'
+
+declare const __VUETIQUE_VERSION__: string
+const version = __VUETIQUE_VERSION__
 </script>
 
 <template>
@@ -15,7 +18,7 @@ import SidebarSwitcher from './components/SidebarSwitcher.vue'
     </template>
 
     <template #nav-bar-title-after>
-      <span class="vt-nav-ver">v0.1.0</span>
+      <span class="vt-nav-ver">v{{ version }}</span>
     </template>
 
     <template #sidebar-nav-before>

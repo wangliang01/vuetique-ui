@@ -1,11 +1,20 @@
-import { defineConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vitepress'
+
+// 顶栏版本徽标跟随 @vuetique/ui 的 package.json，避免发版后忘记同步
+const uiVersion = JSON.parse(
+  readFileSync(new URL('../../../packages/ui/package.json', import.meta.url), 'utf8')
+).version
 
 const BASE = '/vuetique-ui/'
 
 export default defineConfig({
   base: BASE,
   vite: {
+    define: {
+      __VUETIQUE_VERSION__: JSON.stringify(uiVersion)
+    },
     resolve: {
       alias: {
         '@images': fileURLToPath(new URL('../demo-assets/', import.meta.url))
