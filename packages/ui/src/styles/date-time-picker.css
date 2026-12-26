@@ -1,0 +1,361 @@
+/* ============================================================
+ * DateTimePicker —— VtDateTimePicker 默认皮肤样式（对齐 Vuexy 9.2.0 AppDateTimePicker）
+ *
+ * 结构：.vt-date-time-picker > __label（VtLabel）+ __field（VtTextField，默认插槽里是只读的 __input）
+ *       + __inline（config.inline 时日历的挂载点）
+ * 规则：先引 flatpickr 自带样式，再按 Vuexy 的定制覆盖；不写具体色值，全部走 --vt-* 语义令牌。
+ * 日历面板（.flatpickr-calendar）默认挂在 <body> 下，暗色由组件同步到日历容器的 .vt-theme-dark 类决定。
+ * ============================================================ */
+
+@import 'flatpickr/dist/flatpickr.css';
+
+.vt-date-time-picker__label {
+  margin-bottom: 4px;
+  font-family: var(--vt-font-family);
+  font-size: var(--vt-typography-body-2-size);
+  font-weight: var(--vt-typography-body-2-weight);
+  line-height: var(--vt-typography-body-2-line-height);
+  letter-spacing: var(--vt-typography-body-2-letter-spacing);
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+}
+
+/* 外置标签跟随字段状态换色（对齐 Vuexy 模板）：聚焦主色、校验失败危险色、禁用降到 38% */
+.vt-date-time-picker:has(.vt-text-field:focus-within) .vt-date-time-picker__label {
+  color: var(--vt-color-primary);
+}
+
+.vt-date-time-picker:has(.vt-text-field[data-invalid]) .vt-date-time-picker__label {
+  color: var(--vt-color-danger);
+}
+
+.vt-date-time-picker:has(.vt-text-field[data-disabled]) .vt-date-time-picker__label {
+  color: color-mix(in srgb, var(--vt-color-on-surface) 38%, transparent);
+}
+
+/* 聚焦时鼠标悬停不盖掉 2px 主色描边（text-field.css 的 outlined :hover 规则优先级更高） */
+.vt-date-time-picker .vt-text-field[data-variant='outlined'][data-focused] .vt-text-field__field,
+.vt-date-time-picker
+  .vt-text-field[data-variant='outlined'][data-focused]
+  .vt-text-field__field:hover {
+  box-shadow: inset 0 0 0 2px var(--vt-text-field-accent);
+}
+
+.vt-date-time-picker__input-wrap {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  margin-inline: calc(-1 * var(--vt-text-field-padding-x));
+  min-block-size: var(--vt-text-field-height);
+  block-size: 100%;
+}
+
+.vt-date-time-picker__input {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  padding-block: 0;
+  padding-inline: var(--vt-text-field-padding-x);
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  appearance: none;
+  font: inherit;
+  line-height: 1.5rem;
+  letter-spacing: 0.009375em;
+  color: color-mix(in srgb, var(--vt-color-on-surface) 90%, transparent);
+}
+
+.vt-date-time-picker__input::placeholder {
+  color: color-mix(in srgb, var(--vt-color-on-surface) 40%, transparent) !important;
+  opacity: 1 !important;
+}
+
+/* ---------- flatpickr 日历面板（Vuexy 定制） ---------- */
+.flatpickr-time input.flatpickr-hour {
+  font-weight: 400;
+}
+
+.flatpickr-calendar {
+  background-color: var(--vt-color-surface);
+  inline-size: 16.875rem;
+  box-shadow: var(--vt-elevation-6);
+}
+
+.flatpickr-calendar .flatpickr-day:focus {
+  border-color: var(--vt-color-border);
+  background: var(--vt-color-border);
+}
+
+.flatpickr-calendar .flatpickr-rContainer .flatpickr-weekdays {
+  block-size: 1.25rem;
+  padding-inline: 0.5625rem;
+}
+
+.flatpickr-calendar .flatpickr-rContainer .flatpickr-days {
+  min-inline-size: 16.875rem;
+}
+
+.flatpickr-calendar .flatpickr-rContainer .flatpickr-days .dayContainer {
+  justify-content: center !important;
+  inline-size: 16.875rem;
+  min-inline-size: 16.875rem;
+  padding-block: 0.75rem 0.5rem;
+}
+
+.flatpickr-calendar .flatpickr-rContainer .flatpickr-days .dayContainer .flatpickr-day {
+  block-size: 2.25rem;
+  font-size: 0.9375rem;
+  line-height: 2.25rem;
+  margin-block-start: 0 !important;
+  max-inline-size: 2.25rem;
+}
+
+.flatpickr-calendar .flatpickr-day {
+  color: color-mix(in srgb, var(--vt-color-on-background) 87%, transparent);
+}
+
+.flatpickr-calendar .flatpickr-day.today:not(.selected) {
+  border: none !important;
+  background: color-mix(in srgb, var(--vt-color-primary) 24%, transparent);
+  color: var(--vt-color-primary);
+}
+
+.flatpickr-calendar .flatpickr-day.today:hover {
+  border: none !important;
+  background: color-mix(in srgb, var(--vt-color-primary) 24%, transparent);
+  color: var(--vt-color-primary);
+}
+
+.flatpickr-calendar .flatpickr-day.selected,
+.flatpickr-calendar .flatpickr-day.selected:hover {
+  border-color: var(--vt-color-primary);
+  background: var(--vt-color-primary);
+  color: var(--vt-color-on-primary);
+  box-shadow: var(--vt-elevation-2);
+}
+
+.flatpickr-calendar .flatpickr-day.inRange,
+.flatpickr-calendar .flatpickr-day.inRange:hover {
+  border: none;
+  background: var(--vt-color-primary-soft) !important;
+  box-shadow: none !important;
+  color: var(--vt-color-primary);
+}
+
+.flatpickr-calendar .flatpickr-day.startRange {
+  box-shadow: var(--vt-elevation-2);
+}
+
+.flatpickr-calendar .flatpickr-day.endRange {
+  box-shadow: var(--vt-elevation-2);
+}
+
+.flatpickr-calendar .flatpickr-day.startRange,
+.flatpickr-calendar .flatpickr-day.endRange,
+.flatpickr-calendar .flatpickr-day.startRange:hover,
+.flatpickr-calendar .flatpickr-day.endRange:hover {
+  border-color: var(--vt-color-primary);
+  background: var(--vt-color-primary);
+  color: var(--vt-color-on-primary);
+}
+
+.flatpickr-calendar .flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-calendar .flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-calendar .flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
+  box-shadow: -10px 0 0 var(--vt-color-primary);
+}
+
+.flatpickr-calendar .flatpickr-day.flatpickr-disabled,
+.flatpickr-calendar .flatpickr-day.prevMonthDay:not(.startRange, .inRange),
+.flatpickr-calendar .flatpickr-day.nextMonthDay:not(.endRange, .inRange) {
+  opacity: var(--vt-disabled-opacity);
+}
+
+.flatpickr-calendar .flatpickr-day:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--vt-color-on-surface) 6%, transparent);
+}
+
+.flatpickr-calendar .flatpickr-weekday {
+  color: var(--vt-color-on-background);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  inline-size: 2.25rem;
+  line-height: 1.25rem;
+}
+
+.flatpickr-calendar .flatpickr-days {
+  inline-size: 16.875rem;
+}
+
+.flatpickr-calendar::after,
+.flatpickr-calendar::before {
+  display: none;
+}
+
+.flatpickr-calendar .flatpickr-months .flatpickr-prev-month,
+.flatpickr-calendar .flatpickr-months .flatpickr-next-month {
+  color: color-mix(in srgb, var(--vt-color-on-surface) 87%, transparent);
+  fill: color-mix(in srgb, var(--vt-color-on-background) 87%, transparent);
+}
+
+.flatpickr-calendar .flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-calendar .flatpickr-months .flatpickr-next-month:hover {
+  color: color-mix(in srgb, var(--vt-color-on-surface) 87%, transparent);
+}
+
+.flatpickr-calendar .flatpickr-months .flatpickr-prev-month:hover i,
+.flatpickr-calendar .flatpickr-months .flatpickr-next-month:hover i,
+.flatpickr-calendar .flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-calendar .flatpickr-months .flatpickr-next-month:hover svg {
+  fill: color-mix(in srgb, var(--vt-color-on-background) 87%, transparent);
+}
+
+.flatpickr-calendar .flatpickr-current-month span.cur-month {
+  font-weight: 300;
+}
+
+.flatpickr-calendar.open {
+  /* 打开时压在页面遮罩之上 */
+  z-index: 2401;
+}
+
+.flatpickr-calendar.hasTime.open .flatpickr-innerContainer + .flatpickr-time {
+  block-size: auto;
+  border-block-start: 1px solid var(--vt-color-border);
+}
+
+.flatpickr-calendar.hasTime.open .flatpickr-time {
+  border-block-start: none;
+}
+
+.flatpickr-calendar.hasTime.open .flatpickr-hour,
+.flatpickr-calendar.hasTime.open .flatpickr-minute,
+.flatpickr-calendar.hasTime.open .flatpickr-am-pm {
+  font-size: 0.9375rem;
+}
+
+.vt-theme-dark .flatpickr-calendar,
+.flatpickr-calendar.vt-theme-dark {
+  box-shadow: 0 3px 14px 0 rgb(15 20 34 / 38%);
+}
+
+/* ---------- flatpickr 时间行 ---------- */
+.flatpickr-time input:hover,
+.flatpickr-time .flatpickr-am-pm:hover,
+.flatpickr-time input:focus,
+.flatpickr-time .flatpickr-am-pm:focus {
+  background: transparent;
+}
+
+.flatpickr-time .flatpickr-am-pm,
+.flatpickr-time .flatpickr-time-separator,
+.flatpickr-time input {
+  color: color-mix(in srgb, var(--vt-color-on-background) 87%, transparent);
+}
+
+.flatpickr-time .numInputWrapper span.arrowUp::after {
+  border-block-end-color: var(--vt-color-border);
+}
+
+.flatpickr-time .numInputWrapper span.arrowDown::after {
+  border-block-start-color: var(--vt-color-border);
+}
+
+/* flatpickr 的输入框带默认 readonly 属性，只给它透明底（避免浏览器默认灰底） */
+.flatpickr-input[readonly],
+.flatpickr-input ~ .form-control[readonly],
+.flatpickr-human-friendly[readonly] {
+  background-color: inherit;
+}
+
+/* ---------- flatpickr 头部 / 月份年份 ---------- */
+.flatpickr-weekdays {
+  margin-block: 0.375rem;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  appearance: none;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month .numInputWrapper {
+  padding: 2px;
+  border-radius: 4px;
+  color: color-mix(in srgb, var(--vt-color-on-background) 87%, transparent);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+  transition: all 0.15s ease-out;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months span,
+.flatpickr-current-month .numInputWrapper span {
+  display: none;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month {
+  background-color: var(--vt-color-surface);
+}
+
+.flatpickr-current-month .numInputWrapper .numInput.cur-year {
+  font-weight: 400;
+}
+
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.flatpickr-disabled:hover {
+  color: color-mix(in srgb, var(--vt-color-on-background) 87%, transparent);
+}
+
+.flatpickr-months {
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 5rem;
+  background: color-mix(in srgb, var(--vt-color-on-surface) 8%, transparent);
+  block-size: 1.875rem;
+  inline-size: 1.875rem;
+  inset-block-start: 15px !important;
+}
+
+.flatpickr-months .flatpickr-prev-month.flatpickr-disabled,
+.flatpickr-months .flatpickr-next-month.flatpickr-disabled {
+  display: inline;
+  opacity: var(--vt-disabled-opacity);
+  pointer-events: none;
+}
+
+.flatpickr-months .flatpickr-next-month {
+  inset-inline-end: 1.05rem !important;
+}
+
+.flatpickr-months .flatpickr-prev-month {
+  right: 3.65rem;
+  left: unset !important;
+}
+
+.flatpickr-months .flatpickr-month {
+  display: flex;
+  align-items: center;
+  block-size: 2.125rem;
+}
+
+.flatpickr-months .flatpickr-month .flatpickr-current-month {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  block-size: 1.75rem;
+  inset-inline-start: 0;
+  text-align: start;
+}

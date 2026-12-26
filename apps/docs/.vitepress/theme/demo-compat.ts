@@ -97,7 +97,7 @@ export function installDemoCompat(app: any) {
     AppTextarea: UI.VtTextarea,
     AppSelect: UI.VtSelect,
     AppAutocomplete: UI.VtAutocomplete,
-    AppDateTimePicker: UI.VtTextField,
+    AppDateTimePicker: UI.VtDateTimePicker,
     AppStepper,
     IconBtn,
     AppCardActions,

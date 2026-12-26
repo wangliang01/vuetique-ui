@@ -44,6 +44,4 @@
 @import './carousel.css';
 @import './tabs.css';
 @import './data-table.css';
-@import './date-picker.css';
-@import './time-picker.css';
-@import './date-input.css';
+@import './date-time-picker.css';

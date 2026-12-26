@@ -5,7 +5,7 @@ import dts from 'vite-plugin-dts'
 /**
  * @vuetique/ui —— 库模式构建
  * 产物：dist/index.js + dist/index.css（styles 合成一个）+ d.ts
- * external：vue、@vuetique/* 由消费方的依赖树提供
+ * external：vue、@vuetique/*、flatpickr 由消费方的依赖树提供
  */
 export default defineConfig({
   plugins: [
@@ -19,7 +19,7 @@ export default defineConfig({
       fileName: 'index'
     },
     rollupOptions: {
-      external: ['vue', /^@vuetique\//, /^@iconify/],
+      external: ['vue', /^@vuetique\//, /^@iconify/, 'flatpickr'],
       output: {
         // Vite 5 的 lib 模式把抽出的 CSS 固定叫 style.css；改名成 index.css 与 exports 对齐
         assetFileNames: (asset) => {
