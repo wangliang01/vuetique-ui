@@ -8,7 +8,7 @@
 npm install @vuetique/core @vuetique/ui
 ```
 
-> 环境要求：Vue `^3.5.0`。
+**环境要求**：Vue `^3.5.0`。
 
 ## 快速上手
 

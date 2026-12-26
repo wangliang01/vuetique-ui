@@ -10,7 +10,7 @@
 npm install @vuetique/core
 ```
 
-> 环境要求：Vue `^3.5.0`。
+**环境要求**：Vue `^3.5.0`。
 
 ## 使用示例
 
